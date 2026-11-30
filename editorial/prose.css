@@ -1,0 +1,46 @@
+/* Shared reading rhythm for the article and its embedded robot demos. */
+:root {
+  --prose-face: Inter, system-ui, sans-serif;
+  --prose-size: 1.125rem;
+  --prose-leading: 1.75;
+  --prose-color: #c5cbd5;
+  --prose-measure: 60rem;
+  --prose-gap: 1em;
+}
+
+.mw-prose-group,
+#moraworld-article .mw-prose-group {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--prose-measure);
+  max-inline-size: var(--prose-measure);
+  margin-inline: 0;
+}
+
+p.mw-prose,
+#moraworld-article p.mw-prose {
+  box-sizing: border-box;
+  max-width: var(--prose-measure);
+  max-inline-size: var(--prose-measure);
+  margin: var(--prose-gap) 0 0;
+  color: var(--prose-color);
+  font: 400 var(--prose-size)/var(--prose-leading) var(--prose-face);
+  letter-spacing: normal;
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: pretty;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.mw-prose-group > p.mw-prose:first-child,
+.pipeline-notes p.mw-prose,
+#moraworld-article .mw-overview-intro > p.mw-prose {
+  margin-block-start: 0;
+}
+
+/* Avoid stretched word spaces on narrow phones; keep the same reading grid. */
+@media (max-width: 600px) {
+  p.mw-prose,
+  #moraworld-article p.mw-prose { text-align: start; }
+}

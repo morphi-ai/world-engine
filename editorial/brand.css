@@ -1,0 +1,9 @@
+/* Shared OMP Harness wordmark, including embedded demo captions. */
+:root {
+  --omp-brand-color: #937CBD;
+  --omp-harness-color: #E58161;
+}
+
+.omp-harness { white-space: nowrap; }
+.omp-harness > .omp-brand-name { color: var(--omp-brand-color); }
+.omp-harness > .omp-harness-name { color: var(--omp-harness-color); }
