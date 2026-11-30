@@ -2,7 +2,8 @@
    transparent and borderless, the page around it supplies column and ground. */
 html,body{margin:0;padding:0;background:transparent!important}
 html{overflow:hidden}
-body.mw-legacy{min-height:0}
+/* flow-root keeps child margins inside the body, so the measured height (legacy/frame.js) covers them. */
+body.mw-legacy{min-height:0;display:flow-root}
 .mw-legacy :is(#moraworld-article,.mw-chapter,.mw-chapter-content,section#data,section#bring,section#stay,section#back,.mw-training,.mw-feature-boundary){
   margin:0!important;padding-inline:0!important;padding-block:0!important;border:0!important;background:none!important;max-width:none!important;box-shadow:none!important;border-radius:0!important}
 .mw-legacy .mw-chapter::before,.mw-legacy .mw-chapter::after{display:none!important}
