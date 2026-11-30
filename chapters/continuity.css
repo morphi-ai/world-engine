@@ -243,7 +243,7 @@
 #method-streaming .ct-latency caption{text-align:center}
 #method-streaming .ct-latency + .ct-note{text-align:center;max-width:44rem;margin-inline:auto}
 
-/* Inference speed (#method-streaming): three numbers, one bar, five plain steps. */
+/* Inference speed (#method-streaming): three numbers, a live-loop timeline, five small diagrams. */
 #method-streaming .ct-speed-stats{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
 #method-streaming .ct-speed-stats li{display:flex;flex-direction:column;gap:4px;padding:18px clamp(12px,2vw,24px) 4px 0}
 #method-streaming .ct-speed-stats li+li{border-left:1px solid var(--line);padding-left:clamp(12px,2vw,24px)}
@@ -251,32 +251,105 @@
 #method-streaming .ct-speed-stats small{font-size:.42em;letter-spacing:0;margin-left:.08em;color:var(--muted)}
 #method-streaming .ct-speed-stats span{font-weight:600;font-size:15px;color:var(--ink);margin-top:6px}
 #method-streaming .ct-speed-stats i{font:normal 12px/1.4 var(--mono);color:var(--muted)}
-#method-streaming .ct-chunk-bar{margin:clamp(32px,4vw,48px) 0 0}
-#method-streaming .ct-chunk-bar figcaption{font:500 12px/1.4 var(--mono);color:var(--muted);margin-bottom:10px}
-#method-streaming .ct-chunk-track{display:flex;height:46px;border-radius:8px;overflow:hidden;font-size:13px;border:1px solid var(--line)}
-#method-streaming .ct-chunk-track span{display:flex;align-items:center;gap:8px;padding:0 14px;white-space:nowrap;font-family:var(--mono)}
-#method-streaming .ct-chunk-denoise{flex:0 1 var(--share);min-width:0;background:var(--green);color:#000}
-[data-theme=light] #method-streaming .ct-chunk-denoise{color:#fff}
-#method-streaming .ct-chunk-rest{flex:1 0 auto;justify-content:flex-end;color:var(--muted);background:var(--panel);font-size:11px}
-#method-streaming .ct-chunk-track b{font-family:Montserrat,sans-serif;font-weight:600}
-#method-streaming .ct-chunk-rest b{display:none}
-#method-streaming .ct-chunk-bar p{font-size:14px;color:var(--muted);margin:10px 0 0}
 #method-streaming .ct-speed-head{font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.02em;margin:clamp(36px,5vw,56px) 0 14px}
-#method-streaming .ct-speedups{counter-reset:step;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-#method-streaming .ct-speedups li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;color:var(--muted)}
-#method-streaming .ct-speedups li::before{content:counter(step,decimal-leading-zero);grid-row:span 2;font:500 12px/1.9 var(--mono);color:var(--muted)}
-#method-streaming .ct-speedups b{color:var(--ink);font-weight:600}
 @media(max-width:620px){
   #method-streaming .ct-speed-stats{grid-template-columns:1fr}
   #method-streaming .ct-speed-stats li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}
   #method-streaming .ct-speed-stats li{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 0}
   #method-streaming .ct-speed-stats b{font-size:40px;min-width:3.2ch}
   #method-streaming .ct-speed-stats i{flex-basis:100%;padding-left:0}
-  #method-streaming .ct-chunk-track span{padding:0 10px}
-  #method-streaming .ct-speedups li{grid-template-columns:34px minmax(0,1fr);font-size:15px}
 }
-#method-streaming .ct-hand-bar{margin-top:clamp(24px,3vw,32px)}
-#method-streaming .ct-hand-collect{flex:0 1 var(--share);min-width:0;background:repeating-linear-gradient(135deg,var(--panel) 0 6px,var(--line) 6px 7px);color:var(--ink);border-right:1px solid var(--line)}
-#method-streaming .ct-hand-bar .ct-chunk-rest{flex:1 0 6px;padding:0}
-#method-streaming .ct-hand-bar p b{color:var(--ink);font-weight:600}
-@media(max-width:620px){#method-streaming .ct-hand-bar .ct-chunk-track b{display:none}}
+
+/* Live-loop timeline: three lanes on one time axis (0–1450 ms). */
+#method-streaming .ct-pipe{margin:clamp(36px,5vw,56px) 0 0}
+#method-streaming .ct-pipe figcaption{font:500 12px/1.4 var(--mono);color:var(--muted);margin-bottom:14px}
+#method-streaming .ct-pipe-chart{position:relative;display:grid;grid-template-columns:clamp(78px,11vw,128px) minmax(0,1fr);gap:10px 14px;align-items:center}
+#method-streaming .ct-lane-name{font-weight:600;font-size:14px;color:var(--ink);line-height:1.2}
+#method-streaming .ct-lane-name small{display:block;font:400 11px/1.4 var(--mono);color:var(--muted);margin-top:2px}
+#method-streaming .ct-lane{position:relative;height:44px;overflow:hidden;border-radius:6px;background:color-mix(in srgb,var(--line) 35%,transparent)}
+#method-streaming .ct-blk{position:absolute;top:5px;bottom:5px;border-radius:4px;display:flex;align-items:center;padding:0 8px;font:500 11px/1 var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--line);overflow:hidden;box-sizing:border-box}
+#method-streaming .ct-blk b{font-weight:500;position:relative;white-space:nowrap}
+#method-streaming .ct-collect{background-image:linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:calc(100% / 17) 34%;background-repeat:repeat-x;background-position:0 100%}
+#method-streaming .ct-show{background-image:linear-gradient(90deg,var(--line) 2px,transparent 2px);background-size:calc(100% / 17) 100%}
+#method-streaming .ct-gen{display:flex;gap:2px;padding:3px;background:var(--panel)}
+#method-streaming .ct-gen i{flex:60;border-radius:2px;background:color-mix(in srgb,var(--muted) 35%,transparent)}
+#method-streaming .ct-gen em{flex:21;border-radius:2px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
+#method-streaming .ct-spare{position:absolute;top:50%;transform:translateY(-50%);font:500 10px/1.2 var(--mono);color:var(--muted);text-align:center;white-space:nowrap;border-top:1px dashed var(--muted);padding-top:3px}
+#method-streaming .ct-pipe-axis,#method-streaming .ct-pipe-span{grid-column:2;position:relative;height:18px}
+#method-streaming .ct-pipe-axis span{position:absolute;top:0;font:400 10px/1 var(--mono);color:var(--muted);transform:translateX(-1px);border-left:1px solid var(--line);padding:4px 0 0 4px}
+#method-streaming .ct-pipe-span{height:auto;border-top:2px solid var(--green);padding-top:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+#method-streaming .ct-pipe-span::before,#method-streaming .ct-pipe-span::after{content:"";position:absolute;top:-7px;width:2px;height:12px;background:var(--green)}
+#method-streaming .ct-pipe-span::before{left:0}#method-streaming .ct-pipe-span::after{right:0}
+#method-streaming .ct-pipe-span b{color:var(--ink);font-weight:600}
+#method-streaming .ct-pipe-over{grid-column:2;grid-row:1/4;position:relative;align-self:stretch;pointer-events:none}
+#method-streaming .ct-pipe-head{position:absolute;top:-6px;bottom:-6px;left:0;width:2px;background:var(--ink);opacity:.55;animation:ct-pipe-play 9s linear infinite}
+@keyframes ct-pipe-play{from{left:0}to{left:100%}}
+@media(prefers-reduced-motion:reduce){#method-streaming .ct-pipe-head{display:none}}
+#method-streaming .ct-pipe-notes{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:14px;line-height:1.5;color:var(--muted);counter-reset:n}
+#method-streaming .ct-pipe-notes li{counter-increment:n;padding-top:10px;border-top:1px solid var(--line)}
+#method-streaming .ct-pipe-notes b{color:var(--ink);font-weight:600}
+/* Five speed-ups, one small diagram each. */
+#method-streaming .ct-speed-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+#method-streaming .ct-speed-cards li{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#method-streaming .ct-speed-cards b{font-size:15px;font-weight:600;color:var(--ink);line-height:1.25;margin-top:6px}
+#method-streaming .ct-speed-cards span{font-size:13px;line-height:1.45;color:var(--muted)}
+#method-streaming .ct-mini{width:100%;height:auto;max-height:76px;fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#method-streaming .ct-mini .f{fill:var(--green);stroke:var(--green)}
+#method-streaming .ct-mini .f2{fill:color-mix(in srgb,var(--green) 45%,var(--panel));stroke:var(--green)}
+#method-streaming .ct-mini .g{stroke-dasharray:2 2;fill:color-mix(in srgb,var(--line) 50%,transparent)}
+#method-streaming .ct-mini text{stroke:none;fill:var(--muted);font:500 8px var(--mono);text-anchor:middle}
+#method-streaming .ct-mini text.l{text-anchor:start}
+#method-streaming .ct-mini rect.f+text,#method-streaming .ct-mini .f2+text{fill:var(--ink)}
+@media(max-width:1000px){#method-streaming .ct-speed-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  #method-streaming .ct-pipe-chart{gap:8px 10px}
+  #method-streaming .ct-lane{height:38px}
+  #method-streaming .ct-blk{padding:0 4px;font-size:9px}
+  #method-streaming .ct-spare{font-size:0;border-top-width:0}
+  #method-streaming .ct-pipe-axis span:nth-child(n+3){display:none}
+  #method-streaming .ct-pipe-notes{grid-template-columns:1fr;gap:10px}
+  #method-streaming .ct-speed-cards{grid-template-columns:1fr}
+  #method-streaming .ct-speed-cards li{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-items:center}
+  #method-streaming .ct-speed-cards li svg{grid-row:span 2}
+  #method-streaming .ct-speed-cards b{margin-top:0}
+}
+#method-streaming .ct-lane-name{grid-column:1}
+#method-streaming .ct-lane{grid-column:2}
+/* The playhead layer sits over the three lanes without taking a grid cell. */
+#method-streaming .ct-pipe-chart{--name-col:clamp(78px,11vw,128px);--lane-h:44px;--lane-gap:10px;grid-template-columns:var(--name-col) minmax(0,1fr);row-gap:var(--lane-gap)}
+#method-streaming .ct-pipe-over{position:absolute;grid-area:auto;left:calc(var(--name-col) + 14px);right:0;top:0;height:calc(3 * var(--lane-h) + 2 * var(--lane-gap))}
+#method-streaming .ct-lane{height:var(--lane-h)}
+#method-streaming .ct-gen{align-items:stretch}
+#method-streaming .ct-gen b{display:none}
+@media(max-width:620px){#method-streaming .ct-pipe-chart{--lane-h:38px;--lane-gap:8px;column-gap:10px}#method-streaming .ct-pipe-over{left:calc(var(--name-col) + 10px)}}
+
+/* Pipeline motion: each block lights while the playhead is inside it, so one
+   chunk can be followed down the three stages as the next ones queue behind. */
+#method-streaming .ct-pipe figcaption span{opacity:.7}
+#method-streaming .ct-pipe-chart{--D:9s;--on-lit:#000}
+[data-theme=light] #method-streaming .ct-pipe-chart{--on-lit:#fff}
+#method-streaming .ct-blk{--bg:color-mix(in srgb,var(--green) 13%,var(--panel));background-color:var(--bg);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+#method-streaming .ct-blk.ct-c1{--bg:color-mix(in srgb,var(--green) 6%,var(--panel))}
+#method-streaming .ct-blk b{z-index:1}
+#method-streaming .ct-gen i,#method-streaming .ct-gen em{background:color-mix(in srgb,var(--green) 32%,var(--panel))}
+#method-streaming :is(.ct-collect,.ct-show)::before{content:"";position:absolute;inset:0;background:var(--green);opacity:0}
+#method-streaming :is(.ct-collect,.ct-show).ct-anim::before{animation:ct-lit20 var(--D) linear calc(var(--s) * var(--D)) infinite}
+#method-streaming :is(.ct-collect,.ct-show).ct-anim b{animation:ct-txt20 var(--D) linear calc(var(--s) * var(--D)) infinite}
+#method-streaming .ct-gen.ct-anim :is(i,em){animation:ct-seg var(--D) linear calc(var(--s) * var(--D)) infinite}
+#method-streaming .ct-gen.ct-anim{animation:ct-genbd var(--D) linear calc(var(--s) * var(--D)) infinite}
+@keyframes ct-lit20{0%,19.9%{opacity:1}20%,100%{opacity:0}}
+@keyframes ct-txt20{0%,19.9%{color:var(--on-lit)}20%,100%{color:var(--muted)}}
+@keyframes ct-seg{0%,13.8%{background:var(--green)}13.9%,100%{background:color-mix(in srgb,var(--green) 32%,var(--panel))}}
+@keyframes ct-genbd{0%,13.8%{border-color:var(--green)}13.9%,100%{border-color:color-mix(in srgb,var(--green) 40%,var(--line))}}
+/* Hand-offs between stages. */
+#method-streaming .ct-hop{position:absolute;width:0;border-left:1.5px solid var(--green);opacity:.8}
+#method-streaming .ct-hop::after{content:"";position:absolute;bottom:-1px;left:-4.5px;border:4px solid transparent;border-top:5px solid var(--green);border-bottom:0}
+#method-streaming .ct-hop1{top:calc(var(--lane-h) - 7px);height:calc(var(--lane-gap) + 12px)}
+#method-streaming .ct-hop2{top:calc(2 * var(--lane-h) + var(--lane-gap) - 7px);height:calc(var(--lane-gap) + 12px)}
+#method-streaming .ct-pipe-head{animation-duration:var(--D)}
+@media(prefers-reduced-motion:reduce){
+  #method-streaming .ct-pipe-chart *{animation:none!important}
+  #method-streaming .ct-first:is(.ct-collect,.ct-show)::before{opacity:1}
+  #method-streaming .ct-first b{color:var(--on-lit)}
+  #method-streaming .ct-gen.ct-first :is(i,em){background:var(--green)}
+}
