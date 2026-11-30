@@ -202,16 +202,24 @@ function mountOmp(root) {
 }
 
 function chartBars() {
-  return '<div class="rb-bars">'+tasks.map(task=>'<div><h5>'+taskNames[task]+'</h5>'+models.map(model=>{
-    const trials=records.filter(r=>r.task===task&&r.model===model);
-    const rate=100*trials.filter(r=>r.success).length/trials.length;
-    return '<div class="rb-bar"><span>'+policies[model]+'</span><i><b class="rb-fill-'+model+'" style="width:'+rate+'%"></b></i><strong>'+rate+'%</strong></div>';
-  }).join('')+'</div>').join('')+'</div>';
+  const bottom=325, height=290;
+  const groups=tasks.map((task,index)=>{
+    const center=149+index*190;
+    const bars=models.map((model,i)=>{
+      const trials=records.filter(r=>r.task===task&&r.model===model);
+      const rate=100*trials.filter(r=>r.success).length/trials.length;
+      const x=center-65+i*46, y=bottom-height*rate/100;
+      return `<g class="rb-chart-bar rb-policy-${model}" style="--delay:${index*.16+i*.08}s"><title>${taskNames[task]} · ${policies[model]}: ${rate}%</title><rect x="${x}" y="${y}" width="38" height="${bottom-y}" rx="3"/><text x="${x+19}" y="${y-10}" text-anchor="middle">${rate}%</text></g>`;
+    }).join('');
+    return `<g>${bars}<text class="rb-chart-task" x="${center}" y="358" text-anchor="middle">${taskNames[task]}</text></g>`;
+  }).join('');
+  return `<div class="rb-results-legend">${models.map(m=>`<span class="rb-policy-${m}"><i></i>${policies[m]}</span>`).join('')}</div><div class="rb-chart-area"><svg class="rb-success-chart" viewBox="0 0 460 380" role="img" aria-labelledby="rb-chart-title rb-chart-description"><title id="rb-chart-title">Success on the real robot</title><desc id="rb-chart-description">${tasks.map(t=>taskNames[t]+': '+models.map(m=>{const rows=records.filter(r=>r.task===t&&r.model===m);return policies[m]+' '+100*rows.filter(r=>r.success).length/rows.length+'%'}).join(', ')).join('. ')}.</desc><g class="rb-chart-grid">${[0,25,50,75,100].map(n=>`<line x1="48" x2="434" y1="${bottom-height*n/100}" y2="${bottom-height*n/100}"/><text x="35" y="${bottom-height*n/100+4}" text-anchor="end">${n}</text>`).join('')}</g>${groups}</svg></div>`;
 }
 function trialMarkup(){
   return `<div class="wrap rb-module" id="real-world-results"><div class="prose rb-subhead" id="method-hardware"><p class="eyebrow">Sim to real</p><h3>Generated data. <span class="rb-nowrap">Real-world</span> evaluation.</h3></div>
-  ${strip(1)}<div class="rb-results-grid"><div class="rb-card"><h4>Success on the real robot</h4><p class="rb-note">10 planned trials per policy</p>${chartBars()}</div>
-  <div class="rb-card"><p class="eyebrow">Every trial</p><h4>See the result. Watch the run.</h4><div class="rb-switch" role="group" aria-label="Real-world evaluation task">${tasks.map(t=>button('matrix-task',t,taskNames[t])).join('')}</div><div class="rb-matrix"></div><p class="rb-note">✓ Success　× Failure · Click a cell to watch</p></div></div>
+  ${strip(1)}<div class="rb-results-grid">
+  <section class="rb-card rb-chart-card" aria-labelledby="rb-summary-title"><div class="rb-results-heading"><h4 id="rb-summary-title">Success on the real robot</h4><button type="button" data-results-replay aria-label="Replay results animation" title="Replay animation">↻</button></div>${chartBars()}<p class="rb-results-note">10 trials per policy · Success rate (%)</p></section>
+  <section class="rb-card rb-matrix-card" aria-labelledby="rb-matrix-title"><div class="rb-results-heading"><h4 id="rb-matrix-title">See the result. Watch the run.</h4></div><div class="rb-matrix"></div><p class="rb-results-note rb-matrix-key"><span><b>✓</b> Success</span><span class="rb-failure-key"><b>×</b> Failure</span><span>Click a cell to watch</span></p></section></div>
   <div class="prose rb-prose">${paras(copy.trials)}</div>
   <section class="rb-trial-player"><p class="eyebrow">Watch every trial · Top camera</p><h4>Same layout. Same architecture. Different outcomes.</h4><div class="rb-selector"></div><div class="rb-trial-label" aria-live="polite"></div><div class="rb-films"></div>
   <div class="rb-transport"><button type="button" class="rb-action" data-play-all>Play all</button><button type="button" data-reset>Replay</button><input type="range" aria-label="All three trial videos timeline in seconds" step=".05" value="0" min="0"><output></output><select aria-label="Trial playback speed">${[.5,1,1.5,2,4].map(n=>'<option value="'+n+'" '+(n===4?'selected':'')+'>'+n+'×</option>').join('')}</select></div>
@@ -263,16 +271,16 @@ function mountTrials(root){
   range.oninput=()=>seek(Number(range.value));
   speed.onchange=()=>videos.forEach(v=>v.playbackRate=Number(speed.value));
   const buildMatrix=()=>{
-    mark(root,'[data-matrix-task]',task,'matrixTask');
-    matrix.innerHTML='<table><caption>'+taskNames[task]+' · Five layouts, two trials</caption><thead><tr><th>Layout</th><th>Trial</th>'+models.map(m=>'<th>'+policies[m]+'</th>').join('')+'</tr></thead><tbody>'+
-    [1,2,3,4,5].flatMap(l=>[1,2].map(t=>'<tr>'+(t===1?'<th rowspan="2" scope="rowgroup">'+String(l).padStart(2,'0')+'</th>':'')+'<td>'+t+'</td>'+models.map(m=>{
-      const r=current(m,l,t),result=r.success?'Success':'Failure';
-      return '<td><button type="button" data-trial-cell="'+l+'-'+t+'-'+m+'" data-success="'+r.success+'" aria-label="'+taskNames[task]+', layout '+l+', trial '+t+', '+policies[m]+', '+result+'">'+(r.success?'✓':'×')+'</button></td>';
-    }).join('')+'</tr>')).join('')+'</tbody></table>';
+    matrix.innerHTML='<table aria-label="Real-world evaluation results for both tasks"><thead><tr><th rowspan="2" scope="col">Layout</th>'+models.map(m=>'<th colspan="2" scope="colgroup" class="rb-policy-'+m+'"><span class="rb-matrix-policy"><i></i>'+policies[m]+'</span></th>').join('')+'</tr><tr>'+models.map(()=>'<th scope="col"><span class="mw-visually-hidden">Trial </span>1</th><th scope="col"><span class="mw-visually-hidden">Trial </span>2</th>').join('')+'</tr></thead>'+
+    tasks.map(taskId=>'<tbody><tr class="rb-matrix-group"><th colspan="7" scope="rowgroup">'+taskNames[taskId]+'</th></tr>'+
+      [1,2,3,4,5].map(l=>'<tr><th scope="row">'+String(l).padStart(2,'0')+'</th>'+models.map(m=>[1,2].map(t=>{
+        const r=records.find(r=>r.task===taskId&&r.model===m&&r.layout===l&&r.trial===t),result=r.success?'Success':'Failure';
+        return '<td><button type="button" class="rb-policy-'+m+'" data-trial-cell="'+taskId+'-'+l+'-'+t+'-'+m+'" data-success="'+r.success+'" aria-label="'+taskNames[taskId]+', layout '+l+', trial '+t+', '+policies[m]+', '+result+'. Watch recording." title="'+taskNames[taskId]+' · Layout '+l+' · Trial '+t+' · '+policies[m]+' · '+result+'">'+(r.success?'✓':'×')+'</button></td>';
+      }).join('')).join('')+'</tr>').join('')+'</tbody>').join('')+'</table>';
   };
   function select(autoplay=false){
     stop();epoch++;
-    root.querySelectorAll('[data-trial-cell]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trialCell===layout+'-'+trial+'-'+focus)));
+    root.querySelectorAll('[data-trial-cell]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trialCell===task+'-'+layout+'-'+trial+'-'+focus)));
     const rows=models.map(m=>current(m));
     const picker=player.querySelector('.rb-selector');
     picker.innerHTML='<label>Task<select data-pick="task">'+tasks.map(id=>'<option value="'+id+'" '+(id===task?'selected':'')+'>'+taskNames[id]+'</option>').join('')+'</select></label><label>Layout<select data-pick="layout">'+[1,2,3,4,5].map(n=>'<option '+(n===layout?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Trial<select data-pick="trial">'+[1,2].map(n=>'<option '+(n===trial?'selected':'')+'>'+n+'</option>').join('')+'</select></label>';
@@ -293,12 +301,22 @@ function mountTrials(root){
     player.querySelector('.rb-record-info').innerHTML=rows.map(r=>'<p><strong>'+policies[r.model]+'</strong><br><code>'+r.run+'</code><br>'+r.frames+' frames · '+r.duration.toFixed(2)+' s · '+r.fps+' fps</p>').join('');
     if(autoplay)start();
   }
-  matrix.onclick=e=>{const b=e.target.closest('[data-trial-cell]');if(!b)return;const s=b.dataset.trialCell.split('-');layout=Number(s[0]);trial=Number(s[1]);focus=s[2];select();player.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});};
-  root.querySelectorAll('[data-matrix-task]').forEach(b=>b.onclick=()=>{task=b.dataset.matrixTask;focus='';layout=1;trial=1;buildMatrix();select()});
-  player.querySelector('.rb-selector').onchange=e=>{const item=e.target.dataset.pick;if(!item)return;if(item==='task'){task=e.target.value;buildMatrix()}else if(item==='layout')layout=Number(e.target.value);else trial=Number(e.target.value);focus='';select();player.querySelector('[data-pick="'+item+'"]').focus()};
+  matrix.onclick=e=>{const b=e.target.closest('[data-trial-cell]');if(!b)return;const s=b.dataset.trialCell.split('-');task=s[0];layout=Number(s[1]);trial=Number(s[2]);focus=s[3];select();player.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});};
+  player.querySelector('.rb-selector').onchange=e=>{const item=e.target.dataset.pick;if(!item)return;if(item==='task')task=e.target.value;else if(item==='layout')layout=Number(e.target.value);else trial=Number(e.target.value);focus='';select();player.querySelector('[data-pick="'+item+'"]').focus()};
   new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(films);
   buildMatrix();select();
+  const summary=root.querySelector('.rb-results-grid');
+  const reveal=()=>summary.classList.add('rb-results-visible');
+  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){reveal();observer.disconnect()}},{threshold:.15});
+  observer.observe(summary);
+  root.querySelector('[data-results-replay]').onclick=()=>{
+    summary.classList.remove('rb-results-visible');
+    // Restart only the result animation; the selected recording stays in place.
+    void summary.offsetWidth;
+    reveal();
+  };
 }
+
 function policyMarkup(){
   return `<div class="wrap rb-module" id="policy-curves"><header class="prose rb-subhead"><p class="eyebrow">Policy evaluation</p><h3>Evaluating policies inside MoRA-World</h3></header>${strip(2)}
   <div class="rb-eval-layout" id="policy-real-sim"><figure class="rb-scatter"><h4>Real-world vs. simulation success</h4><div class="rb-legend"><span><i></i>ID · In-domain</span><span><i></i>OOD · Out-of-domain</span></div><div class="rb-plot"></div><div class="rb-line-key"><span>Linear fit</span><span>Ideal agreement</span></div><label class="rb-point-select">Inspect point<select></select></label><output class="rb-point-info" aria-live="polite"></output></figure><div class="rb-prose">${paras(copy.evaluation)}</div></div>

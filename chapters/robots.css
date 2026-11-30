@@ -65,30 +65,60 @@
 .rb-inspect-view[data-camera=left] video,.rb-inspect-view[data-camera=right] video{width:300%;height:auto;left:-200%}
 .rb-inspect-view[data-camera=left] video{top:-6.6667%}.rb-inspect-view[data-camera=right] video{top:-106.6667%}
 .rb-inspect-transport input{flex:1}
-.rb-results-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px)}
+.rb-results-grid{--rb-real:#8d969d;--rb-sim:#00b5cf;--rb-mixed:var(--green);--rb-failure:#963e42;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px}
 .rb-card,.rb-trial-player,.rb-scatter,.rb-policy{min-width:0;padding:clamp(16px,2.5vw,36px);border:1px solid var(--line);border-radius:12px}
 .rb-card .eyebrow,.rb-stage-copy .eyebrow,.rb-trial-player .eyebrow,.rb-block-title .eyebrow{margin:0 0 10px}
 .rb-note{line-height:1.6}
-.rb-bars{display:grid;gap:28px;margin:24px 0}
-.rb-bars h5{margin-bottom:12px!important;font-size:clamp(1.1rem,1.85vw,1.55rem)}
-.rb-bar{display:grid;grid-template-columns:6.4em 1fr 3em;align-items:center;gap:8px;font:12px var(--mono);margin:16px 0}
-.rb-bar>i{height:14px;background:var(--rb-surface);border-radius:2px;overflow:hidden}
-.rb-bar i b{display:block;height:100%;border:1px solid var(--muted);border-radius:2px}
-.rb-fill-real{background:var(--muted)}.rb-fill-sim{background:#00bce8}.rb-fill-mixed{background:var(--green)}
-.rb-bar strong{text-align:right}
+.rb-results-grid .rb-card{display:flex;flex-direction:column;padding:clamp(18px,2.1vw,28px);background:var(--panel)}
+.rb-results-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-bottom:12px}
+#back .rb-results-heading h4{font-size:clamp(18px,1.65vw,23px);letter-spacing:-.035em;line-height:1.25;text-wrap:normal}
+#back [data-results-replay]{padding:0;flex:0 0 32px;min-width:32px;min-height:32px;border:0;background:transparent;color:var(--muted);font:24px/1 var(--mono)}
+#back [data-results-replay]:hover{background:var(--paper);color:var(--ink)}
+.rb-policy-real{--rb-policy:var(--rb-real)}.rb-policy-sim{--rb-policy:var(--rb-sim)}.rb-policy-mixed{--rb-policy:var(--rb-mixed)}
+.rb-results-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted)}
+.rb-results-legend span,.rb-matrix-policy{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.rb-results-legend i,.rb-matrix-policy i{width:8px;height:8px;flex-shrink:0;background:var(--rb-policy);border-radius:2px}
+.rb-chart-area{display:grid;align-items:center;flex:1;padding-top:12px}
+.rb-success-chart{display:block;width:100%;height:auto;overflow:visible}
+.rb-chart-grid line{stroke:var(--line);stroke-width:1;stroke-dasharray:2 5}
+.rb-chart-grid text{font:11px var(--mono);fill:var(--muted)}
+.rb-chart-bar rect{fill:var(--rb-policy);transform-box:fill-box;transform-origin:center bottom}
+.rb-chart-bar text{fill:var(--ink);font:600 15px var(--mono)}
+.rb-chart-task{fill:var(--ink);font:500 14px Montserrat,sans-serif;letter-spacing:-.3px}
+.rb-results-visible .rb-chart-bar rect{animation:rb-bar-rise 850ms var(--ease) var(--delay) both}
+.rb-results-visible .rb-chart-bar text{animation:rb-result-reveal 400ms ease calc(var(--delay) + .45s) both}
+@keyframes rb-bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rb-result-reveal{from{opacity:0}to{opacity:1}}
+#back .rb-results-note{margin:16px 0 0;font:11px/1.5 var(--mono);color:var(--muted)}
+.rb-chart-card .rb-results-note{text-align:center!important}
 .rb-switch{margin-block:14px}
 #back .rb-switch button{border-radius:9999px}
 .rb-matrix{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .rb-matrix table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
-.rb-matrix tr{height:auto}
-.rb-matrix caption{font-size:.76rem;color:var(--muted);text-align:left;margin:3px 0 11px}
-.rb-matrix th,.rb-matrix td{padding:2px 0;vertical-align:middle;text-align:center}
-.rb-matrix thead th{border-bottom:1px solid var(--line);white-space:normal;font-size:.73rem;font-weight:500}
-.rb-matrix tbody tr:nth-child(even){border-bottom:1px solid var(--line)}.rb-matrix th[rowspan]{border-bottom:1px solid var(--line);font-size:1.02rem}
-.rb-matrix tbody tr:nth-child(odd){border-top:1px solid var(--line)}
-#back .rb-matrix button{padding:0;border:1px solid var(--line);font:19px/1 var(--mono);background:var(--paper);color:var(--ink);width:clamp(44px,4vw,57px);min-height:44px}
-#back .rb-matrix button[data-success=true]{background:color-mix(in srgb,var(--green) 24%,var(--paper))}
+.rb-matrix th,.rb-matrix td{padding:2px;vertical-align:middle;text-align:center;font-weight:400}
+.rb-matrix thead th{font-size:11px;color:var(--muted)}
+.rb-matrix thead tr:first-child th{padding-bottom:7px}
+.rb-matrix thead th[rowspan]{width:50px;text-align:left}
+.rb-matrix thead tr:last-child th{font-size:10px;padding-bottom:6px}
+.rb-matrix tbody th[scope=row]{text-align:left;font-size:12px;color:var(--muted)}
+.rb-matrix td:nth-child(even){padding-left:9px}
+.rb-matrix thead tr:last-child th:nth-child(odd){padding-left:9px}
+.rb-matrix .rb-matrix-group th{text-align:left;padding:12px 0 7px;border-top:1px solid var(--line);font:600 12px/1.4 Montserrat,sans-serif;color:var(--ink)}
+.rb-matrix tbody+tbody .rb-matrix-group th{padding-top:16px}
+.rb-matrix tbody tr:last-child td,.rb-matrix tbody tr:last-child th[scope=row]{padding-bottom:11px}
+#back .rb-matrix button{display:block;padding:0;border:1px solid transparent;border-radius:5px;font:16px/1 var(--mono);width:100%;min-width:0;min-height:30px;background:color-mix(in srgb,var(--rb-failure) 6%,var(--panel));color:var(--rb-failure)}
+#back .rb-matrix button[data-success=true]{background:color-mix(in srgb,var(--rb-policy) 27%,var(--panel));color:var(--ink)}
+#back .rb-matrix button:hover{border-color:var(--rb-policy);filter:brightness(.96)}
 #back .rb-matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+#back .rb-matrix button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.rb-results-visible .rb-matrix tbody{animation:rb-result-reveal 650ms ease both}
+.rb-results-visible .rb-matrix tbody+tbody{animation-delay:160ms}
+.rb-matrix-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:auto!important;padding-top:8px}
+.rb-matrix-key b{font-size:14px;font-weight:400}
+.rb-matrix-key .rb-failure-key{color:var(--rb-failure)}
+[data-theme=dark] .rb-results-grid{--rb-failure:#d18486}
+[data-theme=dark] #back .rb-matrix button[data-success=false]{background:color-mix(in srgb,var(--rb-failure) 12%,var(--panel))}
+@media (pointer:coarse){#back .rb-matrix button{min-height:44px}}
 .rb-trial-player{scroll-margin-top:80px}
 .rb-selector{margin-block:18px 9px}
 .rb-selector label,.rb-filters label{color:var(--muted)}
@@ -138,14 +168,12 @@
   .rb-eval-layout .rb-scatter{max-width:570px;margin-inline:auto;width:100%}
   .rb-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rb-stage-layout{gap:16px}
-  .rb-bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .rb-bar{grid-template-columns:5.8em 1fr 3em}
+  .rb-chart-area{max-width:520px;width:100%;margin-inline:auto}
 }
 @media (max-width:600px){
   #back .rb-module{margin-block:45px}
   .rb-steps{grid-template-columns:1fr 1fr}
-  .rb-record-info,.rb-demo-films,.rb-films,.rb-bars{grid-template-columns:1fr}
-  .rb-bars{gap:12px}
+  .rb-record-info,.rb-demo-films,.rb-films{grid-template-columns:1fr}
   .rb-tldr{grid-template-columns:1fr;gap:6px}
   .rb-selector{gap:8px}
   .rb-transport input{order:10;flex:1 0 100%;width:100%}
@@ -156,6 +184,11 @@
   .rb-prose.rb-outlook{margin-right:0}
   .rb-point-select{align-items:flex-start;flex-direction:column}
   .rb-pair-tags{letter-spacing:0}
+  .rb-results-grid .rb-card{padding:18px 14px}
+  .rb-matrix thead th[rowspan]{width:42px}
+  .rb-matrix-policy{gap:4px;font-size:10px}
+  .rb-matrix-policy i{width:6px;height:6px}
+  .rb-matrix td:nth-child(even),.rb-matrix thead tr:last-child th:nth-child(odd){padding-left:5px}
 }
 @media(prefers-reduced-motion:reduce){#back *,#back *:before,#back *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 #back .rb-duet>h4{color:#fff;background:#141614;font-size:clamp(1.1rem,1.7vw,1.5rem);padding:16px 18px}
