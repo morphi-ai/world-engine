@@ -1,3 +1,5 @@
+import { groupedVideos } from './inline-video.js';
+export { inlinePlayback } from './inline-video.js';
 import { MEDIA_BASE } from './data.js';
 import { previews } from './previews/index.js';
 
@@ -31,8 +33,9 @@ const posterAhead = new IntersectionObserver(entries => {
 const near = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) loadVideo(entry.target);
 }, {rootMargin: '70px 0px'});
+
 const visible = new IntersectionObserver(entries => {
-  for (const {target, isIntersecting} of entries) if (!isIntersecting && !target.paused) target.pause();
+  for (const {target, isIntersecting} of entries) if (!isIntersecting && !groupedVideos.has(target) && !target.paused) target.pause();
 });
 const attached = new WeakSet(), firstFrame = new WeakSet();
 

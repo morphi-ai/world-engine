@@ -9,7 +9,7 @@
 <meta property="og:image" content="previews/cover-share.jpg">
 <link rel="icon" href="brand/morphi-mark.svg" type="image/svg+xml">
 <link rel="preload" href="brand/montserrat.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=cover-gap-1"><link rel="stylesheet" href="chapters/control.css"><link rel="stylesheet" href="chapters/continuity.css?v=1130v2-vr"><link rel="stylesheet" href="chapters/robots.css?v=results-motion-2"><link rel="stylesheet" href="light-ui.css?v=light-cover-1">
+<link rel="stylesheet" href="styles.css?v=inline-playback"><link rel="stylesheet" href="chapters/control.css"><link rel="stylesheet" href="chapters/continuity.css?v=1130v2-vr"><link rel="stylesheet" href="chapters/robots.css?v=results-motion-2"><link rel="stylesheet" href="light-ui.css?v=light-cover-1">
 </head>
 <body>
 <a class="skip" href="#top">Skip to research</a>
@@ -43,7 +43,7 @@
     <nav class="proof" aria-label="Core capabilities"><a href="#bring">Create ↘</a><a href="#stay">Experience ↘</a><a href="#back">Learn ↘</a></nav></div></div>
     <details class="contents" open><summary><span>Contents</span><span>01 — 06</span></summary><nav class="contents-grid" aria-label="Contents"></nav></details>
     <figure class="cinema" id="take"><div class="cinema-bar"><span><i></i> <span class="product-name">MoRA-World</span> / Overview</span><div><button id="sound" aria-label="Unmute overview video">[ UNMUTE ]</button><button id="full" aria-label="Fullscreen overview video">[ FULLSCREEN ]</button></div></div>
-    <div class="cinema-screen"><video id="overview-film" controls playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><button id="film-cover" type="button" aria-label="Play MoRA-World overview"><img src="previews/overview-9s.webp" loading="lazy" decoding="async" alt=""><span><i class="play-symbol"></i><b>Play overview</b></span></button><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div></figure>
+    <div class="cinema-screen"><video id="overview-film" poster="previews/overview-9s.webp" playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div></figure>
     <article class="prose overview-story" id="practice-overview"><h3 id="practice-overview-title">A hybrid world model for robot learning</h3>
 <p class="mw-practice-lead mw-prose">A physics simulator can tell a robot what happens when it acts, but making that look real across many scenes takes detailed visual assets. <span class="product-name">MoRA-World</span> is a <span class="mw-hybrid">hybrid neural simulation</span>: <strong>geometry from simulation specifies what happens, and a learned video model generates what the robot sees.</strong> With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a grey-box scene.</p>
 <p class="mw-prose">Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments. Viewpoint memory keeps the scene consistent when the robot looks away and back, and a distilled version runs fast enough to steer live.</p>
@@ -137,5 +137,5 @@
 }</code></pre></div></section></div></section>
 </main>
 <footer class="end"><div class="end-pattern" aria-hidden="true"></div><div class="wrap"><div class="end-head"><span class="brand-box"><img src="brand/morphi-white.svg" alt="MORPHI"></span><a href="#cover">Back to top ↑</a></div><div class="end-team"><p class="eyebrow">Team</p><h2>MoRA-World Team</h2><a class="cta" href="https://job.morphi.com/">View open roles →</a></div><div class="copyright">MoRA-World · MORPHI · 2026</div></div></footer>
-<script type="module" src="app.js?v=results-motion-2"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=4"></script>
+<script type="module" src="app.js?v=inline-playback"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=inline-playback"></script>
 </body></html>

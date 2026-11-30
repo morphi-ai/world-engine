@@ -594,6 +594,12 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 @font-face{font-family:"Inter";src:url("../../../../brand/montserrat.ttf") format("truetype");font-weight:100 900}
 @font-face{font-family:"JetBrains Mono";src:local("SFMono-Regular"),local("SF Mono"),local("Menlo"),local("Consolas")}
 #heroStack,.hero-blog{display:none!important}</style>
+<style>
+.hero-controls :is(#heroProgress,[data-progress]), #progress, #time, #lensProgress, #lensTime { display:none }
+:is(#heroPlay,.hero-controls [data-play],#play,#restart,#autoPlay,#lensPlay):not(:focus-visible) {
+  position:absolute; clip-path:inset(50%); width:1px; height:1px; padding:0; overflow:hidden;
+}
+</style>
 </head>
 <body>
 <!-- ICONS_START -->

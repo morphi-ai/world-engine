@@ -220,6 +220,8 @@ def main():
         fragment = BeautifulSoup(str(element), 'html.parser')
         if name == 'policy':
             update_policy_demos(fragment)
+            for video in fragment.select('video[controls]'):
+                del video['controls']
         if name == 'data':      # wording used on the live page
             for node in fragment.select('.mw-examples-toggle'):
                 node.contents[-1].replace_with('See examples')

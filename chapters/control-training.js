@@ -1,4 +1,4 @@
-import {mediaUrl, previewUrl, setVideo, loadVideo} from '../media.js';
+import {mediaUrl, previewUrl, setVideo, loadVideo} from '../media.js?v=inline-playback';
 import {atlas, studies, copy} from './control-data.js';
 
 const categories=[

@@ -1,9 +1,10 @@
+import { inlineVideo } from './inline-video.js';
 import { chapters, contentsLinks } from './data.js';
-import { setVideo, loadVideo } from './media.js';
+import { setVideo, loadVideo } from './media.js?v=inline-playback';
 import { mountCover } from './cover.js';
-import { mountControl } from './chapters/control.js';
-import { mountContinuity } from './chapters/continuity.js?v=architecture-copy-1';
-import { mountRobots } from './chapters/robots.js?v=results-motion-2';
+import { mountControl } from './chapters/control.js?v=inline-playback';
+import { mountContinuity } from './chapters/continuity.js?v=inline-playback';
+import { mountRobots } from './chapters/robots.js?v=inline-playback';
 
 const $ = s => document.querySelector(s);
 mountCover();
@@ -79,18 +80,7 @@ try{switchTheme(localStorage.getItem('moraworld-reading-theme')==='dark'?'dark':
 theme.onclick=()=>{switchTheme(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem('moraworld-reading-theme',root.dataset.theme)}catch{}};
 const film=$('#overview-film');
 setVideo(film,'assets-v22/MoraWorld-overview-v3.mp4?v=ae3209d8','assets-v22/MoraWorld-overview-v3.jpg');
-const filmCover=$('#film-cover');
-function playOverview(){
-  loadVideo(film);
-  filmCover.querySelector('b').textContent='Loading…';
-  film.play().catch(()=>{filmCover.querySelector('b').textContent='Play overview'});
-}
-filmCover.onclick=playOverview;
-film.addEventListener('playing',()=>{filmCover.hidden=true});
-$('.hero-actions .cta').addEventListener('click', e=>{
-  if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
-  playOverview();
-});
+inlineVideo(film, loadVideo);
 $('#sound').onclick=()=>{film.muted=!film.muted};
 film.addEventListener('volumechange',()=>{const action=film.muted?'Unmute':'Mute';$('#sound').textContent='[ '+action.toUpperCase()+' ]';$('#sound').setAttribute('aria-label',action+' overview video')});
 $('#full').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen()?.catch(()=>{})}else if($('#take').requestFullscreen){$('#take').requestFullscreen().catch(()=>{})}else if(film.webkitEnterFullscreen){film.webkitEnterFullscreen()}};

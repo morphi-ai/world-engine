@@ -44,3 +44,11 @@ body.mw-legacy{min-height:0;display:flow-root}
 :root[data-theme=light] [data-kind=c]{--c:#B07D12!important}
 :root[data-theme=light] [data-kind=m]{--c:#128379!important}
 :root[data-theme=light] [data-kind=f]{--c:#CF4560!important}
+
+/* Keyboard users can still focus the motion toggles. */
+:is(#mx-play, #mx-restart, #mg-play, #mg-restart, .ev-motion, .mw-play):not(:focus-visible) {
+  position:absolute !important; width:1px !important; height:1px !important;
+  min-width:0 !important; min-height:0 !important; padding:0 !important;
+  clip-path:inset(50%); overflow:hidden;
+}
+#mx-seek, #mx-time, #mg-time, #mg-clock, .mg-timeline-label { display:none }

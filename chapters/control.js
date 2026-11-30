@@ -1,4 +1,4 @@
-import {mediaUrl, setVideo, loadVideo} from '../media.js';
+import {inlinePlayback, mediaUrl, setVideo, loadVideo} from '../media.js?v=inline-playback';
 import {cases, platforms, clips, copy} from './control-data.js';
 import {mountTraining} from './control-training.js';
 import {mountMotion} from './control-motion.js';
@@ -38,7 +38,7 @@ export function mountControl() {
           <div class="dc-control"><span class="dc-label">Camera</span><div class="dc-row" role="group" aria-label="Camera"><button data-view="multi" aria-pressed="true">Three views</button><button data-view="main" aria-pressed="false">Main</button></div></div>
         </div>
         <div class="dc-pair">${[['input','Input / Visual reference'],['generated','Output / Generated RGB']].map(([id,label])=>`<div class="dc-screen"><span class="dc-screen-label">${label}</span><video muted playsinline data-role="${id}" aria-label="${label}"></video></div>`).join('')}</div>
-        <div class="dc-transport"><button data-play>Play</button><input data-time type="range" min="0" max="5" step=".01" value="0" aria-label="Shared timeline in seconds"><time>0.00 / 5.00 s</time></div>
+        <div class="dc-transport"><input data-time type="range" min="0" max="5" step=".01" value="0" aria-label="Shared timeline in seconds"><time>0.00 / 5.00 s</time></div>
         <div class="dc-foot" data-camera-note></div>
         <details class="dc-studies dc-task-library"><summary>Choose an example · 10 tasks</summary><div class="dc-task-grid" role="group" aria-label="Task previews"></div></details>
       </div><figcaption>The two views share a timeline from approach to contact.</figcaption></figure>
@@ -64,9 +64,9 @@ export function mountControl() {
 
 function mountComparison(root) {
   const pair = [...root.querySelectorAll('video')];
-  const master = pair[1], seek = q(root,'[data-time]'), button = q(root,'[data-play]');
+  const master = pair[1], seek = q(root,'[data-time]');
   const views = [...root.querySelectorAll('[data-view]')], levels = [...root.querySelectorAll('[data-mode]')];
-  let mode='scene', view='multi', task=0, cue=0, ticket=0, playing=false, intent=false, syncFrame=0;
+  let mode='scene', view='multi', task=0, cue=0, ticket=0, playing=false, syncFrame=0;
   function paintTime(t) {
     seek.value = t;
     q(root,'time').textContent = Number(t).toFixed(2)+' / 5.00 s';
@@ -76,7 +76,6 @@ function mountComparison(root) {
     cancelAnimationFrame(syncFrame);syncFrame=0;
     playing = false;
     pair.forEach(v=>v.pause());
-    button.textContent='Play';
   }
   async function start() {
     const stamp=++ticket;
@@ -85,7 +84,7 @@ function mountComparison(root) {
     try {
       await Promise.all(pair.map(v=>v.play()));
       if (stamp!==ticket) return;
-      playing=true; button.textContent='Pause';
+      playing=true;
       function synchronize(){
         if(!playing || stamp!==ticket)return;
         const other=pair[0];
@@ -105,10 +104,8 @@ function mountComparison(root) {
     pair.forEach(v=>{if(v.readyState>=1) v.currentTime=Math.min(cue,v.duration || 5);});
   }
   function select(preserve) {
-    const resume = intent && !document.hidden;
     const t = preserve ? Number(seek.value) : 0;
     stop(); cue=t;
-    const version=ticket;
     const selectedView = mode==='action' ? 'main' : view;
     views.forEach(b=>{
       b.disabled=mode==='action' && b.dataset.view==='multi';
@@ -125,16 +122,14 @@ function mountComparison(root) {
       v.onloadedmetadata=()=>{v.currentTime=Math.min(cue,v.duration);};
     });
     paintTime(t);
-    if(resume && version===ticket) start();
+    updatePlayback();
   }
-  button.onclick=()=>{if(playing || intent){intent=false;stop();}else{intent=true;start();}};
+  const updatePlayback = inlinePlayback(q(root,'.dc-pair'), master, start, stop);
   seek.oninput=()=>setTime(Number(seek.value));
   q(root,'[data-case]').onchange=e=>{task=Number(e.target.value);select(false);};
   for(const b of levels)b.onclick=()=>{mode=b.dataset.mode;select(true);};
   for(const b of views)b.onclick=()=>{view=b.dataset.view;select(true);};
-  master.onended=()=>{intent=false;stop(); setTime(5);};
-  new IntersectionObserver(([e])=>{if(!e.isIntersecting){intent=false;stop();}}).observe(q(root,'.dc-pair'));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){intent=false;stop();}});
+  master.onended=()=>{stop(); setTime(0); updatePlayback();};
   const library=q(root,'.dc-task-library');
   library.addEventListener('toggle',()=>{
     const group=q(library,'.dc-task-grid');

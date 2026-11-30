@@ -1,4 +1,4 @@
-import {mediaUrl,setVideo,loadVideo} from '../media.js';
+import {mediaUrl,setVideo,loadVideo} from '../media.js?v=inline-playback';
 import {movement} from './control-data.js';
 
 const q=(el,sel)=>el.querySelector(sel);

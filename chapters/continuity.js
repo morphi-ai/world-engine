@@ -1,4 +1,4 @@
-import { mediaUrl, previewUrl, setVideo, loadVideo } from '../media.js';
+import { inlinePlayback, mediaUrl, previewUrl, setVideo, loadVideo } from '../media.js?v=inline-playback';
 import { methodMarkup } from './continuity-method-data.js';
 import { mountMethod } from './continuity-method.js';
 import { memoryScenes, vrGroups, longRollouts, memoryStudy } from './continuity-data.js?v=vr-gallery-1';
@@ -24,14 +24,16 @@ function chapterHeader(number, topic, title, text) {
 function videoPanel(label, extra = '') {
   return `<figure class="ct-view ${extra}"><div class="ct-viewport"><video muted playsinline preload="metadata" aria-label="${escapeText(label)}"></video></div><figcaption>${escapeText(label).replace('MoRA-World', '<span class="product-name">MoRA-World</span>')}</figcaption></figure>`;
 }
-function playerBar(extra = '') {
-  return `<div class="ct-player-bar"><button type="button" class="ct-play">Play</button><input class="ct-position" type="range" min="0" max="1" step="0.01" value="0" aria-label="Playback position in seconds"><output class="ct-clock">0.0 s</output>${extra}</div>`;
+function playerBar(extra = '', auto = false) {
+  return `<div class="ct-player-bar">${auto ? '' : '<button type="button" class="ct-play">Play</button>'}<input class="ct-position" type="range" min="0" max="1" step="0.01" value="0" aria-label="Playback position in seconds"><output class="ct-clock">0.0 s</output>${extra}</div>`;
 }
 /* One transport drives both recordings. Controls remain usable before metadata arrives. */
 function linkedPlayer(root) {
   const videos = $$(root, 'video');
   const primary = videos[0];
   const play = $(root, '.ct-play');
+  const stage = $(root, '.ct-pair, .ct-long-view, .ct-study-demo .ct-viewport');
+  const updatePlayback = stage ? inlinePlayback(stage, primary, start, pause) : null;
   const time = $(root, '.ct-position');
   const clock = $(root, '.ct-clock');
   let rate = 1, pending = null, sequence = 0;
@@ -68,6 +70,7 @@ function linkedPlayer(root) {
     time.max = String(hint || 1);
     time.value = '0';
     clock.textContent = hint ? `0.0 / ${hint.toFixed(1)} s` : '0.0 s';
+    updatePlayback?.();
   }
   videos.forEach(video => {
     video.addEventListener('loadedmetadata', () => {
@@ -87,10 +90,10 @@ function linkedPlayer(root) {
     }
     readTime();
   });
-  primary.addEventListener('play', () => { play.textContent = 'Pause'; });
+  if (play) primary.addEventListener('play', () => { play.textContent = 'Pause'; });
   primary.addEventListener('pause', () => {
-    play.textContent = 'Play';
-    videos.slice(1).forEach(v => { if (!v.paused) v.pause(); });
+    if (play) play.textContent = 'Play';
+    if (primary.paused) videos.slice(1).forEach(v => { if (!v.paused) v.pause(); });
   });
   async function start() {
     const current = ++sequence;
@@ -99,9 +102,9 @@ function linkedPlayer(root) {
     try { await Promise.all(videos.map(v => v.play())); }
     catch { if (current === sequence) pause(); }
   }
-  play.addEventListener('click', () => primary.paused ? start() : pause());
+  play?.addEventListener('click', () => primary.paused ? start() : pause());
   time.addEventListener('input', () => seek(time.value));
-  return { setSources, seek, pause, start, setRate(value) { rate = value; videos.forEach(v => { v.playbackRate = rate; }); } };
+  return { setSources, seek, pause, setRate(value) { rate = value; videos.forEach(v => { v.playbackRate = rate; }); } };
 }
 const memoryIntro = `Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run. Viewpoint memory stores visual features together with their camera poses and intrinsics.`;
 const memoryIntro2 = `Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.`;
@@ -136,15 +139,15 @@ function vrMarkup() {
     <div class="ct-lab" data-vr><div class="ct-tools">${choices(vrGroups.map(g=>g.title),'VR demonstration category')}</div>
     <div class="ct-scene-previews" role="group" aria-label="Scene previews"></div>
     <div class="ct-pair">${videoPanel('VR operator · live')}${videoPanel('MoRA-World · generated')}</div>
-    ${playerBar()}<div class="ct-vr-meta"></div></div></figure>
+    ${playerBar('', true)}<div class="ct-vr-meta"></div></div></figure>
     <div class="prose ct-method" id="method-streaming"><h4>How MoRA-World streams interactive video</h4><p>MoRA-World builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p><p>The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
     <table class="ct-latency"><caption>Timing a live session with controller actions sampled at 45 Hz</caption><thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th></tr></thead><tbody><tr><th scope="row">Denoising one chunk</th><td>241 ms</td></tr><tr><th scope="row">Preparing, denoising and decoding one chunk</th><td>262 ms</td></tr><tr><th scope="row">Controller input to visible motion (software estimate)</th><td>663 ms</td></tr></tbody></table><p class="ct-note">On startup, the client received the first inference metadata about 0.4–0.5 s after the operator pressed Start.</p></div></section>`;
 }
 function longMarkup() {
-  return `<section class="ct-module" id="long-horizon"><div class="prose ct-intro"><p class="eyebrow">Extended rollouts</p><h3>Long-horizon generation</h3><p>Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Scrub toward the end to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p></div>
+  return `<section class="ct-module" id="long-horizon"><div class="prose ct-intro"><p class="eyebrow">Extended rollouts</p><h3>Long-horizon generation</h3><p>Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Watch the end of the rollout to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p></div>
   <figure class="wrap ct-figure" id="extended-rollouts"><figcaption class="ct-take">Shown at 8× speed for a quick overview; switch to 1× to inspect the details.</figcaption>
   <div class="ct-lab" data-long><div class="ct-tools"><label class="ct-select"><span>Rollout</span><select aria-label="Long-horizon rollout">${makeOptions(longRollouts.map(item=>item.name+' · '+item.length))}</select></label>${choices(['Quick look · 8×','Full pace · 1×'],'Long-horizon playback speed')}</div>
-  ${videoPanel('Long-horizon rollout','ct-long-view')}${playerBar()}<div class="ct-roll-note" aria-live="polite"></div></div></figure></section>`;
+  ${videoPanel('Long-horizon rollout','ct-long-view')}${playerBar('', true)}<div class="ct-roll-note" aria-live="polite"></div></div></figure></section>`;
 }
 function bindVr(root) {
   const player = linkedPlayer(root);
@@ -186,7 +189,6 @@ function bindVr(root) {
       </button>`).join('');
     bindChoices(gallery, index => {
       showClip(index);
-      player.start();
     });
     showClip(0);
   }

@@ -567,7 +567,13 @@
     const video = document.createElement('video');
     video.muted = true;
     video.playsInline = true;
-    video.controls = true;
+    video.tabIndex = 0;
+    video.setAttribute('role','button');
+    const toggle = () => video.paused ? video.play().catch(()=>{}) : video.pause();
+    video.onclick = toggle;
+    video.onkeydown = event => {
+      if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); toggle(); }
+    };
     video.preload = 'auto';
     video.setAttribute('aria-label', label);
     if (poster) video.poster = poster;
@@ -598,7 +604,7 @@
     openDetail(button, item.title, label.filter(Boolean).join(' · '), item.note, item.rolloutPrompt);
     const generated = film(item.video, 'Generated rollout', item.poster);
     mainFilm = generated.video;
-    mainFilm.autoplay = true;
+    mainFilm.autoplay = !reducedMotion.matches;
     get('dialog-media').replaceChildren(generated.figure);
     const thumbnail = clips.find(c=>c.item.id===item.id);
     if (loopPreviews()) applyRate(mainFilm,rates[rateKey()]);
@@ -636,7 +642,7 @@
     preview?.pause();
     const study = film(item.video, item.meta, item.poster);
     mainFilm = study.video;
-    mainFilm.autoplay = true;
+    mainFilm.autoplay = !reducedMotion.matches;
     get('dialog-media').replaceChildren(study.figure);
   }
   get('close').onclick = () => detail.close();

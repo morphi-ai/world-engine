@@ -1,4 +1,4 @@
-import { mediaUrl, previewUrl } from '../media.js';
+import { mediaUrl, previewUrl } from '../media.js?v=inline-playback';
 import { methodStudy as data } from './continuity-method-data.js';
 
 // Decode the original synchronized camera atlas and plot the recorded toy-cart signals.

@@ -1,4 +1,5 @@
-import { mediaUrl, setVideo, loadVideo } from '../media.js';
+import { mediaUrl, setVideo, loadVideo } from '../media.js?v=inline-playback';
+import { inlineVideo, inlinePlayback } from '../inline-video.js';
 import {copy, records} from './robots-data.js';
 
 const rootPath = 'assets/showcase/colleague-demos/robot/';
@@ -151,7 +152,9 @@ function mountRenderWipe(box, main){
   time.oninput=()=>{if(main.readyState>=1)main.currentTime=Number(time.value)};
 }
 function mountOmp(root) {
-  srcFor(root.querySelector('.rb-duet video'),'real_p017_world_tight60');
+  const duet = root.querySelector('.rb-duet video');
+  srcFor(duet,'real_p017_world_tight60');
+  inlineVideo(duet, loadVideo);
   const box=root.querySelector('.rb-stage-film'), info=root.querySelector('.rb-stage-copy');
   let currentStage=-1;
   const renderStage=i=>{
@@ -278,7 +281,7 @@ function mountTrials(root){
         return '<td><button type="button" class="rb-policy-'+m+'" style="--delay:'+((taskIndex*5+l-1)*.075+models.indexOf(m)*.045+(t-1)*.035)+'s" data-trial-cell="'+taskId+'-'+l+'-'+t+'-'+m+'" data-success="'+r.success+'" aria-label="'+taskNames[taskId]+', layout '+l+', trial '+t+', '+policies[m]+', '+result+'. Watch recording." title="'+taskNames[taskId]+' · Layout '+l+' · Trial '+t+' · '+policies[m]+' · '+result+'">'+(r.success?'✓':'×')+'</button></td>';
       }).join('')).join('')+'</tr>').join('')+'</tbody>').join('')+'</table>';
   };
-  function select(autoplay=false){
+  function select(){
     stop();epoch++;
     root.querySelectorAll('[data-trial-cell]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trialCell===task+'-'+layout+'-'+trial+'-'+focus)));
     const rows=models.map(m=>current(m));
@@ -300,11 +303,11 @@ function mountTrials(root){
     });
     films.querySelectorAll('[data-full]').forEach((b,i)=>b.onclick=()=>{const v=videos[i];v.controls=true;const pr=v.requestFullscreen?.();pr?.catch(()=>{v.controls=false});v.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)v.controls=false},{once:true});});
     player.querySelector('.rb-record-info').innerHTML=rows.map(r=>'<p><strong>'+policies[r.model]+'</strong><br><code>'+r.run+'</code><br>'+r.frames+' frames · '+r.duration.toFixed(2)+' s · '+r.fps+' fps</p>').join('');
-    if(autoplay)start();
+    updatePlayback();
   }
   matrix.onclick=e=>{const b=e.target.closest('[data-trial-cell]');if(!b)return;const s=b.dataset.trialCell.split('-');task=s[0];layout=Number(s[1]);trial=Number(s[2]);focus=s[3];select();player.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});};
   player.querySelector('.rb-selector').onchange=e=>{const item=e.target.dataset.pick;if(!item)return;if(item==='task')task=e.target.value;else if(item==='layout')layout=Number(e.target.value);else trial=Number(e.target.value);focus='';select();player.querySelector('[data-pick="'+item+'"]').focus()};
-  new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(films);
+  const updatePlayback = inlinePlayback(films, () => master, start, stop);
   buildMatrix();select();
   const panels=[...root.querySelectorAll('.rb-results-grid .rb-card')];
   panels.forEach(panel=>panel.classList.add('rb-results-ready'));

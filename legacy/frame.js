@@ -2,6 +2,11 @@
 // in-page links that point outside the instrument back to the host.
 (() => {
   const name = document.body.dataset.legacy;
+  if (name === 'policy') {
+    import('../inline-video.js').then(({inlineVideo}) => {
+      document.querySelectorAll('video').forEach(video => inlineVideo(video));
+    });
+  }
   // Viewport units in legacy.css follow the host viewport (see build.py).
   const hostViewport = () => {
     try { document.documentElement.style.setProperty('--host-vh', `${window.parent.innerHeight / 100}px`); } catch { /* cross-origin */ }
