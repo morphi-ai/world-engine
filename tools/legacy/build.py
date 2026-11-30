@@ -124,12 +124,16 @@ FONTS = """/* The original faces resolve to the MoRA-World type. */
 
 COMPONENTS = {
     'data': dict(root='.mw-training', drop=['#method-training'],
-                 head=['<script type="module" src="assets-v22/training-data/showcase.js?v=visible-counts"></script>']),
+                 head=['<script type="module" src="assets-v22/training-data/showcase.js?v=palette-counts"></script>']),
     'embodiments': dict(root='#embodiment-showcase', drop=['.ev-feature']),
     'mobile': dict(root='#mobile-showcase', drop=['header.mg-heading', '#method-mobile'],
                    head=['<script defer src="editorial/performance/startup.js?v=1"></script>']),
     'memory': dict(root='#memory-demo', drop=['header.stay-memory-heading', '#method-memory', '#memory-method-dialog'],
-                   drop_scripts=['memory-method-trigger']),
+                   drop_scripts=['memory-method-trigger'],
+                   # Timeline band on paper: only the revisit is coloured.
+                   canvas_light={'#347e73': '#128379', '#9b7543': '#8e908a', '#83ad46': '#2b4de0',
+                                 '#33342f': '#5d5f5b', '#ecede6': '#ffffff', '#20211b': '#e3e3de',
+                                 '#00000060': 'rgba(0,0,0,.18)', '#d6aa6c': '#b07d12', '#d6aa6c66': 'rgba(176,125,18,.4)'}),
     # The scatter is drawn natively by the host (themeable); keep the case switcher.
     'policy': dict(root='#policy-real-sim', drop=['.eval-blog', 'figure.prs-chart']),
 }
@@ -154,6 +158,24 @@ PAGE = """<!doctype html>
 </body>
 </html>
 """
+
+
+def canvas_shim(fragment, overrides):
+    """Canvas drawings carry their colours in script. On the light page a
+    small shim maps each literal colour through the light palette as it is
+    assigned to a 2D context (overrides first)."""
+    bl.PALETTE['morphi'] = True
+    table = {}
+    for node in fragment.find_all('script'):
+        for c in re.findall(r'#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6})\b', node.string or ''):
+            table[c.lower()] = bl.map_value(c, 'color')
+    table.update({k.lower(): v for k, v in overrides.items()})
+    pairs = ','.join(f'"{k}":"{v}"' for k, v in sorted(table.items()))
+    return ('<script>(()=>{const M={' + pairs + '};const P=CanvasRenderingContext2D.prototype;'
+            'for(const k of ["fillStyle","strokeStyle","shadowColor"]){const d=Object.getOwnPropertyDescriptor(P,k);'
+            'Object.defineProperty(P,k,{configurable:true,get(){return d.get.call(this)},set(v){'
+            'if(typeof v==="string"&&document.documentElement.dataset.theme==="light"){const m=M[v.toLowerCase()];if(m)v=m}'
+            'd.set.call(this,v)}})}})();</script>')
 
 
 def wrap_in_ancestors(element, html):
@@ -198,6 +220,9 @@ def main():
         fragment = BeautifulSoup(str(element), 'html.parser')
         if name == 'policy':
             update_policy_demos(fragment)
+        if name == 'data':      # wording used on the live page
+            for node in fragment.select('.mw-examples-toggle'):
+                node.contents[-1].replace_with('See examples')
         for selector in spec.get('drop', []):
             for node in fragment.select(selector):
                 node.decompose()
@@ -213,11 +238,15 @@ def main():
             node['style'] = host_viewport(rebrand_value(node['style']))
             if bl.COLOR_RE.search(node['style']):
                 inline_rules.append(node['style'])
+        head = list(spec.get('head', []))
+        if 'canvas_light' in spec:
+            head.insert(0, canvas_shim(fragment, spec['canvas_light']))
         body = wrap_in_ancestors(element, str(fragment))
         (OUT/f'{name}.html').write_text(PAGE.format(name=name, version=version,
-                                                    head='\n'.join(spec.get('head', [])), body=body))
+                                                    head='\n'.join(head), body=body))
 
     # Light theme of the rebranded bundle (same generator as the old page).
+    bl.PALETTE['morphi'] = True
     bl.KEYFRAMES.clear()
     bl.ROOT_VARS.clear()
     bl.find_color_keyframes(css)

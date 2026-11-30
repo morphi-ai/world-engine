@@ -106,6 +106,8 @@ def map_rgb(r, g, b, role='paint'):
         w = smooth(.035, .08, C)*smooth(.45, .6, L)
         L2 = neutral*(1-w)+accent_L*w
         C2 = C*(1-w)*.55 + w*min(C*(1.+.45*smooth(.72, .9, L)), .22)
+    if PALETTE['morphi'] and role != 'shadow':
+        L2, C2, h = morphi_light(L2, C2, h)
     lo, hi = 0., C2
     for _ in range(24):  # reduce chroma until the color fits sRGB
         rgb = from_oklab(L2, hi*math.cos(h), hi*math.sin(h))
@@ -113,6 +115,30 @@ def map_rgb(r, g, b, role='paint'):
             break
         hi = (lo+hi)/2 if lo < hi*.999 else hi*.9
     return tuple(round(lin_to_srgb(v)*255) for v in rgb)
+
+
+# The MoRA-World pages draw their accents in lime, a colour made for the dark
+# page. On paper the light theme has its own palette: ink neutrals and one
+# cobalt accent. Lime accents become cobalt and the lime-tinted neutrals of
+# the paper palette lose their cast (otherwise they read as olive and khaki).
+PALETTE = {'morphi': False}
+ACCENT_HEX = (0x2B, 0x4D, 0xE0)
+
+
+def _accent_hue():
+    L, A, B = to_oklab(*ACCENT_HEX)
+    return math.atan2(B, A)
+
+
+def morphi_light(L, C, h):
+    deg = math.degrees(h) % 360
+    if C >= .05 and (105 <= deg <= 155 or 255 <= deg <= 330):   # lime (and leftover violet) accents
+        if L > .86:                              # pale lime tints -> pale cobalt tints
+            return L, min(C, .035), _accent_hue()
+        return min(max(L, .42), .56), min(max(C*1.25, .16), .2), _accent_hue()
+    if C < .05 and 75 <= deg <= 160:            # olive / khaki neutrals -> neutral
+        return L, C*.2, h
+    return L, C, h
 
 
 def fmt(rgb, alpha=None):
@@ -360,6 +386,7 @@ def inline_styles(page):
 
 
 def build(page, out_name):
+    PALETTE['morphi'] = 'morphi' in page
     KEYFRAMES.clear()
     ROOT_VARS.clear()
     out = ROOT/out_name

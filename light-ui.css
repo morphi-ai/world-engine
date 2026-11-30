@@ -4,7 +4,15 @@
    page: white panels, hairline rules, ink type. Footage and the canvases
    that draw their own pictures stay dark, as screens set into the panel.
    Lime stays a fill; as text on white it becomes --accent-ink. */
-:root[data-theme=light]{--accent-ink:#4B6E00;--well:#F4F5F0;--hair:#D9D9D9;--control:#BDBDBD;--letterbox:#E8EAE4}
+/* Light palette. Lime is the dark page's signal colour; on paper it glares
+   and its tints turn olive. The light page is drawn in ink neutrals with one
+   cobalt accent instead: selection is ink, emphasis and progress are cobalt.
+   Surfaces that stay dark (cover, closing panel, footage screens) keep lime. */
+:root[data-theme=light]{--paper:#F6F6F3;--ink:#121312;--muted:#5D5F5B;--line:#E0E0DB;--panel:#fff;--focus:#121312;
+  --accent:#2B4DE0;--accent-soft:rgb(43 77 224 / 10%);--on-accent:#fff;--green:var(--accent);--accent-ink:var(--accent);
+  --well:#F0F0EC;--hair:#E0E0DB;--control:#C6C6C0;--letterbox:#E9E9E5}
+[data-theme=light] :is(.cover,.end,.mast.on-cover,.dc-track-layout .dc-media,.dc-track-layout .dc-track){--green:#A2E700;--focus:#A2E700}
+[data-theme=light] ::selection{color:#fff;background:var(--accent)}
 
 /* Overview film */
 [data-theme=light] .cinema{background:var(--panel);color:var(--ink);border-color:var(--hair)}
@@ -32,7 +40,8 @@
 [data-theme=light] .ct-tools{border-bottom-color:var(--hair)}
 [data-theme=light] :is(.ct-choices button,.ct-inspect button,.ct-player-bar button,.ct-tools select,.ct-speed select,.ct-compare-frames,.ct-markers button,.ct-detail button,.ct-method-wrap button){background:var(--panel);color:var(--ink);border-color:var(--control)}
 [data-theme=light] .ct-lab :is(button,select):hover,[data-theme=light] .ct-method-wrap button:hover,[data-theme=light] .ct-detail button:hover{border-color:var(--ink)}
-[data-theme=light] :is(.ct-choices,.ct-inspect,.ct-detail,.ct-method-wrap) button[aria-pressed=true],[data-theme=light] .ct-player-bar .ct-play{background:#A2E700;color:#000;border-color:#A2E700}
+[data-theme=light] :is(.ct-choices,.ct-inspect,.ct-detail,.ct-method-wrap) button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+[data-theme=light] .ct-player-bar .ct-play{background:var(--accent);color:#fff;border-color:var(--accent)}
 [data-theme=light] .ct-inspect button:disabled{color:#9A9A9A;border-color:#E3E3E3}
 [data-theme=light] :is(.ct-select,.ct-speed){color:var(--muted)}
 [data-theme=light] .ct-lab :is(button,select,input,summary):focus-visible,[data-theme=light] .h3-figure :is(button,input):focus-visible{outline-color:var(--ink)}
@@ -52,7 +61,7 @@
 [data-theme=light] .h3-main p{color:var(--muted)}
 [data-theme=light] .h3-main :is(.mw-title [data-number],.mw-modelhead>small,.mw-blockrow b,.mw-tracekey i:nth-child(1),.mw-rigkey i:nth-child(1)),[data-theme=light] .h3-timeline .h3-time-head button b{color:var(--accent-ink)}
 [data-theme=light] .h3-main :is(.mw-panel,.h3-core,.mw-signal,.mw-lookup,.h3-memory,.mw-anchor,.mw-denoise){border-color:var(--hair);background:var(--well)}
-[data-theme=light] .h3-main .h3-core{border-top-color:#A2E700}
+[data-theme=light] .h3-main .h3-core{border-top-color:var(--accent)}
 [data-theme=light] .h3-main .mw-block{border-color:var(--hair);background:var(--panel)}
 [data-theme=light] .h3-main :is(.mw-ports>div,.mw-latent,.mw-memport){border-top-color:var(--hair)}
 [data-theme=light] .h3-main .mw-tokens.anchor i{background:var(--ink)}
@@ -61,7 +70,7 @@
 [data-theme=light] .h3-main .mw-bank-labels{color:var(--muted)}
 [data-theme=light] .h3-timeline{border-top-color:var(--hair)}
 [data-theme=light] .h3-timeline .mw-film button{border-color:var(--control)}
-[data-theme=light] .h3-timeline .mw-film button.active{border-color:#A2E700}
+[data-theme=light] .h3-timeline .mw-film button.active{border-color:var(--accent)}
 [data-theme=light] .h3-timeline .mw-track i{background:var(--hair)}
 [data-theme=light] .h3-timeline .mw-track .past{background:#9A9A9A}
 
@@ -71,3 +80,15 @@
 [data-theme=light] .rb-pair-tags{background:var(--well);color:var(--ink)}
 [data-theme=light] .rb-pair-tags span+span{border-left-color:var(--hair)}
 [data-theme=light] .rb-pair-tags span+span:before{color:var(--accent-ink)}
+
+/* Accents on paper: selected controls are ink, primary actions and live
+   marks are cobalt. */
+[data-theme=light] .contents-grid a:hover b{color:#fff}
+[data-theme=light] :is(.dc-shell button[aria-pressed="true"],.dc-example-btn[aria-expanded="true"]){background:var(--ink);color:#fff;border-color:var(--ink)}
+[data-theme=light] #back :is(button[aria-pressed=true],.rb-steps button[aria-pressed=true]){color:#fff;background:var(--ink);border-color:var(--ink)}
+[data-theme=light] #back button.rb-action{color:#fff;background:var(--accent);border-color:var(--accent)}
+[data-theme=light] .rb-steps [aria-pressed=true] small{color:rgb(255 255 255 / 72%)}
+[data-theme=light] .ct-pair .ct-on figcaption{color:var(--accent)}
+[data-theme=light] :is(.ct-player-bar input[type=range],.ct-wipe-row input,.h3-timeline input){accent-color:var(--accent)}
+[data-theme=light] .ct-lab :is(button,select,input,summary):focus-visible,[data-theme=light] .h3-figure :is(button,input):focus-visible{outline-color:var(--accent)}
+[data-theme=light] .h3-main :is(.mw-tokens i,.mw-bank-scale i),[data-theme=light] .h3-timeline .mw-track .on{background:var(--accent)}

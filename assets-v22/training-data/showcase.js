@@ -34,7 +34,11 @@ const KINDS = 'fcmfffhfrrffhmhrmfhcfrrmmrhhfrhcmfrrrmmhhmrhfmfhrhcfhhfrrffrrrrrc
 const SOURCE_NAMES = ["AgiBot", "AgiBotWorld2025", "AgiBotWorld2026", "BEHAVIOR-1K", "EgoDex", "EgoVerse", "Galaxea", "InternData-A1", "ManipArena", "Matterport3D", "RoboChallenge", "RoboChallenge v2", "RoboTwin", "Sekai2", "luna-v0.1"];
 const SOURCES = 'mbgmmmemckmmenekgmfbmkhddkeemkebdmkgkdieeigemnmegelmeemggmmkgchhbneenebneiibdjmeebfbiegkbbmobefkmeekekegkhenmgignmkcenmhmbenongnajgokgjegncgbfjehgnbmkimnibbnmgdgeebmgnbmgkgmidjbkmmcme';
 const KIND_NAMES = { h: 'Human', r: 'Robot', c: 'White clay', m: 'Memory', f: 'Failure' };
-const COLORS = { h: '#cfabff', r: '#96c8fb', c: '#e7d0a4', m: '#8bdbcd', f: '#f7a692' };
+// Category colours: the dark page's pastels, and deeper inks of the same
+// hues for paper (kept in step with legacy/embed.css).
+const DARK_COLORS = { h: '#b1e16f', r: '#96c8fb', c: '#e7d0a4', m: '#8bdbcd', f: '#f7a692' };
+const LIGHT_COLORS = { h: '#2F8A3B', r: '#2878B8', c: '#B07D12', m: '#128379', f: '#CF4560' };
+let COLORS = DARK_COLORS;
 const tileCount = KINDS.length;
 const atlasColumns = 16;
 const atlasRows = Math.ceil(tileCount / atlasColumns);
@@ -87,7 +91,8 @@ function draw() {
   // On the light page the wall is shown in full colour; only tiles outside a
   // chosen kind fade, toward paper instead of toward black.
   const light = document.documentElement.getAttribute('data-theme') === 'light';
-  const dim = light ? ['rgba(244,245,240,', .8] : ['rgba(9,11,14,', .86];
+  COLORS = light ? LIGHT_COLORS : DARK_COLORS;
+  const dim = light ? ['rgba(246,246,243,', .8] : ['rgba(9,11,14,', .86];
   hits = [];
   const pitch = tileW + gap;
   const top = (boxHeight - rows.length * (tileH + gap) + gap) / 2;

@@ -34,3 +34,12 @@ body.mw-legacy{min-height:0}
 .mw-legacy #policy-real-sim .prs-demos{grid-template-rows:none!important;grid-template-columns:repeat(2,minmax(0,1fr))}
 .mw-legacy #policy-real-sim .prs-demos>:first-child:not(figure):not(article){grid-column:1/-1}
 @media (max-width:700px){.mw-legacy #policy-real-sim .prs-demos{grid-template-columns:minmax(0,1fr)}}
+/* The original pager squeezed its cards into a fixed-height column; here they keep their natural height. */
+.mw-legacy #policy-real-sim :is(.prs-pager,.prs-pager-inner,.prs-demos,.prs-demo){min-height:auto!important;flex:none!important;height:auto!important}
+/* Category colours on paper: deeper inks of the dark page's pastels
+   (kept in step with LIGHT_COLORS in assets-v22/training-data/showcase.js). */
+:root[data-theme=light] [data-kind=h]{--c:#2F8A3B!important}
+:root[data-theme=light] [data-kind=r]{--c:#2878B8!important}
+:root[data-theme=light] [data-kind=c]{--c:#B07D12!important}
+:root[data-theme=light] [data-kind=m]{--c:#128379!important}
+:root[data-theme=light] [data-kind=f]{--c:#CF4560!important}
