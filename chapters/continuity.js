@@ -140,8 +140,27 @@ function vrMarkup() {
     <div class="ct-scene-previews" role="group" aria-label="Scene previews"></div>
     <div class="ct-pair">${videoPanel('VR operator · live')}${videoPanel('MoRA-World · generated')}</div>
     ${playerBar('', true)}<div class="ct-vr-meta"></div></div></figure>
-    <div class="prose ct-method" id="method-streaming"><h4>How MoRA-World streams interactive video</h4><p class="mw-prose">MoRA-World builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p><p class="mw-prose">The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
-    <table class="ct-latency"><caption>Timing a live session with controller actions sampled at 45 Hz</caption><thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th></tr></thead><tbody><tr><th scope="row">Denoising one chunk</th><td>241 ms</td></tr><tr><th scope="row">Preparing, denoising and decoding one chunk</th><td>262 ms</td></tr><tr><th scope="row">Controller input to visible motion (software estimate)</th><td>663 ms</td></tr></tbody></table><p class="ct-note">On startup, the client received the first inference metadata about 0.4–0.5 s after the operator pressed Start.</p></div></section>`;
+    <div class="prose ct-method" id="method-streaming"><h4>How MoRA-World streams interactive video</h4><p class="mw-prose">MoRA-World builds on the 33B-parameter video model in MiniMax H3. For live control, we distill it to generate short video chunks in just four denoising steps, each chunk continuing from the last. Because it is trained on its own predictions, it can keep going from the video it has already generated.</p>
+    <ul class="ct-speed-stats" role="list">
+      <li><b>15<small> ms</small></b><span>per generated frame</span><i>17 frames in 262 ms</i></li>
+      <li><b>1.5<small>×</small></b><span>faster on two GPUs</span><i>480 → 313 ms per chunk</i></li>
+      <li><b>Same</b><span>picture quality</span><i>on one GPU or two</i></li>
+    </ul>
+    <figure class="ct-chunk-bar"><figcaption>Where the time goes in one 17-frame chunk</figcaption>
+      <div class="ct-chunk-track" role="img" aria-label="Denoising takes 241 of 262 milliseconds; preparing inputs and decoding frames take the other 21."><span class="ct-chunk-denoise" style="--share:92%"><b>Denoising</b> 241 ms</span><span class="ct-chunk-rest"><b>Prepare + decode</b> 21 ms</span></div>
+      <p>Almost all of the time is denoising, so that is where the speed-ups go.</p></figure>
+    <figure class="ct-chunk-bar ct-hand-bar"><figcaption>From a move of the controller to the view: about 663 ms</figcaption>
+      <div class="ct-chunk-track" role="img" aria-label="Collecting 17 frames of controller motion takes 378 milliseconds, generating the chunk 262, and sending it to the headset the remaining few."><span class="ct-hand-collect" style="--share:57%"><b>Collect motion</b> 378 ms</span><span class="ct-chunk-denoise" style="--share:39.5%"><b>Generate</b> 262 ms</span><span class="ct-chunk-rest"></span></div>
+      <p><b>Most of this wait is a choice, not compute.</b> Each chunk of 17 frames follows 17 frames of controller motion, and collecting them at 45 Hz takes 378 ms. That window gives every chunk a full stretch of movement to follow. A shorter window would cut the wait, but each chunk would carry less motion and the model would have to run more often to keep up.</p></figure>
+    <h5 class="ct-speed-head">Five changes that make it fast</h5>
+    <ol class="ct-speedups">
+      <li><b>Split the model across two GPUs.</b> Every layer is cut in half: each GPU computes half of the attention heads and half of the feed-forward channels, and the two add up their results over NVLink.</li>
+      <li><b>Only compute what is new.</b> Each chunk denoises just the five new latent frames. Earlier video is kept as cached attention keys and values instead of being processed again.</li>
+      <li><b>Do less arithmetic per step.</b> The fine-tuned expert weights are merged into the model before it runs, and the largest matrix multiplications use 8-bit floating point.</li>
+      <li><b>Launch fewer, larger GPU jobs.</b> Small operations are fused into single kernels, and each fixed-shape step is recorded once and replayed as a CUDA Graph.</li>
+      <li><b>Stream while the model catches up.</b> Finished frames go to the video encoder while the GPUs write the chunk into memory for the next one.</li>
+    </ol>
+    <p class="ct-note">Measured on two NVIDIA B20Z GPUs during a live session at 832×480.</p></div></section>`;
 }
 function longMarkup() {
   return `<section class="ct-module" id="long-horizon"><div class="prose ct-intro"><p class="eyebrow">Extended rollouts</p><h3>Long-horizon generation</h3><p class="mw-prose">Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Watch the end of the rollout to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p></div>
