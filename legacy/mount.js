@@ -1,11 +1,11 @@
 // Sets the original MoRA-World instruments (legacy/*.html) into the chapters
 // the redesigned page renders, in place of their simplified counterparts.
 const SLOTS = [
-  { name: 'data', src: 'legacy/data.html?v=clip-groups', title: 'Training data wall and examples', height: 1500,
+  { name: 'data', src: 'legacy/data.html?v=blue-3', title: 'Training data wall and examples', height: 1500,
     replace: ['#data .dc-stats', '#data .dc-stats + .dc-shell', '#data .dc-stats + .dc-shell + .prose'] },
   { name: 'mobile', title: 'Mobile manipulation showcase', height: 1080, replace: ['#dc-motion', '#mobile-showcase .dc-note'] },
   { name: 'memory', title: 'Viewpoint memory gallery', height: 1000, replace: ['#memory-demo figure.ct-figure'] },
-  { name: 'robot-demo', src: 'assets/showcase/colleague-demos/robot/robot-demo.morphi.html?v=merge-1#whitebox',
+  { name: 'robot-demo', src: 'assets/showcase/colleague-demos/robot/robot-demo.morphi.html?v=blue-3#whitebox',
     title: 'OMP Harness: whitebox generation, layout diversity, rendering and deployment', height: 2900,
     replace: ['#omp-introduction .rb-block-title', '#real-world-deployment', '#omp-introduction .rb-stage-layout', '#omp-introduction details.rb-source'] },
   { name: 'policy', title: 'Real-world vs. simulation policy evaluation', height: 700,
@@ -20,7 +20,7 @@ function mount(slot) {
   if (!first || slot.done) return false;
   const frame = document.createElement('iframe');
   frame.className = 'mw-legacy-frame wrap';
-  frame.src = slot.src || `legacy/${slot.name}.html?v=prose-rhythm-1`;
+  frame.src = slot.src || `legacy/${slot.name}.html?v=blue-3`;
   frame.title = slot.title;
   frame.loading = 'lazy';
   frame.setAttribute('scrolling', 'no');
