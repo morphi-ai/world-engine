@@ -34,7 +34,7 @@ export function mountCover() {
       // Feather the seam into the render, then mark it.
       const width=Math.min(.023,split/3,1-split);
       for(let i=0;i<6;i++) plane(CLAY,split+i*width/6,split+(i+1)*width/6,1-(i+.5)/6);
-      ctx.fillStyle = '#A2E700';ctx.fillRect(Math.round(split * W),0,1,H);
+      ctx.fillStyle = getComputedStyle(stage).getPropertyValue('--seam').trim() || '#A2E700';ctx.fillRect(Math.round(split * W),0,1,H);
       ctx.fillRect(Math.round(split * W)-3,H*.18,7,1);ctx.fillRect(Math.round(split * W)-3,H*.84,7,1);
     }
   };

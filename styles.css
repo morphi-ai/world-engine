@@ -271,3 +271,6 @@ h4{font-size:clamp(19px,1.7vw,24px)}
 .chapter-head>p:last-child{font-size:clamp(17px,1.45vw,20px)}
 .prose p{font-size:17.5px}
 .copyright{font-size:12.5px}
+
+/* On phones the title follows the screen width so "MoRA-World" never runs off the edge. */
+@media(max-width:620px){.cover h1{font-size:min(15.3vw,64px)}}
