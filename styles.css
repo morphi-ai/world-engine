@@ -198,13 +198,16 @@ p{margin:1em 0}strong{font-weight:700}
    in the lower right whose width is derived from the title's width, so the
    written word (12.5%–87.5% of the frame width) always starts past the title. */
 .cover{
-  --cover-font:clamp(76px,7.95vw,135px);
-  --cover-wrap:min(1240px,100vw - 2 * var(--gutter));
-  --cover-title-end:calc((100vw - var(--cover-wrap)) / 2 + 5.72 * var(--cover-font) + 40px);
+  /* Must match the title: .cover h1 font-size and the .wrap column. "MoRA-World"
+     sets 5.72 em wide. The footage starts a clear gap after the title ends. */
+  --cover-font:clamp(64px,6.6vw,112px);
+  --cover-wrap:min(var(--content-max),100vw - 2 * var(--gutter));
+  --cover-title-end:calc((100vw - var(--cover-wrap)) / 2 + 5.72 * var(--cover-font));
+  --cover-gap:clamp(48px,5.5vw,104px);
 }
 .hero-stage{
   inset:auto 0 92px auto;
-  width:min(62vw,calc((100vw - var(--cover-title-end)) / .875));
+  width:min(56vw,calc(100vw - var(--cover-title-end) - var(--cover-gap)));
   aspect-ratio:1248/720;
   max-height:calc(100% - 150px);
   background:transparent;
