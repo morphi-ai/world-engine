@@ -124,7 +124,7 @@ FONTS = """/* The original faces resolve to the MoRA-World type. */
 
 COMPONENTS = {
     'data': dict(root='.mw-training', drop=['#method-training'],
-                 head=['<script type="module" src="assets-v22/training-data/showcase.js?v=theme-wall-2"></script>']),
+                 head=['<script type="module" src="assets-v22/training-data/showcase.js?v=visible-counts"></script>']),
     'embodiments': dict(root='#embodiment-showcase', drop=['.ev-feature']),
     'mobile': dict(root='#mobile-showcase', drop=['header.mg-heading', '#method-mobile'],
                    head=['<script defer src="editorial/performance/startup.js?v=1"></script>']),

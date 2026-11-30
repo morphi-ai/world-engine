@@ -17,7 +17,6 @@ const canvas = presentation.querySelector('.mw-wall');
 const context = canvas.getContext('2d');
 const legend = presentation.querySelector('.mw-legend');
 const legendButtons = Array.from(legend.querySelectorAll('button'));
-const counter = presentation.querySelector('.mw-hero [data-count]');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const playToggle = presentation.querySelector('.mw-play');
 let wantsPlayback = !motionPreference.matches;
@@ -234,24 +233,36 @@ function sync() {
   playToggle.title = label;
 }
 
-// Count up the headline figure once, the first time the wall comes into view.
-// Count a number up from zero once, the first time it scrolls into view.
-function countUp(element, delay = 0) {
-  if (element.dataset.counted) return;
-  element.dataset.counted = '1';
-  const target = Number(element.dataset.count);
-  const decimals = Number(element.dataset.decimals || 0);
-  const format = value => value.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-  if (motionPreference.matches) return;
-  element.textContent = format(0);
-  const start = performance.now() + delay;
-  const step = now => {
-    const t = Math.max(0, Math.min(1, (now - start) / 1300));
-    const eased = 1 - Math.pow(1 - t, 4);
-    element.textContent = format(Math.round(target * eased * 10 ** decimals) / 10 ** decimals);
-    if (t < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+// Observe the digits themselves: the wall can enter the viewport well before its headline.
+if (!motionPreference.matches) {
+  const numbers = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .75) continue;
+      const number = entry.target;
+      numbers.unobserve(number);
+      const target = Number(number.dataset.count);
+      const decimals = Number(number.dataset.decimals || 0);
+      const format = new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: decimals, maximumFractionDigits: decimals
+      });
+      number.textContent = format.format(0);
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min(1, Math.max(0, (now - start) / 2000));
+        if (progress === 1 || motionPreference.matches || !wantsPlayback) {
+          number.textContent = format.format(target);
+          return;
+        }
+        const eased = progress * (2 - progress);
+        number.textContent = format.format(target * eased);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: .75 });
+  for (const number of presentation.querySelectorAll('[data-count]')) {
+    numbers.observe(number);
+  }
 }
 
 // Fade sections in as they arrive; without JavaScript everything stays visible.
@@ -267,8 +278,6 @@ if (!motionPreference.matches) {
       entry.target.classList.add('mw-in');
       const delay = Number(entry.target.style.getPropertyValue('--d') || 0) * 1000;
       setTimeout(() => entry.target.classList.remove('mw-reveal', 'mw-in'), delay + 1600);
-      const number = entry.target.querySelector?.('[data-count]');
-      if (number && entry.target !== scale) countUp(number, delay);
     }
   }, { rootMargin: '0px 0px -12% 0px' });
   legendButtons.forEach((button, i) => button.style.setProperty('--d', (i * .08).toFixed(2)));
@@ -392,7 +401,6 @@ const visibility = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.target === scale) {
       atlasVisible = entry.isIntersecting;
-      if (atlasVisible) countUp(counter);
       continue;
     }
     if (entry.isIntersecting) visibleStudies.add(entry.target);
