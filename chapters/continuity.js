@@ -19,7 +19,7 @@ function bindChoices(group, handler) {
   return select;
 }
 function chapterHeader(number, topic, title, text) {
-  return `<header class="prose chapter-head ct-head"><p class="eyebrow">${number} / ${topic}</p><h2>${title}</h2><p>${text}</p></header>`;
+  return `<header class="prose chapter-head ct-head"><p class="eyebrow">${number} / ${topic}</p><h2>${title}</h2><p class="mw-prose">${text}</p></header>`;
 }
 function videoPanel(label, extra = '') {
   return `<figure class="ct-view ${extra}"><div class="ct-viewport"><video muted playsinline preload="metadata" aria-label="${escapeText(label)}"></video></div><figcaption>${escapeText(label).replace('MoRA-World', '<span class="product-name">MoRA-World</span>')}</figcaption></figure>`;
@@ -119,7 +119,7 @@ const chapterMethods = [
 const speedOptions = [0.5, 1, 1.5, 2, 4];
 function memoryMarkup() {
   return `<section id="memory-demo" class="ct-module"><div class="prose ct-intro">
-    <p class="eyebrow">Viewpoint memory</p><h3>Look away and come back</h3><p>${memoryIntro}</p><p>${memoryIntro2}</p></div>
+    <p class="eyebrow">Viewpoint memory</p><h3>Look away and come back</h3><p class="mw-prose">${memoryIntro}</p><p class="mw-prose">${memoryIntro2}</p></div>
     <figure class="wrap ct-figure"><figcaption class="ct-take">Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run.</figcaption>
     <div class="ct-lab" data-memory><div class="ct-tools"><label class="ct-select"><span>Scene</span><select data-memory-scene>${makeOptions(memoryScenes.map(s=>s.title))}</select></label>
     ${choices(['Side by side','Single view','Wipe'],'Comparison mode')}</div>
@@ -129,22 +129,22 @@ function memoryMarkup() {
     ${playerBar(`<label class="ct-speed">Speed<select aria-label="Memory playback speed">${makeOptions(speedOptions.map(n=>n+'×'),1)}</select></label>`)}
     <div class="ct-markers" aria-label="Timeline keyframes"></div>
     <div class="ct-diagnostics"></div></div></figure>
-    <div class="prose ct-method" id="method-memory"><p>${memoryNote}</p></div>
+    <div class="prose ct-method" id="method-memory"><p class="mw-prose">${memoryNote}</p></div>
     <details class="wrap ct-detail"><summary>Technical approach <span>Viewpoint memory · Galaxea · Shoe cabinet</span></summary><div class="ct-retrieval"></div></details></section>`;
 }
 function vrMarkup() {
   return `<section class="ct-module" id="real-time"><div class="prose ct-intro"><p class="eyebrow">VR teleoperation</p>
-    <h3>Real-time: fast enough to drive</h3><p>In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p></div>
+    <h3>Real-time: fast enough to drive</h3><p class="mw-prose">In the VR demo, the operator steers the generated scene with a handheld controller. Each command has to show up soon enough to guide the next move.</p></div>
     <figure class="wrap ct-figure"><figcaption class="ct-take">The operator steers the generated scene with a handheld controller.</figcaption>
     <div class="ct-lab" data-vr><div class="ct-tools">${choices(vrGroups.map(g=>g.title),'VR demonstration category')}</div>
     <div class="ct-scene-previews" role="group" aria-label="Scene previews"></div>
     <div class="ct-pair">${videoPanel('VR operator · live')}${videoPanel('MoRA-World · generated')}</div>
     ${playerBar('', true)}<div class="ct-vr-meta"></div></div></figure>
-    <div class="prose ct-method" id="method-streaming"><h4>How MoRA-World streams interactive video</h4><p>MoRA-World builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p><p>The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
+    <div class="prose ct-method" id="method-streaming"><h4>How MoRA-World streams interactive video</h4><p class="mw-prose">MoRA-World builds on the 33B-parameter generative transformer in MiniMax H3. For live control, we adapt and distill the model to generate short video chunks in fewer denoising steps. Each chunk provides context for the next. Training on its own predictions prepares the distilled model to continue from generated history during a live session.</p><p class="mw-prose">The server prepares the control inputs for a 17-frame chunk, denoises the video in latent space, then decodes the latents into RGB frames with the TAE decoder. Fewer denoising steps shorten the most expensive part of that sequence. For the operator, the relevant interval starts earlier, at the controller input, and ends when the motion becomes visible.</p>
     <table class="ct-latency"><caption>Timing a live session with controller actions sampled at 45 Hz</caption><thead><tr><th scope="col">Measured interval</th><th scope="col">Median</th></tr></thead><tbody><tr><th scope="row">Denoising one chunk</th><td>241 ms</td></tr><tr><th scope="row">Preparing, denoising and decoding one chunk</th><td>262 ms</td></tr><tr><th scope="row">Controller input to visible motion (software estimate)</th><td>663 ms</td></tr></tbody></table><p class="ct-note">On startup, the client received the first inference metadata about 0.4–0.5 s after the operator pressed Start.</p></div></section>`;
 }
 function longMarkup() {
-  return `<section class="ct-module" id="long-horizon"><div class="prose ct-intro"><p class="eyebrow">Extended rollouts</p><h3>Long-horizon generation</h3><p>Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Watch the end of the rollout to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p></div>
+  return `<section class="ct-module" id="long-horizon"><div class="prose ct-intro"><p class="eyebrow">Extended rollouts</p><h3>Long-horizon generation</h3><p class="mw-prose">Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Watch the end of the rollout to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p></div>
   <figure class="wrap ct-figure" id="extended-rollouts"><figcaption class="ct-take">Shown at 8× speed for a quick overview; switch to 1× to inspect the details.</figcaption>
   <div class="ct-lab" data-long><div class="ct-tools"><label class="ct-select"><span>Rollout</span><select aria-label="Long-horizon rollout">${makeOptions(longRollouts.map(item=>item.name+' · '+item.length))}</select></label>${choices(['Quick look · 8×','Full pace · 1×'],'Long-horizon playback speed')}</div>
   ${videoPanel('Long-horizon rollout','ct-long-view')}${playerBar('', true)}<div class="ct-roll-note" aria-live="polite"></div></div></figure></section>`;
@@ -365,6 +365,6 @@ export function mountContinuity() {
   const how=document.getElementById('how');
   how.innerHTML=chapterHeader('05','ARCHITECTURE','How it works',chunkIntro)+
     `<div class="wrap ct-method-wrap">${methodMarkup}</div><div class="prose ct-principles" id="method-next-chunk">`+
-    chapterMethods.map(([title,copy])=>`<section><h3>${title}</h3><p>${copy}</p></section>`).join('')+'</div>';
+    chapterMethods.map(([title,copy])=>`<section><h3>${title}</h3><p class="mw-prose">${copy}</p></section>`).join('')+'</div>';
   mountMethod($(how,'[data-h3-method]'));
 }

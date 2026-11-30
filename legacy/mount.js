@@ -6,7 +6,7 @@ const SLOTS = [
   { name: 'embodiments', title: 'Explore different embodiments', height: 1240, replace: ['#dc-gallery'] },
   { name: 'mobile', title: 'Mobile manipulation showcase', height: 1080, replace: ['#dc-motion', '#mobile-showcase .dc-note'] },
   { name: 'memory', title: 'Viewpoint memory gallery', height: 1000, replace: ['#memory-demo figure.ct-figure'] },
-  { name: 'robot-demo', src: 'assets/showcase/colleague-demos/robot/robot-demo.morphi.html?v=inline-playback#whitebox',
+  { name: 'robot-demo', src: 'assets/showcase/colleague-demos/robot/robot-demo.morphi.html?v=inline-playback-prose-1#whitebox',
     title: 'OMP Harness: whitebox generation, layout diversity, rendering and deployment', height: 2900,
     replace: ['#omp-introduction .rb-block-title', '#real-world-deployment', '#omp-introduction .rb-stage-layout', '#omp-introduction details.rb-source'] },
   { name: 'policy', title: 'Real-world vs. simulation policy evaluation', height: 700,
@@ -21,7 +21,7 @@ function mount(slot) {
   if (!first || slot.done) return false;
   const frame = document.createElement('iframe');
   frame.className = 'mw-legacy-frame wrap';
-  frame.src = slot.src || `legacy/${slot.name}.html?v=inline-playback`;
+  frame.src = slot.src || `legacy/${slot.name}.html?v=prose-rhythm-1`;
   frame.title = slot.title;
   frame.loading = 'lazy';
   frame.setAttribute('scrolling', 'no');

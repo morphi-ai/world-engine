@@ -9,7 +9,8 @@
 <meta property="og:image" content="previews/cover-share.jpg">
 <link rel="icon" href="brand/morphi-mark.svg" type="image/svg+xml">
 <link rel="preload" href="brand/montserrat.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=inline-playback"><link rel="stylesheet" href="chapters/control.css"><link rel="stylesheet" href="chapters/continuity.css?v=1130v2-vr"><link rel="stylesheet" href="chapters/robots.css?v=results-motion-2"><link rel="stylesheet" href="light-ui.css?v=light-cover-1">
+<link rel="stylesheet" href="styles.css?v=prose-rhythm-1"><link rel="stylesheet" href="chapters/control.css"><link rel="stylesheet" href="chapters/continuity.css?v=prose-rhythm-1"><link rel="stylesheet" href="chapters/robots.css?v=prose-rhythm-1"><link rel="stylesheet" href="light-ui.css?v=light-cover-1">
+<link rel="stylesheet" href="editorial/prose.css?v=prose-rhythm-1">
 </head>
 <body>
 <a class="skip" href="#top">Skip to research</a>
@@ -45,9 +46,9 @@
     <figure class="cinema" id="take"><div class="cinema-bar"><span><i></i> <span class="product-name">MoRA-World</span> / Overview</span><div><button id="sound" aria-label="Unmute overview video">[ UNMUTE ]</button><button id="full" aria-label="Fullscreen overview video">[ FULLSCREEN ]</button></div></div>
     <div class="cinema-screen"><video id="overview-film" poster="previews/overview-9s.webp" playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div></figure>
     <article class="prose overview-story" id="practice-overview"><h3 id="practice-overview-title">A hybrid world model for robot learning</h3>
-<p class="mw-practice-lead mw-prose">A physics simulator can tell a robot what happens when it acts, but making that look real across many scenes takes detailed visual assets. <span class="product-name">MoRA-World</span> is a <span class="mw-hybrid">hybrid neural simulation</span>: <strong>geometry from simulation specifies what happens, and a learned video model generates what the robot sees.</strong> With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a grey-box scene.</p>
-<p class="mw-prose">Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments. Viewpoint memory keeps the scene consistent when the robot looks away and back, and a distilled version runs fast enough to steer live.</p>
-<p class="mw-prose">We use the same world for <strong>policy training and evaluation</strong>: turn one demonstration into many generated trajectories, let a policy act on generated observations, then check what carries over to a real robot.</p>
+<p class="mw-practice-lead mw-prose">A physics simulator can tell a robot what happens when it acts, but making that look real across many scenes takes detailed visual assets. <span class="product-name">MoRA-World</span> is a <span class="mw-hybrid">hybrid neural simulation</span>: <strong>geometry from simulation specifies what happens, and a learned video model generates what the robot sees.</strong></p>
+<p class="mw-prose">With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a grey-box scene. Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments.</p>
+<p class="mw-prose">Viewpoint memory keeps the scene consistent when the robot looks away and back, and a distilled version runs fast enough to steer live. We use the same world for <strong>policy training and evaluation</strong>: turn one demonstration into many generated trajectories, let a policy act on generated observations, then check what carries over to a real robot.</p>
     <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
       <div class="mw-overview-visual">
@@ -137,5 +138,5 @@
 }</code></pre></div></section></div></section>
 </main>
 <footer class="end"><div class="end-pattern" aria-hidden="true"></div><div class="wrap"><div class="end-head"><span class="brand-box"><img src="brand/morphi-white.svg" alt="MORPHI"></span><a href="#cover">Back to top ↑</a></div><div class="end-team"><p class="eyebrow">Team</p><h2>MoRA-World Team</h2><a class="cta" href="https://job.morphi.com/">View open roles →</a></div><div class="copyright">MoRA-World · MORPHI · 2026</div></div></footer>
-<script type="module" src="app.js?v=inline-playback"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=inline-playback"></script>
+<script type="module" src="app.js?v=prose-rhythm-1"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=prose-rhythm-1"></script>
 </body></html>

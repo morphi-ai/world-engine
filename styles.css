@@ -30,8 +30,6 @@ p{margin:1em 0}strong{font-weight:700}
   margin-inline:auto;
 }
 .wrap :is(.wrap,.prose){width:100%}
-.prose{line-height:1.78}
-.prose p{margin:1.15em 0}
 .video-surface{position:relative}
 .video-surface-toggle {
   position:absolute; bottom:8px; right:8px; z-index:2;
@@ -144,7 +142,7 @@ p{margin:1em 0}strong{font-weight:700}
 .mw-intro-topics dt{font-weight:600}.mw-intro-topics dd{max-width:740px;font-size:15px}
 .chapter,.next{border-top:1px solid var(--line);padding-block:clamp(60px,8vw,112px) clamp(36px,5vw,74px)}
 .chapter-head{margin-bottom:clamp(34px,4.5vw,68px)}
-.chapter-head>p:last-child,.next-heading>p:last-child{font-size:clamp(16px,1.4vw,19px);line-height:1.76}
+.chapter-head>p:last-child:not(.mw-prose),.next-heading>p:last-child:not(.mw-prose){font-size:clamp(16px,1.4vw,19px);line-height:1.76}
 .chapter-head h2{margin:0 0 20px}
 .next-heading{margin:0 0 54px}
 .mw-next-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,52px);padding:0;list-style:none}
@@ -273,8 +271,6 @@ h4{font-size:clamp(19px,1.7vw,24px)}
 .dock-caption{font-size:11.5px}
 .mw-overview-features dt,.mw-overview-features dd{font-size:15.5px}
 .mw-overview-story-tools button{font-size:12.5px}
-.chapter-head>p:last-child{font-size:clamp(17px,1.45vw,20px)}
-.prose p{font-size:17.5px}
 .copyright{font-size:12.5px}
 
 /* On phones the title follows the screen width so "MoRA-World" never runs off the edge. */

@@ -4,7 +4,6 @@
 .ct-intro h3,.ct-method h4,.ct-principles h3 {line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:0 0 .6em}
 .ct-intro h3 {font-size:clamp(30px,4vw,55px)}
 .ct-method h4,.ct-principles h3 {font-size:clamp(24px,2.7vw,36px)}
-.ct-head > p:last-child,.ct-intro>p:not(.eyebrow),.ct-method>p,.ct-principles p {font-size:clamp(16px,1.2vw,18px);line-height:1.75}
 .ct-intro .eyebrow {margin-bottom:16px}
 .ct-figure {margin-block:32px}
 .ct-take {margin:0;padding:16px 22px 16px 19px;background:var(--panel);color:var(--ink);border-left:3px solid var(--ink);font-size:clamp(14px,1.2vw,17px);font-weight:700;line-height:1.6}

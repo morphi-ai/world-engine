@@ -1,6 +1,6 @@
 import { mediaUrl, setVideo, loadVideo } from '../media.js?v=inline-playback';
 import { inlineVideo, inlinePlayback } from '../inline-video.js';
-import {copy, records} from './robots-data.js';
+import {copy, records} from './robots-data.js?v=prose-rhythm-1';
 
 const rootPath = 'assets/showcase/colleague-demos/robot/';
 const asset = file => rootPath + 'assets/' + file;
@@ -34,7 +34,7 @@ const datasets = [
   {domain:'OOD',values:[[30,30],[50,50],[80,80]]},
 ];
 const emphatic = /^(Coverage drives generalization\.|Real and generated data complement each other\.|Watch the real-world runs\.|Building a compounding embodied data flywheel\.|Rank alignment across tasks\.|Rollout-level diagnostics\.)/;
-const paras = lines => lines.map(p => '<p>'+p.replace(emphatic,'<strong>$1</strong>')+'</p>').join('');
+const paras = lines => lines.map(p => '<p class="mw-prose">'+p.replace(emphatic,'<strong>$1</strong>')+'</p>').join('');
 const strip = i => '<aside class="rb-tldr"><b>TL;DR</b><p>'+tldr[i]+'</p></aside>';
 const asTime = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
 const button = (kind, value, label) => '<button type="button" data-'+kind+'="'+value+'" aria-pressed="false">'+label+'</button>';
@@ -82,10 +82,10 @@ function mountPhysics(details) {
   });
 }
 function ompMarkup() {
-  return `<header class="prose chapter-head"><p class="eyebrow">04 / Take it back to the robot</p><h2>Learn from worlds</h2><p>Turn one demonstration into many training trajectories, evaluate policies inside generated worlds, and check what carries over to a real robot.</p></header>
+  return `<header class="prose chapter-head"><p class="eyebrow">04 / Take it back to the robot</p><h2>Learn from worlds</h2><p class="mw-prose">Turn one demonstration into many training trajectories, evaluate policies inside generated worlds, and check what carries over to a real robot.</p></header>
   <div class="wrap rb-module" id="omp-introduction"><div class="prose rb-subhead"><p class="eyebrow">OMP Harness</p>
   <h3 class="rb-wordmark"><b class="rb-w1">One</b><span>→</span><b class="rb-w2">Many</b><span>→</span><b class="rb-w3">Photorealistic</b></h3>
-  <p><span class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="mw-spectrum">Customizable Real2Sim2Real</span>.</p></div>
+  <p class="mw-prose"><span class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="mw-spectrum">Customizable Real2Sim2Real</span>.</p></div>
   <div class="prose rb-prose"><h4 id="method-trajectories">How one demonstration produces new trajectories</h4>${paras(copy.method)}</div>
   ${strip(0)}
   <figure class="rb-duet"><h4>From one demonstration to the real world.</h4><div class="rb-pair-tags"><span>Real-world · reference</span><span><bdi class="product-name">MoRA-World</bdi> · rendered</span></div>${video('Real-world and MoRA-World Renderer fruit-sorting comparison')}<figcaption>Separate runs · Render retimed</figcaption></figure>
@@ -338,7 +338,7 @@ function mountTrials(root){
 
 function policyMarkup(){
   return `<div class="wrap rb-module" id="policy-curves"><header class="prose rb-subhead"><p class="eyebrow">Policy evaluation</p><h3>Evaluating policies inside MoRA-World</h3></header>${strip(2)}
-  <div class="rb-eval-layout" id="policy-real-sim"><figure class="rb-scatter"><h4>Real-world vs. simulation success</h4><div class="rb-legend"><span><i></i>ID · In-domain</span><span><i></i>OOD · Out-of-domain</span></div><div class="rb-plot"></div><div class="rb-line-key"><span>Linear fit</span><span>Ideal agreement</span></div><label class="rb-point-select">Inspect point<select></select></label><output class="rb-point-info" aria-live="polite"></output></figure><div class="rb-prose">${paras(copy.evaluation)}</div></div>
+  <div class="rb-eval-layout" id="policy-real-sim"><figure class="rb-scatter"><h4>Real-world vs. simulation success</h4><div class="rb-legend"><span><i></i>ID · In-domain</span><span><i></i>OOD · Out-of-domain</span></div><div class="rb-plot"></div><div class="rb-line-key"><span>Linear fit</span><span>Ideal agreement</span></div><label class="rb-point-select">Inspect point<select></select></label><output class="rb-point-info" aria-live="polite"></output></figure><div class="prose rb-prose">${paras(copy.evaluation)}</div></div>
   <div class="rb-policy"><div class="rb-policy-head"><h4 class="rb-demo-title"></h4><div class="rb-switch" role="group" aria-label="Policy rollout task">${demos.map((d,i)=>button('eval-task',i,d[0])).join('')}</div></div><div class="rb-demo-films"></div></div></div>`;
 }
 function mountChart(root){

@@ -4,10 +4,9 @@
 #back :where(h3){font-size:clamp(1.85rem,3.6vw,3.25rem);font-weight:500}
 #back :where(h4){font-size:clamp(1.32rem,2.3vw,2.1rem);font-weight:500}
 #back :where(h5){font-size:1.12rem}
-#back :where(p,li){text-align:left}
+#back :where(p:not(.mw-prose),li){text-align:left}
 #back .rb-module{margin-block:clamp(48px,7vw,106px)}
 #back .rb-subhead{margin-block:0 30px}
-#back .rb-subhead p:not(.eyebrow), #back .rb-prose p:not(.eyebrow){font-size:clamp(.98rem,1.2vw,1.1rem);line-height:1.76;margin-block:16px 0;color:var(--ink)}
 #back .rb-prose{margin-block:clamp(25px,4vw,54px)}
 #back .rb-subhead .rb-wordmark{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .12em;font-size:clamp(1.78rem,4.15vw,3.95rem);letter-spacing:-.071em}
 #back .rb-wordmark span{color:var(--muted);font-family:var(--mono);font-size:.52em;align-self:center}
@@ -139,9 +138,10 @@
 .rb-transport input{flex:1;width:10%}.rb-transport output{font:12px var(--mono);white-space:nowrap}
 .rb-record-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .rb-record-info p{overflow-wrap:anywhere;font-size:.8rem;line-height:1.55}
-.rb-outlook{border-left:3px solid var(--green);padding-left:clamp(16px,2vw,32px)}
-.rb-eval-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,5vw,80px);align-items:center}
-.rb-eval-layout .rb-prose{margin:0!important}
+.rb-outlook{border-top:1px solid var(--line);padding-top:24px}
+.rb-eval-layout{display:block}
+.rb-eval-layout .rb-scatter{max-width:570px;margin-inline:auto}
+.rb-eval-layout .rb-prose{margin-block:28px 0}
 .rb-scatter{margin:0}
 .rb-legend,.rb-line-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--ink);margin:12px 0}
 .rb-legend span,.rb-line-key span{display:inline-flex;align-items:center;gap:6px}

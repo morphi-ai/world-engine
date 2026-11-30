@@ -927,8 +927,7 @@ export const copy = {
   ],
   "trials": [
     "Coverage drives generalization. Using the same policy architecture and 25 trajectories each across 5 layouts (2 independent trials per layout), OMP lifts real-robot success from 30% to 80% on fruit sorting and 20% to 70% on bottle-on-tray. Policies trained only on real data succeed reliably on 1–2 layouts, while OMP generalizes across nearly all five.",
-    "Real and generated data complement each other. Combining 25 real and 25 generated trajectories (Real + OMP) reaches the highest success on both tasks: 100% (10/10) on fruit sorting—closing OMP’s remaining misses on Layouts 4–5—and 80% (8/10) on bottle-on-tray, including 2/2 on Layout 3, where neither real nor OMP succeeded alone.",
-    "Watch the real-world runs. Real data anchors hardware dynamics and contact feel; OMP supplies spatial breadth. Clicking any cell above opens the full, uncut top-camera runs below."
+    "Real and generated data complement each other. Combining 25 real and 25 generated trajectories (Real + OMP) reaches the highest success on both tasks: 100% (10/10) on fruit sorting—closing OMP’s remaining misses on Layouts 4–5—and 80% (8/10) on bottle-on-tray, including 2/2 on Layout 3, where neither real nor OMP succeeded alone. Real data anchors hardware dynamics and contact feel; OMP supplies spatial breadth."
   ],
   "evaluation": [
     "Rank alignment across tasks. Across six matched evaluations spanning 30% to 100% real-world success, simulated rates follow the ideal agreement diagonal—matching the three out-of-domain checks (30%, 50%, 80%) and staying within 10 percentage points in-domain. That consistency helps filter weaker checkpoints in simulation and focus hardware trials on top candidates.",

@@ -150,6 +150,7 @@ PAGE = """<!doctype html>
 <link rel="stylesheet" href="legacy/legacy.css?v={version}">
 <link rel="stylesheet" href="legacy/legacy-light.css?v={version}">
 <link rel="stylesheet" href="legacy/embed.css?v={version}">
+<link rel="stylesheet" href="editorial/prose.css?v=prose-rhythm-1">
 {head}
 </head>
 <body class="mw-legacy" data-legacy="{name}">

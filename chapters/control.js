@@ -1,6 +1,6 @@
 import {inlinePlayback, mediaUrl, setVideo, loadVideo} from '../media.js?v=inline-playback';
 import {cases, platforms, clips, copy} from './control-data.js';
-import {mountTraining} from './control-training.js';
+import {mountTraining} from './control-training.js?v=prose-rhythm-1';
 import {mountMotion} from './control-motion.js';
 
 const modes = [
@@ -9,16 +9,16 @@ const modes = [
   ['objects', 'Arms + objects', 'Object geometry', 'Grey-box render of robot arms and objects'],
   ['scene', 'Full scene', 'Scene geometry', 'Grey-box render including the surrounding scene']
 ];
-const paragraphs = strings => strings.map(x => '<p>' + x + '</p>').join('');
+const paragraphs = strings => strings.map(x => '<p class="mw-prose">' + x + '</p>').join('');
 const q = (root, selector) => root.querySelector(selector);
 export function mountControl() {
   mountTraining();
   const root = document.getElementById('bring');
   root.innerHTML = `<div class="wrap">
-    <header class="chapter-head prose"><p class="eyebrow">02 / Bring anything</p><h2>Create worlds</h2><p>${copy.control}</p></header>
+    <header class="chapter-head prose"><p class="eyebrow">02 / Bring anything</p><h2>Create worlds</h2><p class="mw-prose">${copy.control}</p></header>
     <div class="dc-block" id="visual-control">
-      <div class="prose"><h3>From a gripper trace to a full scene</h3><p>${copy.granularity[0]}</p><p id="method-conditions">${copy.granularity[1]}</p>
-      <h4>What each control input specifies</h4><p>${copy.input}</p></div>
+      <div class="prose"><h3>From a gripper trace to a full scene</h3><p class="mw-prose">${copy.granularity[0]}</p><p class="mw-prose" id="method-conditions">${copy.granularity[1]}</p>
+      <h4>What each control input specifies</h4><p class="mw-prose">${copy.input}</p></div>
       <div class="dc-matrix">${modes.map(([id,label,detail,alt]) => `<figure><img loading="lazy" width="480" height="276" src="${mediaUrl('assets-control/approach-'+id+'.webp')}" alt="${alt}"><figcaption><strong>${label}</strong>${detail}</figcaption></figure>`).join('')}</div>
     </div>
     <div class="dc-block" id="method-reference-video">
@@ -30,7 +30,7 @@ export function mountControl() {
       </div>
     </div>
     <div class="dc-block" id="control-demo">
-      <div class="prose"><h4>Compare the same action</h4><p>${copy.compare}</p></div>
+      <div class="prose"><h4>Compare the same action</h4><p class="mw-prose">${copy.compare}</p></div>
       <figure class="dc-figure"><div class="dc-shell">
         <div class="dc-toolbar">
           <label class="dc-control"><span class="dc-label">Task</span><select aria-label="Control task" data-case>${cases.map((c,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${c.title}</option>`).join('')}</select></label>
@@ -48,14 +48,14 @@ export function mountControl() {
       <h4>A shared end-effector action</h4><p class="dc-small">Example embodiments · Single &amp; dual arms · Mobile manipulator · Human hands</p>
       <p class="dc-label">Camera-frame action · 10D per arm or hand</p>
       <div class="dc-action-grid"><div><small>Translation ×3</small><strong>Δx, Δy, Δz</strong></div><div><small>Rotation ×6</small><strong>r₁ r₂ r₃ / r₄ r₅ r₆</strong></div><div><small>Grip ×1</small><strong>g<sub>t+1</sub></strong></div></div>
-      <p class="dc-note">${copy.action}</p><h4>Explore different embodiments</h4><p>${copy.bodies[2]}</p>
+      <p class="mw-prose">${copy.action}</p><h4>Explore different embodiments</h4><p class="mw-prose">${copy.bodies[2]}</p>
       </div><div class="dc-shell" id="dc-gallery"><div class="dc-heading-row"><div class="dc-row" role="group" aria-label="Embodiment filters"><button data-filter="all" aria-pressed="true">All clips</button><button data-filter="ood" aria-pressed="false">OOD only</button><button data-preview>Pause previews</button></div>
         <div class="dc-pager"><button data-prev aria-label="Previous clip page">←</button><output aria-live="polite"></output><button data-next aria-label="Next clip page">→</button></div></div>
         <div class="dc-grid"></div><div class="dc-platforms" role="group" aria-label="Choose an embodiment"></div>
         <p class="dc-foot">OOD (out of distribution) marks robot configurations unseen during robotics training.</p>
       </div>
     </div>
-    <div class="dc-block" id="mobile-showcase"><div class="prose"><h3>Manipulate on the move</h3><p>${copy.mobile[0]}</p><p id="method-mobile">${copy.mobile[1]}</p></div><div id="dc-motion"></div><p class="dc-note">${copy.mobileCaption}</p></div>
+    <div class="dc-block" id="mobile-showcase"><div class="prose"><h3>Manipulate on the move</h3><p class="mw-prose">${copy.mobile[0]}</p><p class="mw-prose" id="method-mobile">${copy.mobile[1]}</p></div><div id="dc-motion"></div><p class="dc-note">${copy.mobileCaption}</p></div>
   </div>`;
   mountComparison(q(root,'#control-demo'));
   mountBodies(q(root,'#dc-gallery'));
