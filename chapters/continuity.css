@@ -353,3 +353,113 @@
   #method-streaming .ct-first b{color:var(--on-lit)}
   #method-streaming .ct-gen.ct-first :is(i,em){background:var(--green)}
 }
+
+/* ---- The live loop, animated (chapters/live-pipeline.js) ----
+   One accent (cobalt on paper, lime at night) for whatever is working right
+   now; ink and hairlines for everything else. */
+#method-streaming .lp{--acc:var(--green);--acc-ink:#fff;--soft:color-mix(in srgb,var(--green) 10%,var(--panel));--idle:color-mix(in srgb,var(--ink) 10%,transparent);margin:clamp(36px,5vw,56px) 0 0}
+[data-theme=dark] #method-streaming .lp{--acc-ink:#0A0B0A}
+/* On paper the loop wears the MORPHI lime as a fill (never as text or hairline):
+   lit parts are lime with ink edges, everything else is ink and grey. */
+[data-theme=light] #method-streaming .lp{--acc:#A2E700;--acc-ink:#0A0B0A;--acc-edge:#5E8A00;--soft:#F6FBE6}
+[data-theme=light] #method-streaming .lp :is(.lp-act.on,.lp-pip.on){box-shadow:inset 0 0 0 1px rgb(10 11 10 / 18%)}
+[data-theme=light] #method-streaming .lp .lp-layer.on::after{box-shadow:inset 0 0 0 1px rgb(10 11 10 / 18%)}
+[data-theme=light] #method-streaming .lp :is(.lp-gpu[data-stage=dit],.lp-gpu[data-stage=dec],.lp-cpu.on){border-color:var(--acc-edge)}
+[data-theme=light] #method-streaming .lp .lp-gpus{border-color:color-mix(in srgb,var(--acc-edge) 40%,var(--line))}
+[data-theme=light] #method-streaming .lp .lp-period i{background:var(--ink)}
+[data-theme=light] #method-streaming .lp .lp-packet{box-shadow:0 0 0 1px rgb(10 11 10 / 25%),0 0 0 5px rgb(162 231 0 / 30%)}
+[data-theme=light] #method-streaming .lp[data-stage=dit] .lp-nvlink i{background:linear-gradient(180deg,var(--acc-edge) 0 30%,transparent 30% 70%,var(--acc-edge) 70%);background-size:1px 12px}
+#method-streaming .lp figcaption{font:400 12px/1.4 var(--mono);color:var(--muted);margin-bottom:14px}
+#method-streaming .lp figcaption b{color:var(--ink);font-weight:500}
+#method-streaming .lp-flow{display:grid;grid-template-columns:minmax(0,.78fr) 30px minmax(0,2.9fr) 30px minmax(0,.6fr) 30px minmax(0,1.2fr);align-items:stretch}
+#method-streaming .lp-station{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0;transition:border-color .3s}
+#method-streaming .lp-station h5{margin:0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.25}
+#method-streaming .lp-station h5 small{display:block;margin-top:3px;font:400 11px/1.3 var(--mono);color:var(--muted)}
+#method-streaming .lp-meta{margin:0;font:400 11.5px/1.4 var(--mono);color:var(--muted)}
+#method-streaming .lp-meta b{color:var(--ink);font-weight:600;margin-right:4px}
+#method-streaming .lp-cost{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);font:500 11.5px/1.35 var(--mono);color:var(--ink)}
+/* controller */
+#method-streaming .lp-actions{display:grid;grid-template-columns:repeat(17,1fr);gap:3px;height:34px}
+#method-streaming .lp-act{border-radius:2px;background:var(--idle);transition:background .12s}
+#method-streaming .lp-act.on{background:var(--acc)}
+/* wires */
+#method-streaming .lp-wire{position:relative}
+#method-streaming .lp-wire::before{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:1px solid var(--line)}
+#method-streaming .lp-wire::after{content:"";position:absolute;right:3px;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid var(--line);border-right:0}
+#method-streaming .lp-packet{position:absolute;top:calc(50% - 5px);left:calc(4px + var(--p,0) * (100% - 18px));width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);opacity:0;transition:opacity .15s}
+#method-streaming .lp-wire.go .lp-packet{opacity:1}
+/* GPUs */
+#method-streaming .lp-gpus{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+#method-streaming .lp-gpu-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center}
+#method-streaming .lp-gpu{padding:9px 11px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper);transition:border-color .2s,background .2s}
+#method-streaming .lp-gpu header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#method-streaming .lp-gpu header b{font-size:12.5px;font-weight:600;color:var(--ink)}
+#method-streaming .lp-gpu header span{font:400 10.5px/1.3 var(--mono);color:var(--muted)}
+#method-streaming .lp-layers{position:relative;display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:24px;margin:8px 0 7px}
+#method-streaming .lp-layer{position:relative;border-radius:2px;background:var(--idle);overflow:hidden}
+#method-streaming .lp-layer::after{content:"";position:absolute;left:0;right:0;height:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background .1s}
+#method-streaming [data-gpu="1"] .lp-layer::after{top:0}
+#method-streaming [data-gpu="2"] .lp-layer::after{bottom:0}
+#method-streaming .lp-layer.on::after{background:var(--acc)}
+#method-streaming .lp-sweep{position:absolute;top:-3px;bottom:-3px;left:calc(var(--sweep,0) * 100%);width:2px;border-radius:1px;background:var(--ink);opacity:0}
+#method-streaming .lp-gpu[data-stage=dit] .lp-sweep{opacity:.8}
+#method-streaming .lp-gpu footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 10.5px/1.2 var(--mono);color:var(--muted)}
+#method-streaming .lp-steps{display:flex;gap:4px}
+#method-streaming .lp-pip{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);background:transparent}
+#method-streaming .lp-pip.on{background:var(--acc);box-shadow:none}
+#method-streaming .lp-gpu[data-stage=dit],#method-streaming .lp-gpu[data-stage=dec]{border-color:var(--acc);background:var(--soft)}
+#method-streaming .lp-gpu[data-stage=dit] .lp-gpu-state,#method-streaming .lp-gpu[data-stage=dec] .lp-gpu-state{color:var(--ink)}
+#method-streaming .lp-gpu[data-stage=hist]{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink) 5%,transparent) 6px 7px),var(--paper)}
+#method-streaming .lp-gpu[data-stage=wait]{opacity:.6}
+#method-streaming .lp-nvlink{position:relative;height:30px;display:flex;align-items:center;justify-content:center;gap:0}
+#method-streaming .lp-nvlink span{position:relative;z-index:1;padding:0 8px;background:var(--panel);font:400 10.5px/1 var(--mono);color:var(--muted);white-space:nowrap}
+#method-streaming .lp-nvlink i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+#method-streaming .lp-nvlink i:nth-of-type(1){left:14%}#method-streaming .lp-nvlink i:nth-of-type(2){left:50%;display:none}#method-streaming .lp-nvlink i:nth-of-type(3){right:14%}
+#method-streaming .lp[data-stage=dit] .lp-nvlink i{background:linear-gradient(180deg,var(--acc) 0 30%,transparent 30% 70%,var(--acc) 70%);background-size:1px 12px;animation:lp-sync .5s linear infinite}
+#method-streaming .lp[data-stage=dit] .lp-nvlink span{color:var(--ink)}
+@keyframes lp-sync{to{background-position:0 12px}}
+#method-streaming .lp-preview{position:relative;aspect-ratio:832/480;border-radius:8px;overflow:hidden;background:#111}
+#method-streaming .lp-preview img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(calc(var(--noise,1) * 9px)) saturate(calc(1 - var(--noise,1) * .85));transform:scale(1.06)}
+#method-streaming .lp-noise{position:absolute;inset:0;opacity:var(--noise,1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,#7d7d78;mix-blend-mode:normal}
+#method-streaming .lp-preview span{position:absolute;left:8px;bottom:8px;padding:4px 7px;border-radius:5px;background:rgb(0 0 0 / 62%);color:#fff;font:500 10.5px/1 var(--mono)}
+/* CPU */
+#method-streaming .lp-cpu-led{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--mono);color:var(--muted)}
+#method-streaming .lp-cpu-led i{width:14px;height:14px;border-radius:50%;background:var(--idle);transition:background .1s,box-shadow .1s}
+#method-streaming .lp-cpu.on{border-color:var(--acc)}
+#method-streaming .lp-cpu.on .lp-cpu-led i{background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 20%,transparent)}
+#method-streaming .lp-cpu.on .lp-cpu-led{color:var(--ink)}
+/* headset */
+#method-streaming .lp-screen{aspect-ratio:768/444;border-radius:10px;overflow:hidden;background:#0A0B0A}
+#method-streaming .lp-screen video{display:block;width:100%;height:100%;object-fit:cover}
+/* period clock and the 663 ms breakdown */
+#method-streaming .lp-clock{display:flex;align-items:center;gap:12px;margin-top:16px;font:400 11px/1 var(--mono);color:var(--muted)}
+#method-streaming .lp-period{position:relative;flex:1;height:4px;border-radius:2px;background:var(--idle)}
+#method-streaming .lp-period i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--acc)}
+#method-streaming .lp-tick{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+#method-streaming .lp-clock [data-clock]{min-width:9ch;text-align:right}
+#method-streaming .lp-total{display:flex;height:28px;margin-top:26px;border-radius:7px;overflow:hidden;font:500 11.5px/1 var(--mono)}
+#method-streaming .lp-seg{display:flex;align-items:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden;background:var(--idle);color:var(--ink)}
+#method-streaming .lp-seg b{font-weight:600}
+#method-streaming .lp-seg-gen{background:var(--acc);color:var(--acc-ink)}
+#method-streaming .lp-seg-send{background:var(--ink);padding:0}
+#method-streaming .lp-total-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+#method-streaming .lp-total-note b{color:var(--ink);font-weight:600}
+#method-streaming .lp-notes{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:14px;line-height:1.5;color:var(--muted)}
+#method-streaming .lp-notes li{padding-top:10px;border-top:1px solid var(--line)}
+#method-streaming .lp-notes b{color:var(--ink);font-weight:600}
+@media(max-width:1000px){
+  #method-streaming .lp-flow{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  #method-streaming .lp-wire{height:30px}
+  #method-streaming .lp-wire::before{left:50%;right:auto;top:3px;bottom:3px;border-top:0;border-left:1px solid var(--line)}
+  #method-streaming .lp-wire::after{left:calc(50% - 4px);right:auto;top:auto;bottom:2px;border:4px solid transparent;border-top:6px solid var(--line);border-bottom:0}
+  #method-streaming .lp-packet{left:calc(50% - 5px);top:calc(3px + var(--p,0) * (100% - 16px))}
+  #method-streaming .lp-ctrl .lp-actions{max-width:420px}
+  #method-streaming .lp-head .lp-screen{max-width:420px}
+}
+@media(max-width:620px){
+  #method-streaming .lp-gpu-row{grid-template-columns:1fr}
+  #method-streaming .lp-notes{grid-template-columns:1fr;gap:10px}
+  #method-streaming .lp-seg{font-size:10px;padding:0 6px}
+}
+/* The small diagrams: one accent, the second GPU as an outline rather than a tint. */
+#method-streaming .ct-mini .f2{fill:none;stroke:var(--green)}

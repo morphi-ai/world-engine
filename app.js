@@ -3,7 +3,7 @@ import { chapters, contentsLinks } from './data.js';
 import { setVideo, loadVideo } from './media.js?v=inline-playback';
 import { mountCover } from './cover.js';
 import { mountControl } from './chapters/control.js?v=body-comparison';
-import { mountContinuity } from './chapters/continuity.js?v=pipe-1-embodiments';
+import { mountContinuity } from './chapters/continuity.js?v=live-loop-lime';
 import { mountRobots } from './chapters/robots.js?v=results-copy-below-1';
 
 const $ = s => document.querySelector(s);

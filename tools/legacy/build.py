@@ -131,7 +131,7 @@ COMPONENTS = {
     'memory': dict(root='#memory-demo', drop=['header.stay-memory-heading', '#method-memory', '#memory-method-dialog'],
                    drop_scripts=['memory-method-trigger'],
                    # Timeline band on paper: only the revisit is coloured.
-                   canvas_light={'#347e73': '#128379', '#9b7543': '#8e908a', '#83ad46': '#2b4de0',
+                   canvas_light={'#347e73': '#128379', '#9b7543': '#8e908a', '#83ad46': '#6fa800',
                                  '#33342f': '#5d5f5b', '#ecede6': '#ffffff', '#20211b': '#e3e3de',
                                  '#00000060': 'rgba(0,0,0,.18)', '#d6aa6c': '#b07d12', '#d6aa6c66': 'rgba(176,125,18,.4)'}),
     # The scatter is drawn natively by the host (themeable); keep the case switcher.

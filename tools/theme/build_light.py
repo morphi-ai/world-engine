@@ -107,7 +107,7 @@ def map_rgb(r, g, b, role='paint'):
         L2 = neutral*(1-w)+accent_L*w
         C2 = C*(1-w)*.55 + w*min(C*(1.+.45*smooth(.72, .9, L)), .22)
     if PALETTE['morphi'] and role != 'shadow':
-        L2, C2, h = morphi_light(L2, C2, h)
+        L2, C2, h = morphi_light(L2, C2, h, 'ink' if role == 'ink' else 'fill')
     lo, hi = 0., C2
     for _ in range(24):  # reduce chroma until the color fits sRGB
         rgb = from_oklab(L2, hi*math.cos(h), hi*math.sin(h))
@@ -118,27 +118,41 @@ def map_rgb(r, g, b, role='paint'):
 
 
 # The MoRA-World pages draw their accents in lime, a colour made for the dark
-# page. On paper the light theme has its own palette: ink neutrals and one
-# cobalt accent. Lime accents become cobalt and the lime-tinted neutrals of
-# the paper palette lose their cast (otherwise they read as olive and khaki).
+# page. On paper the light theme keeps the MORPHI lime but splits it by use:
+# lime fills (buttons, bars, selected states) stay brand lime with ink type on
+# top; lime as text, rules and outlines deepens to a readable green; pale lime
+# tints stay pale lime. The lime-tinted neutrals of the paper palette lose
+# their cast (otherwise they read as olive and khaki).
 PALETTE = {'morphi': False}
-ACCENT_HEX = (0x2B, 0x4D, 0xE0)
+LIME_FILL = (0xA2, 0xE7, 0x00)
+LIME_INK = (0x3F, 0x7A, 0x00)
+FILL_PROPS = ('background', 'background-color', 'background-image', 'fill', 'box-shadow')
 
 
-def _accent_hue():
-    L, A, B = to_oklab(*ACCENT_HEX)
-    return math.atan2(B, A)
+def _lch(rgb):
+    L, A, B = to_oklab(*rgb)
+    return L, math.hypot(A, B), math.atan2(B, A)
 
 
-def morphi_light(L, C, h):
+def morphi_light(L, C, h, role='fill'):
     deg = math.degrees(h) % 360
     if C >= .05 and (105 <= deg <= 155 or 255 <= deg <= 330):   # lime (and leftover violet) accents
-        if L > .86:                              # pale lime tints -> pale cobalt tints
-            return L, min(C, .035), _accent_hue()
-        return min(max(L, .42), .56), min(max(C*1.25, .16), .2), _accent_hue()
+        fL, fC, fh = _lch(LIME_FILL)
+        if L > .86:                              # pale lime tints stay pale lime
+            return L, min(C, .07), fh
+        if role == 'fill':
+            return fL, fC, fh
+        iL, iC, ih = _lch(LIME_INK)
+        return iL, iC, ih
     if C < .05 and 75 <= deg <= 160:            # olive / khaki neutrals -> neutral
         return L, C*.2, h
     return L, C, h
+
+
+def is_lime(rgb):
+    L, C, h = _lch(rgb)
+    deg = math.degrees(h) % 360
+    return C >= .1 and 105 <= deg <= 155 and L > .6
 
 
 def fmt(rgb, alpha=None):
@@ -153,6 +167,14 @@ COLOR_RE = re.compile(
     r'#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b'
     r'|rgba?\([^()]*\)'
     r'|(?<![\w-])(?:white|black)(?![\w-])')
+
+
+def parse_ok(token):
+    try:
+        parse(token)
+        return True
+    except ValueError:
+        return False
 
 
 def parse(token):
@@ -192,7 +214,7 @@ def map_value(value, prop):
         if shadowy and prop == 'text-shadow':
             # Glows read as smudges on paper.
             return fmt(map_rgb(*rgb), (1. if alpha is None else alpha)*.25)
-        return fmt(map_rgb(*rgb), alpha)
+        return fmt(map_rgb(*rgb, role='fill' if prop in FILL_PROPS else 'ink'), alpha)
     return COLOR_RE.sub(sub, value)
 
 
@@ -307,7 +329,15 @@ def narrow(name, value):
 
 def convert_block(content, selectors, root_level):
     out = []
-    for name, value, important in declarations(content):
+    decls = list(declarations(content))
+    lime_fill = PALETTE['morphi'] and any(
+        n in ('background', 'background-color') and any(is_lime(parse(t)[0]) for t in COLOR_RE.findall(v) if parse_ok(t))
+        for n, v, _ in decls)
+    for name, value, important in decls:
+        if lime_fill and name == 'color' and COLOR_RE.fullmatch(value.strip()) and parse_ok(value.strip()) \
+                and to_oklab(*parse(value.strip())[0])[0] < .35:
+            out.append(f'color:#0a0b0a{" !important" if important else ""}')    # ink on lime, as on the dark page
+            continue
         name, value = narrow(name, value)
         if name is None:
             continue
