@@ -256,11 +256,11 @@ p{margin:1em 0}strong{font-weight:700}
 
 /* Type scale (1130-V2): quieter display sizes, roomier small text. */
 body{font-size:17px}
-h2{font-size:clamp(34px,4.3vw,60px)}
-h3{font-size:clamp(23px,2.5vw,34px)}
-h4{font-size:clamp(19px,1.7vw,24px)}
-.cover h1{font-size:clamp(64px,6.6vw,112px)}
-#back .rb-subhead .rb-wordmark{font-size:clamp(1.6rem,3.2vw,3rem)}
+h2{font-size:clamp(32px,3.6vw,50px)}
+h3{font-size:clamp(22px,2.15vw,30px)}
+h4{font-size:clamp(18px,1.55vw,22px)}
+.cover h1{font-size:clamp(58px,5.9vw,100px)}
+#back .rb-subhead .rb-wordmark{font-size:clamp(1.45rem,2.5vw,2.25rem)}
 .eyebrow{font-size:12.5px}
 .main-nav a{font-size:13.5px}.main-nav small{font-size:10.5px}
 .mast-tools button,.quick-cite{font-size:13px}
@@ -279,3 +279,83 @@ h4{font-size:clamp(19px,1.7vw,24px)}
 #control-demo .dc-transport, .ct-player-bar:has(.ct-position):not(:has(select)),
 .rb-transport :is([data-play-all],[data-reset],input,output),
 .rb-render-transport, .rb-inspect-transport { display:none }
+
+/* Overview cards: panel + one accent colour per chapter (as on the earlier site) */
+.mw-overview-card{--accent:#6B3FD1;--accent-soft:#F1ECFC;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;background:#fff;padding:14px 16px 18px}
+.mw-overview-card:nth-child(2){--accent:#0D7F72;--accent-soft:#E3F4F0}
+.mw-overview-card:nth-child(3){--accent:#C23F67;--accent-soft:#FBE9EF}
+:where(:root)[data-theme="light"] .mw-overview-card{border-top-color:var(--accent)}
+.mw-overview-card-copy h3 a span{color:var(--accent)}
+.mw-overview-features dt a{color:var(--accent)}
+.mw-overview-features>div{padding:10px 0 2px}
+.mw-overview-features>div+div{border-top:1px solid var(--line);margin-top:6px}
+[data-theme=dark] .mw-overview-card{background:var(--panel);--accent:#B79BFF}
+[data-theme=dark] .mw-overview-card:nth-child(2){--accent:#6FD8C5}
+[data-theme=dark] .mw-overview-card:nth-child(3){--accent:#FF8FB0}
+
+/* Vertical rhythm: a heading that follows body text gets clear space above it */
+.prose :is(p:not(.eyebrow),ul,ol,dl,blockquote)+h3{margin-top:clamp(36px,3.6vw,52px)}
+.prose :is(p:not(.eyebrow),ul,ol,dl,blockquote)+h4{margin-top:clamp(28px,2.8vw,40px)}
+.mw-overview-cards{margin-top:clamp(28px,3vw,44px)}
+
+/* Hero: code note is a label, not a link */
+.cover .code-soon{cursor:default;color:var(--muted)}
+.cover .code-soon:hover{border-color:var(--control,#777d75)}
+/* Metadata strip: give every column breathing room so long values never touch the divider */
+.metadata{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,.6fr);column-gap:0}
+.metadata>div{padding-right:22px}
+.metadata dd{overflow-wrap:anywhere}
+/* Contents: sub-links a bit larger */
+.contents-sub a{font-size:13px}
+/* Module subtitles smaller than chapter titles; drop the small label above them */
+.chapter .ct-intro h3{font-size:clamp(22px,2.15vw,30px)}
+#back .rb-subhead h3,#back .rb-block-title h3{font-size:clamp(22px,2.15vw,30px)}
+.chapter :is(.ct-intro,.rb-subhead,.rb-block-title,.rb-trial-player)>.eyebrow{display:none}
+/* Overview cards: line up the feature rows across the three cards */
+@media(min-width:900px){
+  .mw-overview-cards{grid-template-rows:repeat(5,auto);row-gap:0}
+  .mw-overview-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+  .mw-overview-card-copy{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  .mw-overview-card-copy>dl{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:0}
+  .mw-overview-features>div+div{margin-top:0}
+  .mw-overview-features>div{padding:12px 0 6px}
+}
+/* Overview video: pause/play and a draggable timeline */
+.cinema-transport{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:44px;font:11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.cinema-transport button{background:none;border:0;font:inherit;color:inherit;min-height:44px;padding:0 9px 0 0;cursor:pointer;white-space:nowrap}
+.cinema-transport input{flex:1;min-width:0;accent-color:var(--focus,#3B4BDB);cursor:pointer}
+.cinema-transport output{white-space:nowrap;color:var(--muted);text-transform:none}
+.cinema:fullscreen .cinema-transport{color:#fff}
+/* Slightly tighter gap between chapters */
+.chapter,.next{padding-block:clamp(52px,6vw,84px) clamp(28px,3.4vw,48px)}
+/* Hero code watermark: a little stronger and wider */
+.code-field{max-width:52%}
+:root[data-theme=light] .code-field{opacity:.18}
+.stage-dock:empty{display:none}
+.code-field{font-size:10px;line-height:22px}
+/* Highlighted terms: one purple, no rainbow gradient */
+.mw-hybrid,.mw-spectrum{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:currentColor !important;color:#6B3FD1 !important;animation:none !important}
+[data-theme=dark] :is(.mw-hybrid,.mw-spectrum){color:#B79BFF !important}
+/* Citation: no extra rule or blank band above it */
+.citation{margin-top:0;border-top:0;padding-top:0}
+/* Footer team name at half size */
+.end-team h2{font-size:clamp(18px,1.75vw,25px)}
+/* Left sections list with scroll-spy */
+.toc{display:none}
+@media(min-width:1400px){
+  .rail{display:none!important}
+  .toc{display:block;position:fixed;left:clamp(20px,2.6vw,44px);top:50%;transform:translateY(-50%);z-index:26;width:168px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .toc.toc-on{opacity:1;pointer-events:auto}
+  .toc-title{margin:0 0 14px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc>ol>li{margin:0 0 4px}
+  .toc>ol>li>a{display:block;padding:5px 0;color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s}
+  .toc>ol>li>a:hover{color:var(--ink)}
+  .toc li.active>a{color:var(--ink);font-weight:700}
+  .toc li ol{max-height:0;overflow:hidden;margin:0 0 0 2px;border-left:1px solid var(--line);transition:max-height .35s ease,margin .35s ease}
+  .toc li.active ol{max-height:200px;margin:2px 0 8px 2px}
+  .toc li ol a{display:block;padding:4px 0 4px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35}
+  .toc li ol a:hover{color:var(--ink)}
+  .toc li ol a.active{color:#6B3FD1;border-left-color:#6B3FD1;font-weight:600}
+}
+@media(min-width:1400px){[data-theme=dark] .toc li ol a.active{color:var(--green);border-left-color:var(--green)}}

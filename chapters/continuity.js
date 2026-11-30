@@ -1,6 +1,6 @@
 import { inlinePlayback, mediaUrl, previewUrl, setVideo, loadVideo } from '../media.js?v=inline-playback';
 import { methodMarkup } from './continuity-method-data.js';
-import { mountMethod } from './continuity-method.js';
+import { mountMethod } from './continuity-method.js?v=merge-1';
 import { livePipeline, bindPipeline } from './live-pipeline.js?v=7';
 import { memoryScenes, vrGroups, longRollouts, memoryStudy } from './continuity-data.js?v=body-comparison';
 
@@ -80,7 +80,7 @@ function linkedPlayer(root) {
       readTime(pending ?? primary.currentTime);
     });
     video.addEventListener('error', pause);
-    video.addEventListener('ended', pause);
+    video.addEventListener('ended', () => { pause(); setTimeout(() => updatePlayback?.(), 600); });
   });
   primary.addEventListener('timeupdate', () => {
     if (!primary.paused) {
@@ -155,7 +155,7 @@ function vrMarkup() {
 function longMarkup() {
   return `<section class="ct-module" id="long-horizon"><div class="prose ct-intro"><p class="eyebrow">Extended rollouts</p><h3>Long-horizon generation</h3><p class="mw-prose">Each rollout starts from a single image and follows robot actions and camera motion over an extended sequence. Once H3 finishes a chunk, it feeds those generated latents into the next one alongside the next actions. Watch the end of the rollout to see whether the scene layout and robot motion remain coherent after many chunk boundaries.</p></div>
   <figure class="wrap ct-figure" id="extended-rollouts"><figcaption class="ct-take">Shown at 8× speed for a quick overview; switch to 1× to inspect the details.</figcaption>
-  <div class="ct-lab" data-long><div class="ct-tools"><label class="ct-select"><span>Rollout</span><select aria-label="Long-horizon rollout">${makeOptions(longRollouts.map(item=>item.name+' · '+item.length))}</select></label>${choices(['Quick look · 8×','Full pace · 1×'],'Long-horizon playback speed')}</div>
+  <div class="ct-lab" data-long><div class="ct-tools"><div class="ct-long-pick">${choices(longRollouts.map(item=>item.name+' · '+item.length),'Long-horizon rollout')}</div>${choices(['Quick look · 8×','Full pace · 1×'],'Long-horizon playback speed')}</div>
   ${videoPanel('Long-horizon rollout','ct-long-view')}${playerBar('', true)}<div class="ct-roll-note" aria-live="polite"></div></div></figure></section>`;
 }
 function bindVr(root) {
@@ -206,16 +206,16 @@ function bindVr(root) {
 }
 function bindLong(root) {
   const player = linkedPlayer(root);
-  const select = $(root,'select');
+  let current = 0;
   function changeClip() {
-    const item = longRollouts[Number(select.value)];
+    const item = longRollouts[current];
     player.setSources([[item.video,item.poster]],item.duration);
     $(root,'.ct-view figcaption').textContent = item.title;
     $(root,'video').setAttribute('aria-label',item.title);
     $(root,'.ct-roll-note').innerHTML = `<strong>${escapeText(item.length+' continuous video · '+item.dataset)}</strong><p>${escapeText(item.description)}</p>`;
   }
-  select.addEventListener('change',changeClip);
-  bindChoices($(root,'.ct-choices'),i=>player.setRate(i ? 1 : 8));
+  bindChoices($(root,'.ct-long-pick .ct-choices'),i=>{current=i;changeClip();});
+  bindChoices($(root,'.ct-tools > .ct-choices'),i=>player.setRate(i ? 1 : 8));
   player.setRate(8); changeClip();
 }
 function makeCamera(root, clockVideo) {

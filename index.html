@@ -9,7 +9,7 @@
 <meta property="og:image" content="previews/cover-share.jpg">
 <link rel="icon" href="brand/morphi-mark.svg" type="image/svg+xml">
 <link rel="preload" href="brand/montserrat.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=prose-rhythm-1"><link rel="stylesheet" href="chapters/control.css?v=full-preview-1"><link rel="stylesheet" href="chapters/embodiments.css"><link rel="stylesheet" href="chapters/continuity.css?v=live-loop-3"><link rel="stylesheet" href="chapters/robots.css?v=eval-copy-beside-1"><link rel="stylesheet" href="light-ui.css?v=lime-1">
+<link rel="stylesheet" href="styles.css?v=merge-1"><link rel="stylesheet" href="chapters/control.css?v=merge-1"><link rel="stylesheet" href="chapters/embodiments.css?v=merge-1"><link rel="stylesheet" href="chapters/continuity.css?v=merge-2"><link rel="stylesheet" href="chapters/robots.css?v=merge-1"><link rel="stylesheet" href="light-ui.css?v=merge-1">
 <link rel="stylesheet" href="editorial/prose.css?v=prose-rhythm-1">
 </head>
 <body>
@@ -31,20 +31,19 @@
   <div class="cover-inner wrap">
     <div class="cover-copy"><div class="hero-index"><i></i> MORPHI RESEARCH <span>/</span> WORLD MODEL</div>
       <h1 id="mw-cover-title">MoRA-World</h1><p class="hero-sub">A world robots can practice in.</p>
-      <p class="hero-guide">Follow a grasp from its gripper path to the robot’s head and wrist views.</p>
-      <div class="hero-actions"><a class="cta" href="#take"><span class="play-symbol" aria-hidden="true"></span>Watch overview</a><a class="secondary" href="https://github.com/morphi-ai/MoRA-World" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-actions"><a class="cta" href="#take"><span class="play-symbol" aria-hidden="true"></span>Watch overview</a><span class="secondary code-soon" aria-disabled="true">Code available in December</span></div>
     </div>
     <div class="reticle reticle-a" aria-hidden="true"></div><div class="reticle reticle-b" aria-hidden="true"></div>
-    <div class="stage-dock"><span class="dock-caption" id="hero-hint">Slide across the scene to see the white model beneath the render</span></div>
+    <div class="stage-dock"></div>
   </div>
 </section>
 <section id="top" class="overview">
-  <div class="wrap"><dl class="metadata"><div><dt>Category</dt><dd>World model</dd></div><div><dt>Team</dt><dd>MORPHI / <span class="product-name">MoRA-World</span> Team</dd></div><div><dt>Backbone</dt><dd>33B H3</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+  <div class="wrap"><dl class="metadata"><div><dt>Category</dt><dd>World model</dd></div><div><dt>Team</dt><dd>Morphi World Model Team</dd></div><div><dt>Backbone</dt><dd>MiniMax H3</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
     <div class="overview-head"><div><p class="eyebrow">01 / Overview</p><h2>Overview</h2>
     <nav class="proof" aria-label="Core capabilities"><a href="#bring">Create ↘</a><a href="#stay">Experience ↘</a><a href="#back">Learn ↘</a></nav></div></div>
     <details class="contents" open><summary><span>Contents</span><span>01 — 06</span></summary><nav class="contents-grid" aria-label="Contents"></nav></details>
     <figure class="cinema" id="take"><div class="cinema-bar"><span><i></i> <span class="product-name">MoRA-World</span> / Overview</span><div><button id="sound" aria-label="Unmute overview video">[ UNMUTE ]</button><button id="full" aria-label="Fullscreen overview video">[ FULLSCREEN ]</button></div></div>
-    <div class="cinema-screen"><video id="overview-film" poster="previews/overview-9s.webp" playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div></figure>
+    <div class="cinema-screen"><video id="overview-film" poster="previews/overview-9s.webp" playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div><div class="cinema-transport"><button type="button" id="film-play" aria-label="Pause overview video">[ PAUSE ]</button><input id="film-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Overview video position"><output id="film-time">0:00 / 0:00</output></div></figure>
     <article class="prose overview-story" id="practice-overview"><h3 id="practice-overview-title">A hybrid world model for robot learning</h3>
 <p class="mw-practice-lead mw-prose">A physics simulator can tell a robot what happens when it acts, but making that look real across many scenes takes detailed visual assets. <span class="product-name">MoRA-World</span> is a <span class="mw-hybrid">hybrid neural simulation</span>: <strong>geometry from simulation specifies what happens, and a learned video model generates what the robot sees.</strong></p>
 <p class="mw-prose">With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a grey-box scene. Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments.</p>
@@ -131,12 +130,12 @@
 <section class="chapter" id="how"></section>
 <section class="next" id="next"><div class="wrap"><section class="citation" id="cite"><div><p class="eyebrow">Citation</p><h3>Cite MoRA-World</h3></div><div class="code-card"><button id="copy">Copy BibTeX</button><span role="status" id="copy-status"></span><pre tabindex="0"><code>@misc{moraworld2026,
   title        = {{MoraWorld}: A World Robots Can Practice In},
-  author       = {{MoraWorld Team}},
+  author       = {{Morphi World Model Team}},
   year         = {2026},
   howpublished = {Project website},
   url          = {https://morphi-ai.github.io/world-engine/}
 }</code></pre></div></section></div></section>
 </main>
-<footer class="end"><div class="end-pattern" aria-hidden="true"></div><div class="wrap"><div class="end-head"><span class="brand-box"><img src="brand/morphi-white.svg" alt="MORPHI"></span><a href="#cover">Back to top ↑</a></div><div class="end-team"><p class="eyebrow">Team</p><h2>MoRA-World Team</h2><a class="cta" href="https://job.morphi.com/">View open roles →</a></div><div class="copyright">MoRA-World · MORPHI · 2026</div></div></footer>
-<script type="module" src="app.js?v=live-loop-lime"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=body-comparison"></script>
+<footer class="end"><div class="end-pattern" aria-hidden="true"></div><div class="wrap"><div class="end-head"><span class="brand-box"><img src="brand/morphi-white.svg" alt="MORPHI"></span><a href="#cover">Back to top ↑</a></div><div class="end-team"><p class="eyebrow">Team</p><h2>Morphi World Model Team</h2><a class="cta" href="https://job.morphi.com/">View open roles →</a></div><div class="copyright">MoRA-World · MORPHI · 2026</div></div></footer>
+<script type="module" src="app.js?v=merge-1"></script><script type="module" src="overview-diagrams.js"></script><script type="module" src="legacy/mount.js?v=merge-1"></script>
 </body></html>

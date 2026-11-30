@@ -109,7 +109,7 @@ function mountAtlas(root){
 function mountStudies(root){
   const dialog=q(root,'dialog'),body=q(dialog,'[data-study-body]');
   function movie(parent,src,poster,label,controls=true){
-    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.controls=controls;v.loop=true;v.setAttribute('aria-label',label);
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.controls=controls;v.loop=true;v.autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches;v.setAttribute('aria-label',label);
     parent.append(v);setVideo(v,src,poster);loadVideo(v);return v;
   }
   function jump(video,t){
@@ -131,7 +131,7 @@ function mountStudies(root){
           const v=movie(el,path+'.mp4?v=bowls-640',path+'.webp?v=bowls-640',i?'Recorded RGB':'White clay layer',false);
           v.style.setProperty('--lane',i?0:q(body,'[data-level]').value);
         });
-        q(body,'[data-play]').textContent='Play';
+        q(body,'[data-play]').textContent=matchMedia('(prefers-reduced-motion: reduce)').matches?'Play':'Pause';
       };
       q(body,'[data-camera]').onchange=makePair;
       q(body,'[data-level]').onchange=e=>q(lanes[0],'video').style.setProperty('--lane',e.target.value);

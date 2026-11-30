@@ -53,8 +53,21 @@ function synchronize(master, other) {
   master.addEventListener('pause',()=>other.pause());
   master.addEventListener('ratechange',()=>other.playbackRate=master.playbackRate);
 }
+// Play a clip whenever it is on screen, unless the visitor paused it.
+function autoplayWhenVisible(v){
+  let userPaused=false,ours=false;v.loop=true;
+  v.addEventListener('pause',()=>{if(!ours&&!v.ended&&!document.hidden&&v.isConnected)userPaused=true;ours=false;});
+  v.addEventListener('play',()=>{userPaused=false;});
+  const io=new IntersectionObserver(([e])=>{
+    if(!v.isConnected){io.disconnect();return;}
+    if(e.isIntersecting){if(!userPaused&&!reduced()&&v.paused){loadVideo(v);v.play().catch(()=>{});}}
+    else if(!v.paused){ours=true;v.pause();}
+  },{threshold:.35});
+  io.observe(v);
+}
 function mountPhysics(details) {
   let initialized=false;
+  details.addEventListener('toggle',()=>{if(details.open&&!reduced())setTimeout(()=>{const p=details.querySelector('video');p.loop=true;loadVideo(p);p.play().catch(()=>{});},0);});
   details.addEventListener('toggle', async ()=>{
     const player = details.querySelector('video');
     if(!details.open){player.pause();return}
@@ -88,7 +101,7 @@ function ompMarkup() {
   <p class="mw-prose"><span class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></span> turns one demonstration into diverse photorealistic trajectories for <span class="mw-spectrum">Customizable Real2Sim2Real</span>.</p></div>
   <div class="prose rb-prose"><h4 id="method-trajectories">How one demonstration produces new trajectories</h4>${paras(copy.method)}</div>
   ${strip(0)}
-  <figure class="rb-duet"><h4>From one demonstration to the real world.</h4><div class="rb-pair-tags"><span>Real-world · reference</span><span><bdi class="product-name">MoRA-World</bdi> · rendered</span></div>${video('Real-world and MoRA-World Renderer fruit-sorting comparison')}<figcaption>Separate runs · Render retimed</figcaption></figure>
+  <figure class="rb-duet"><h4>From one demonstration to the real world.</h4><div class="rb-pair-tags"><span>Real-world · reference</span><span><bdi class="product-name">MoRA-World</bdi> · rendered</span></div>${video('Real-world and MoRA-World Renderer fruit-sorting comparison')}</figure>
   <div class="prose rb-prose">${paras(copy.ompIntro)}</div>
   <div class="rb-block-title"><p class="eyebrow">Fruit sorting</p><h3>From demonstration to deployment</h3></div>
   <div class="rb-steps" id="real-world-deployment" tabindex="-1" role="group" aria-label="OMP stages">${stages.map((s,i)=>button('omp-step',i,'<small>0'+(i+1)+' / '+s[3]+'</small><span>'+stageTabs[i]+'</span>')).join('')}</div>
@@ -166,7 +179,7 @@ function mountOmp(root) {
     info.innerHTML='<p class="eyebrow">0'+(i+1)+' / '+subtitle+'</p><h4>'+title+'</h4><p>'+copy.stages[i]+'</p>';
     if(i===0)info.insertAdjacentHTML('beforeend','<dl class="rb-metrics"><div><dt>Contour error</dt><dd>7.97 px → 4.55 px</dd></div><div><dt>Mask IoU</dt><dd>0.626 → 0.773</dd></div></dl>');
     box.innerHTML='<div class="rb-stage-screen">'+video(subtitle)+'</div><p class="rb-caption">'+subtitle+' · '+duration+'</p>';
-    const main=box.querySelector('video');srcFor(main,file);
+    const main=box.querySelector('video');srcFor(main,file);autoplayWhenVisible(main);
     if(i===0){
       box.insertAdjacentHTML('beforeend','<div class="rb-phase" role="group" aria-label="Harness and agent timeline">'+['Align / Observe','Plan / Reason','Simulate / Act','Export / Verify'].map((label,j)=>button('phase',j,label)).join('')+'</div><div class="rb-execution" aria-live="polite"></div>');
       const times=[0,8.1,12,43.6];
@@ -224,16 +237,14 @@ function trialMarkup(){
   <section class="rb-card rb-chart-card" aria-labelledby="rb-summary-title"><div class="rb-results-heading"><h4 id="rb-summary-title">Success on the real robot</h4><button type="button" data-results-replay aria-label="Replay chart and trial animations" title="Replay chart and trials">↻</button></div>${chartBars()}<p class="rb-results-note">10 trials per policy · Success rate (%)</p></section>
   <section class="rb-card rb-matrix-card" aria-labelledby="rb-matrix-title"><div class="rb-results-heading"><h4 id="rb-matrix-title">See the result. Watch the run.</h4></div><div class="rb-matrix"></div><p class="rb-results-note rb-matrix-key"><span><b>✓</b> Success</span><span class="rb-failure-key"><b>×</b> Failure</span><span>Click a cell to watch</span></p></section></div>
   <section class="rb-trial-player"><p class="eyebrow">Watch every trial · Top camera</p><h4>Same layout. Same architecture. Different outcomes.</h4><div class="rb-selector"></div><div class="rb-trial-label" aria-live="polite"></div><div class="rb-films"></div>
-  <div class="rb-transport"><button type="button" class="rb-action" data-play-all>Play all</button><button type="button" data-reset>Replay</button><input type="range" aria-label="All three trial videos timeline in seconds" step=".05" value="0" min="0"><output></output><select aria-label="Trial playback speed">${[.5,1,1.5,2,4].map(n=>'<option value="'+n+'" '+(n===4?'selected':'')+'>'+n+'×</option>').join('')}</select></div>
-  <p class="rb-note">Full recordings · Independent trials · Shorter runs hold their final frame</p>
-  <details class="rb-fold rb-records"><summary>Source records</summary><div class="rb-record-info"></div></details></section>
+  <div class="rb-transport"><button type="button" class="rb-action" data-play-all>Play all</button><button type="button" data-reset>Replay</button><input type="range" aria-label="All three trial videos timeline in seconds" step=".05" value="0" min="0"><output></output><div class="rb-speed" role="group" aria-label="Trial playback speed">${[1,2,4].map(n=>'<button type="button" data-speed="'+n+'" aria-pressed="'+(n===4)+'">'+n+'×</button>').join('')}</div></div>
+</section>
   <div class="prose rb-prose">${paras(copy.trials)}</div>
-  <p class="rb-note">OMP = One → Many → Photorealistic · Real = collected demonstrations</p>
   <aside class="prose rb-prose rb-outlook"><p class="eyebrow">Looking ahead</p>${paras(copy.outlook)}</aside></div>`;
 }
 function mountTrials(root){
   const player=root.querySelector('.rb-trial-player'), films=player.querySelector('.rb-films'),matrix=root.querySelector('.rb-matrix');
-  const play=player.querySelector('[data-play-all]'),range=player.querySelector('input'),clock=player.querySelector('output'),speed=player.querySelector('select');
+  const play=player.querySelector('[data-play-all]'),range=player.querySelector('input'),clock=player.querySelector('output'),speedBox=player.querySelector('.rb-speed');let rate=4;const speed={get value(){return rate}};
   let task='dp5',layout=1,trial=1,focus='',videos=[],master,epoch=0,duration=0;
   let playback=null, running=false;
   const current=(model,l=layout,t=trial)=>records.find(r=>r.task===task&&r.layout===l&&r.trial===t&&r.model===model);
@@ -272,7 +283,7 @@ function mountTrials(root){
   play.onclick=()=>playback?stop():start();
   player.querySelector('[data-reset]').onclick=()=>{seek(0);start()};
   range.oninput=()=>seek(Number(range.value));
-  speed.onchange=()=>videos.forEach(v=>v.playbackRate=Number(speed.value));
+  speedBox.onclick=e=>{const b=e.target.closest('[data-speed]');if(!b)return;rate=Number(b.dataset.speed);speedBox.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));videos.forEach(v=>v.playbackRate=rate);};
   const buildMatrix=()=>{
     matrix.innerHTML='<table aria-label="Real-world evaluation results for both tasks"><thead><tr><th rowspan="2" scope="col">Layout</th>'+models.map(m=>'<th colspan="2" scope="colgroup" class="rb-policy-'+m+'"><span class="rb-matrix-policy"><i></i>'+policies[m]+'</span></th>').join('')+'</tr><tr>'+models.map(()=>'<th scope="col"><span class="mw-visually-hidden">Trial </span>1</th><th scope="col"><span class="mw-visually-hidden">Trial </span>2</th>').join('')+'</tr></thead>'+
     tasks.map((taskId,taskIndex)=>'<tbody><tr class="rb-matrix-group"><th colspan="7" scope="rowgroup">'+taskNames[taskId]+'</th></tr>'+
@@ -286,7 +297,8 @@ function mountTrials(root){
     root.querySelectorAll('[data-trial-cell]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trialCell===task+'-'+layout+'-'+trial+'-'+focus)));
     const rows=models.map(m=>current(m));
     const picker=player.querySelector('.rb-selector');
-    picker.innerHTML='<label>Task<select data-pick="task">'+tasks.map(id=>'<option value="'+id+'" '+(id===task?'selected':'')+'>'+taskNames[id]+'</option>').join('')+'</select></label><label>Layout<select data-pick="layout">'+[1,2,3,4,5].map(n=>'<option '+(n===layout?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Trial<select data-pick="trial">'+[1,2].map(n=>'<option '+(n===trial?'selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+    const group=(name,label,items)=>'<div class="rb-pick"><span>'+label+'</span><div role="group" aria-label="'+label+'">'+items.map(([v,t,on])=>'<button type="button" data-pick="'+name+'" data-value="'+v+'" aria-pressed="'+on+'">'+t+'</button>').join('')+'</div></div>';
+    picker.innerHTML=group('task','Task',tasks.map(id=>[id,taskNames[id],id===task]))+group('layout','Layout',[1,2,3,4,5].map(n=>[n,n,n===layout]))+group('trial','Trial',[1,2].map(n=>[n,n,n===trial]));
     player.querySelector('.rb-trial-label').textContent=taskNames[task]+' · Layout '+layout+' / Trial '+trial+' · '+(task==='dp5'?'Apple into the bowl. Banana onto the plate. Cherries into the basket.':'Put the bottle on the tray.');
     films.innerHTML=rows.map((r,i)=>'<figure class="'+(r.model===focus?'rb-current':'')+'"><div class="rb-camera">'+video(policies[r.model]+' · '+taskNames[task],false)+'<button class="rb-expand" type="button" data-full="'+i+'" aria-label="Fullscreen '+policies[r.model]+' recording">⛶</button></div><figcaption><strong>'+policies[r.model]+'</strong><span>'+(r.success?'✓ Success':'× Failure')+'</span></figcaption><small>'+training[i]+' · '+asTime(r.duration)+'</small></figure>').join('');
     if(!reduced())films.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'});
@@ -296,17 +308,17 @@ function mountTrials(root){
     videos.forEach((v,i)=>{setVideo(v,rootPath+rows[i].src,rootPath+rows[i].poster);v.playbackRate=Number(speed.value);});
     master.addEventListener('play',()=>{if(generation===epoch)play.textContent='Pause all'});
     master.addEventListener('pause',()=>{if(generation===epoch&&running&&!master.seeking)stop()});
+    master.addEventListener('ended',()=>{if(generation===epoch)setTimeout(()=>{if(generation===epoch)updatePlayback()},800)});
     master.addEventListener('timeupdate',()=>{
       if(generation!==epoch)return;
       const t=master.currentTime;range.value=t;clock.textContent=asTime(t)+' / '+asTime(duration);
       if(!master.paused) videos.forEach(v=>{if(v!==master&&v.readyState>=2&&!v.seeking&&t<v.duration&&Math.abs(v.currentTime-t)>.2)v.currentTime=t});
     });
     films.querySelectorAll('[data-full]').forEach((b,i)=>b.onclick=()=>{const v=videos[i];v.controls=true;const pr=v.requestFullscreen?.();pr?.catch(()=>{v.controls=false});v.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)v.controls=false},{once:true});});
-    player.querySelector('.rb-record-info').innerHTML=rows.map(r=>'<p><strong>'+policies[r.model]+'</strong><br><code>'+r.run+'</code><br>'+r.frames+' frames · '+r.duration.toFixed(2)+' s · '+r.fps+' fps</p>').join('');
     updatePlayback();
   }
   matrix.onclick=e=>{const b=e.target.closest('[data-trial-cell]');if(!b)return;const s=b.dataset.trialCell.split('-');task=s[0];layout=Number(s[1]);trial=Number(s[2]);focus=s[3];select();player.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});};
-  player.querySelector('.rb-selector').onchange=e=>{const item=e.target.dataset.pick;if(!item)return;if(item==='task')task=e.target.value;else if(item==='layout')layout=Number(e.target.value);else trial=Number(e.target.value);focus='';select();player.querySelector('[data-pick="'+item+'"]').focus()};
+  player.querySelector('.rb-selector').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const item=b.dataset.pick,value=b.dataset.value;if(item==='task')task=value;else if(item==='layout')layout=Number(value);else trial=Number(value);focus='';select();player.querySelector('[data-pick="'+item+'"][data-value="'+value+'"]')?.focus()};
   const updatePlayback = inlinePlayback(films, () => master, start, stop);
   buildMatrix();select();
   const panels=[...root.querySelectorAll('.rb-results-grid .rb-card')];
@@ -338,11 +350,11 @@ function mountTrials(root){
 
 function policyMarkup(){
   return `<div class="wrap rb-module" id="policy-curves"><header class="prose rb-subhead"><p class="eyebrow">Policy evaluation</p><h3>Evaluating policies inside MoRA-World</h3></header>${strip(2)}
-  <div class="rb-eval-layout" id="policy-real-sim"><figure class="rb-scatter"><h4>Real-world vs. simulation success</h4><div class="rb-legend"><span><i></i>ID · In-domain</span><span><i></i>OOD · Out-of-domain</span></div><div class="rb-plot"></div><div class="rb-line-key"><span>Linear fit</span><span>Ideal agreement</span></div><label class="rb-point-select">Inspect point<select></select></label><output class="rb-point-info" aria-live="polite"></output></figure><div class="prose rb-prose">${paras(copy.evaluation)}</div></div>
+  <div class="rb-eval-layout" id="policy-real-sim"><figure class="rb-scatter"><h4>Real-world vs. simulation success</h4><div class="rb-legend"><span><i></i>ID · In-domain</span><span><i></i>OOD · Out-of-domain</span></div><div class="rb-plot"></div><div class="rb-line-key"><span>Linear fit</span><span>Ideal agreement</span></div><output class="rb-point-info" aria-live="polite"></output></figure><div class="prose rb-prose">${paras(copy.evaluation)}</div></div>
   <div class="rb-policy"><div class="rb-policy-head"><h4 class="rb-demo-title"></h4><div class="rb-switch" role="group" aria-label="Policy rollout task">${demos.map((d,i)=>button('eval-task',i,d[0])).join('')}</div></div><div class="rb-demo-films"></div></div></div>`;
 }
 function mountChart(root){
-  const plot=root.querySelector('.rb-plot'), picker=root.querySelector('.rb-point-select select'), readout=root.querySelector('.rb-point-info');
+  const plot=root.querySelector('.rb-plot'), readout=root.querySelector('.rb-point-info');
   const points=datasets.flatMap(({domain,values})=>values.map(([x,y])=>({x,y,domain})));
   const px=x=>58+3.36*x,py=y=>392-3.36*y;
   const mx=points.reduce((a,p)=>a+p.x,0)/points.length,my=points.reduce((a,p)=>a+p.y,0)/points.length;
@@ -355,9 +367,7 @@ function mountChart(root){
     <path class="rb-agreement" d="M58 392L394 56"/><path class="rb-fit" d="M58 ${py(intercept)}L394 ${py(slope*100+intercept)}"/>
     <g>${points.map((p,i)=>'<g data-datum="'+i+'" transform="translate('+px(p.x)+' '+py(p.y)+')"><circle class="rb-halo" r="12"/>'+(p.domain==='ID'?'<circle class="rb-id" r="6"/>':'<rect class="rb-ood" x="-6" y="-6" width="12" height="12"/>')+'<title>'+p.domain+' · Real-world '+p.x+'%, simulation '+p.y+'%</title></g>').join('')}</g>
     <text class="rb-axis-label" x="226" y="438" text-anchor="middle">Real-world success rate</text><text class="rb-axis-label" transform="translate(12 224) rotate(-90)" text-anchor="middle">Simulation success rate</text></svg>`;
-  picker.innerHTML=points.map((p,i)=>'<option value="'+i+'">'+p.domain+' · '+p.x+'% real-world</option>').join('');
-  const show=i=>{const p=points[i];picker.value=i;readout.textContent='Real-world '+p.x+'% → Simulation '+p.y+'%';plot.querySelectorAll('[data-datum]').forEach((g,j)=>g.classList.toggle('rb-selected',i===j))};
-  picker.onchange=()=>show(Number(picker.value));
+  const show=i=>{const p=points[i];readout.textContent='Real-world '+p.x+'% → Simulation '+p.y+'%';plot.querySelectorAll('[data-datum]').forEach((g,j)=>g.classList.toggle('rb-selected',i===j))};
   function pick(e){
     const svg=plot.querySelector('svg');const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     const distances=points.map(p=>Math.hypot(point.x-px(p.x),point.y-py(p.y)));const nearest=Math.min(...distances);

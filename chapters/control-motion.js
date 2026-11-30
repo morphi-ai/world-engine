@@ -27,7 +27,8 @@ export function mountMotion(root){
     <p class="dc-foot" data-details></p>
     <details class="dc-studies"><summary>Recorded spatial replays</summary><div data-replays></div></details>`;
   let group='mobile',length='long',layout='focus',layer='tracks',selected='',rate=1;
-  let players=[],master=null,duration=0,playing=false,visible=false,nonce=0;
+  let players=[],master=null,duration=0,playing=false,visible=false,nonce=0,userStopped=false;
+  const auto=()=>visible&&!userStopped&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const focus=q(root,'[data-focus]'),grid=q(root,'[data-grid]'),picker=q(root,'[data-case]'),seek=q(root,'[data-time]'),toggle=q(root,'[data-toggle]');
   function items(){
     if(group==='nav')return movement.navigationRows.map(r=>({...r,id:r.ids[0],members:r.ids.map(id=>movement.cases.find(c=>c.id===id))}));
@@ -101,11 +102,12 @@ export function mountMotion(root){
       const t=master.currentTime;seek.value=t;q(root,'time').textContent=fmt(t)+' / '+fmt(duration);
       for(const v of players){if(v!==master&&!v.ended&&!v.paused&&Math.abs(v.currentTime-t)>.16)v.currentTime=Math.min(t,v.duration||t);}
     };
-    master.onended=stop;
+    master.onended=()=>{stop();if(auto())setTimeout(()=>{if(auto()&&!playing){jump(0);play();}},600);};
     let detail='';
     if(group==='nav')detail=layout==='grid'?'Out-of-distribution (OOD) navigation · One scene, many ways to roam.':'Out-of-distribution (OOD) navigation';
     else if(layout==='focus')detail=current.description;
     q(root,'[data-details]').textContent=detail;
+    if(auto())play();
   }
   root.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=b.dataset.group;selected='';render();});
   root.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{layout=b.dataset.layout;render();});
@@ -113,8 +115,8 @@ export function mountMotion(root){
   root.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{const t=Number(seek.value);const active=playing;layer=b.dataset.layer;render();if(t>0)jump(t);if(active)play();});
   picker.onchange=e=>{selected=e.target.value;render();};
   q(root,'[data-rate]').onchange=e=>{rate=Number(e.target.value);players.forEach(v=>v.defaultPlaybackRate=v.playbackRate=rate);};
-  seek.oninput=e=>jump(Number(e.target.value));q(root,'[data-restart]').onclick=()=>jump(0);toggle.onclick=()=>playing?stop():play();
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)stop();}).observe(root);
+  seek.oninput=e=>jump(Number(e.target.value));q(root,'[data-restart]').onclick=()=>jump(0);toggle.onclick=()=>{if(playing){userStopped=true;stop();}else{userStopped=false;play();}};
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)stop();else if(auto()&&!playing)play();},{threshold:.2}).observe(root);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   const replaySection=q(root,'.dc-studies');
   replaySection.ontoggle=()=>{
@@ -123,7 +125,7 @@ export function mountMotion(root){
     if(box.firstElementChild)return;
     box.innerHTML=`<label class="dc-small">Spatial replay <select>${movement.replays.map((v,i)=>option(i,v.name)).join('')}</select></label><h5></h5><p data-copy></p><video muted playsinline controls></video><p data-caption></p>`;
     const select=q(box,'select');
-    function choose(){const c=movement.replays[Number(select.value)];q(box,'h5').textContent=c.title;q(box,'[data-copy]').textContent=c.description;q(box,'[data-caption]').textContent=c.watch;setVideo(q(box,'video'),c.video,c.poster);}
+    function choose(){const c=movement.replays[Number(select.value)];q(box,'h5').textContent=c.title;q(box,'[data-copy]').textContent=c.description;q(box,'[data-caption]').textContent=c.watch;const rv=q(box,'video');rv.loop=true;setVideo(rv,c.video,c.poster);loadVideo(rv);rv.play().catch(()=>{});}
     select.onchange=choose;choose();
   };
   render();

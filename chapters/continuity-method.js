@@ -31,7 +31,7 @@ export function mountMethod(root) {
   }
   
   let pinned=null, lastN=-1, lastF=-1, lastLevel=-1, lastChunk=-1;
-  let visible=false,wantsPlay=false,raf=0,ticket=0,pending=null,packets=[];
+  let visible=false,wantsPlay=!reduce.matches,raf=0,ticket=0,pending=null,packets=[];
   function resizeCanvases() {
     for(const el of [...frameSheets.flat(), ...flowViews]) {
       const rect=el.getBoundingClientRect();
@@ -316,6 +316,7 @@ export function mountMethod(root) {
   keys.forEach((el,i)=>el.addEventListener('click',()=>{const f=data.keyframes[i];seek(Math.floor(f/17)*34+13+f%17);}));
   range.addEventListener('input',()=>seek(+range.value));
   one('[data-toggle]').addEventListener('click',()=>{wantsPlay=video.paused;sync();});
+  video.loop=true;
   const linkSvg=one('.h3-links'),main=one('.h3-main'),core=one('.h3-core');
   function wire(){
     if(!linkSvg.clientWidth)return;

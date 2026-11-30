@@ -95,5 +95,10 @@ export function mountCover() {
     'xyz_camera       = project(points, pose)',
     'frame[ t, y, x ]   /   pose   /   intrinsics',
     'camera_to_world(points, K, T)'
-  ][i%4]).join('\n');
+  ][i%4]+'      '+[
+    'K = intrinsics(fx, fy, cx, cy)',
+    'grip_t+1 = policy(obs, action)',
+    'R6 = rot[:, :2].reshape(-1)',
+    'chunk = H3.denoise(latents, steps=4)'
+  ][(i+1)%4]).join('\n');
 }

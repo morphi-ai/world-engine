@@ -1,8 +1,8 @@
 import {inlinePlayback, mediaUrl, setVideo, loadVideo} from '../media.js?v=inline-playback';
 import {mountEmbodiments} from './embodiments.js';
 import {cases, copy} from './control-data.js?v=body-comparison';
-import {mountTraining} from './control-training.js?v=body-comparison';
-import {mountMotion} from './control-motion.js';
+import {mountTraining} from './control-training.js?v=merge-1';
+import {mountMotion} from './control-motion.js?v=merge-1';
 
 const modes = [
   ['action', 'Action Map', 'Gripper motion', 'Colored gripper traces on a dark field'],
@@ -23,32 +23,43 @@ export function mountControl() {
       <div class="dc-matrix">${modes.map(([id,label,detail,alt]) => `<figure><img loading="lazy" width="480" height="${id === 'action' ? 276 : 432}" src="${mediaUrl('assets-control/approach-'+id+'.webp')}" alt="${alt}"><figcaption><strong>${label}</strong>${detail}</figcaption></figure>`).join('')}</div>
     </div>
     <div class="dc-block" id="method-reference-video">
-      <div class="prose"><h4>How H3 reads the reference video</h4></div>
-      <div class="dc-flow">
-        <article><div class="dc-flow-index">01</div><h5>Tokenize the reference</h5><span>Reference video<br>↓ Video VAE + patches<br>↓ Reference tokens<br>2 Hz time grid</span></article>
-        <article><div class="dc-flow-index">02</div><h5>Position encoding</h5><span>Reference patch → Target patch<br>Same (t, y, x) · Matching view</span><p><b>3D RoPE</b> rotates queries and keys by time, patch row, and column.</p><p><b>Camera PRoPE</b> uses camera pose and intrinsics to transform the camera-aware channels of queries, keys, and values.</p></article>
-        <article><div class="dc-flow-index">03</div><h5>Joint self-attention</h5><span>Query · Noisy RGB patch<br>Keys and values · Reference tokens, Noisy RGB, First RGB frame + text</span><p>The query scores keys across the shared window and mixes their values to update the RGB patch.</p></article>
-      </div>
+      <figure class="mc-reference-flow" aria-label="How H3 reads the reference video"><ol class="mc-reference-steps" role="list">
+        <li><h5>Tokenize the reference</h5><div class="mc-reference-chain"><div class="mc-reference-node">Reference video</div><span class="mc-reference-arrow" aria-hidden="true">↓</span><div class="mc-reference-node">Video VAE + patches</div><span class="mc-reference-arrow" aria-hidden="true">↓</span><div class="mc-reference-node mc-reference-source">Reference tokens <small>2 Hz time grid</small></div></div></li>
+        <li><span class="mc-reference-next" aria-hidden="true"></span><h5>Position encoding</h5><div class="mc-reference-match"><div class="mc-reference-node mc-reference-source"><span class="mc-reference-patch" aria-hidden="true"></span>Reference patch</div><div class="mc-reference-coordinates">Same <code>(t, y, x)</code> Matching view</div><div class="mc-reference-node mc-reference-target"><span class="mc-reference-patch" aria-hidden="true"></span>Target patch</div></div><p><strong>3D RoPE</strong> rotates queries and keys by time, patch row, and column.</p><p><strong>Camera PRoPE</strong> uses camera pose and intrinsics to transform the camera-aware channels of queries, keys, and values.</p></li>
+        <li><span class="mc-reference-next" aria-hidden="true"></span><h5>Joint self-attention</h5><div class="mc-reference-attention"><div><div class="mc-reference-label">Query</div><div class="mc-reference-node mc-reference-target">Noisy RGB patch</div></div><span class="mc-reference-arrow" aria-hidden="true">→</span><div><div class="mc-reference-label">Keys and values</div><ul class="mc-reference-context" role="list"><li class="mc-reference-node mc-reference-source">Reference tokens</li><li class="mc-reference-node mc-reference-target">Noisy RGB</li><li class="mc-reference-node">First RGB frame + text</li></ul></div></div><p>The query scores keys across the shared window and mixes their values to update the RGB patch.</p></li>
+      </ol></figure>
     </div>
     <div class="dc-block" id="control-demo">
       <div class="prose"><h4>Compare the same action</h4><p class="mw-prose">${copy.compare}</p></div>
       <figure class="dc-figure"><div class="dc-shell">
+        <div class="dc-task-library"><span class="dc-label">Task</span><div class="dc-task-grid" role="group" aria-label="Control task"></div></div>
         <div class="dc-toolbar">
-          <label class="dc-control"><span class="dc-label">Task</span><select aria-label="Control task" data-case>${cases.map((c,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${c.title}</option>`).join('')}</select></label>
           <div class="dc-control"><span class="dc-label">Control input</span><div class="dc-row" role="group" aria-label="Control input">${modes.map(([id,label])=>`<button data-mode="${id}" aria-pressed="${id==='scene'}">${label}</button>`).join('')}</div></div>
           <div class="dc-control"><span class="dc-label">Camera</span><div class="dc-row" role="group" aria-label="Camera"><button data-view="multi" aria-pressed="true">Three views</button><button data-view="main" aria-pressed="false">Main</button></div></div>
         </div>
         <div class="dc-pair">${[['input','Input / Visual reference'],['generated','Output / Generated RGB']].map(([id,label])=>`<div class="dc-screen"><span class="dc-screen-label">${label}</span><video muted playsinline data-role="${id}" aria-label="${label}"></video></div>`).join('')}</div>
         <div class="dc-transport"><input data-time type="range" min="0" max="5" step=".01" value="0" aria-label="Shared timeline in seconds"><time>0.00 / 5.00 s</time></div>
         <div class="dc-foot" data-camera-note></div>
-        <details class="dc-studies dc-task-library"><summary>Choose an example · 10 tasks</summary><div class="dc-task-grid" role="group" aria-label="Task previews"></div></details>
-      </div><figcaption>The two views share a timeline from approach to contact.</figcaption></figure>
+      </div></figure>
     </div>
     <div class="dc-block" id="embodiment-showcase"><div class="prose">
       <h3>From robot arms to human hands</h3>${paragraphs(copy.bodies.slice(0,2))}
-      <h4>A shared end-effector action</h4><p class="dc-small">Example embodiments · Single &amp; dual arms · Mobile manipulator · Human hands</p>
-      <p class="dc-label">Camera-frame action · 10D per arm or hand</p>
-      <div class="dc-action-grid"><div><small>Translation ×3</small><strong>Δx, Δy, Δz</strong></div><div><small>Rotation ×6</small><strong>r₁ r₂ r₃ / r₄ r₅ r₆</strong></div><div><small>Grip ×1</small><strong>g<sub>t+1</sub></strong></div></div>
+      <h4>A shared end-effector action</h4></div>
+      <figure class="ev-eef"><div class="ev-eef-flow">
+        <div><p class="ev-eef-sources-label">Example embodiments</p><ul class="ev-eef-sources">
+          <li><span class="ev-eef-arm-pair"><img src="${mediaUrl('assets/embodiments/embodiments/platforms/franka-panda.webp')}" width="25" height="24" alt=""><img src="${mediaUrl('assets/movement/embodiments/platforms/agibot-a2d.webp')}" width="25" height="24" alt=""></span>Single &amp; dual arms</li>
+          <li><img src="${mediaUrl('assets/embodiments/embodiments/platforms/galaxea-r1-lite.webp')}" width="32" height="25" alt="">Mobile manipulator</li>
+          <li><img src="${mediaUrl('assets/movement/embodiments/platforms/human-hands-photo.webp')}" width="32" height="25" alt="">Human hands</li>
+        </ul></div>
+        <span class="ev-eef-arrow" aria-hidden="true">→</span>
+        <div class="ev-eef-action"><p class="ev-eef-frame"><strong>Camera-frame action</strong><span>10D per arm or hand</span></p>
+          <dl class="ev-eef-vector">
+            <div class="ev-eef-group ev-eef-position"><dt>Translation <span>×3</span></dt><dd class="ev-eef-values"><span>Δx</span><span>Δy</span><span>Δz</span></dd></div>
+            <div class="ev-eef-group ev-eef-rotation"><dt>Rotation <span>×6</span></dt><dd class="ev-eef-columns"><span class="ev-eef-values"><span>r₁</span><span>r₂</span><span>r₃</span></span><span class="ev-eef-values"><span>r₄</span><span>r₅</span><span>r₆</span></span></dd></div>
+            <div class="ev-eef-group ev-eef-grip"><dt>Grip <span>×1</span></dt><dd class="ev-eef-values"><span>g<sub>t+1</sub></span></dd></div>
+          </dl></div>
+      </div></figure>
+      <div class="prose">
       <p class="mw-prose">${copy.action}</p>
       </div><section class="body-comparison" id="dc-gallery"></section>
     </div>
@@ -110,7 +121,6 @@ function mountComparison(root) {
     });
     levels.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     q(root,'[data-camera-note]').textContent=mode==='action'?'Action Map is available in the main view.':selectedView==='multi'?'Main view on the left. Left wrist above right wrist.':'Main camera view.';
-    q(root,'[data-case]').value=task;
     root.querySelectorAll('[data-task-card]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.taskCard)===task)));
     const tracks=cases[task].tracks[mode][selectedView];
     pair.forEach(v=>{
@@ -123,14 +133,12 @@ function mountComparison(root) {
   }
   const updatePlayback = inlinePlayback(q(root,'.dc-pair'), master, start, stop);
   seek.oninput=()=>setTime(Number(seek.value));
-  q(root,'[data-case]').onchange=e=>{task=Number(e.target.value);select(false);};
   for(const b of levels)b.onclick=()=>{mode=b.dataset.mode;select(true);};
   for(const b of views)b.onclick=()=>{view=b.dataset.view;select(true);};
   master.onended=()=>{stop(); setTime(0); updatePlayback();};
   const library=q(root,'.dc-task-library');
-  library.addEventListener('toggle',()=>{
+  {
     const group=q(library,'.dc-task-grid');
-    if(!library.open||group.childElementCount)return;
     for(const [i,c] of cases.entries()) {
       const b=document.createElement('button');
       b.dataset.taskCard=i;b.setAttribute('aria-pressed',String(task===i));
@@ -139,6 +147,6 @@ function mountComparison(root) {
       b.append(thumb,label);group.append(b);
       b.onclick=()=>{task=i;select(false);};
     }
-  });
+  }
   select(false);
 }
