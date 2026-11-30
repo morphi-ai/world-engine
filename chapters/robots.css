@@ -121,7 +121,7 @@
 [data-theme=dark] .rb-results-grid{--rb-failure:#d18486}
 [data-theme=dark] #back .rb-matrix button[data-success=false]{background:color-mix(in srgb,var(--rb-failure) 12%,var(--panel))}
 @media (pointer:coarse){#back .rb-matrix button{min-height:44px}}
-.rb-trial-player{scroll-margin-top:80px}
+.rb-trial-player{scroll-margin-top:80px;margin-top:clamp(25px,4vw,54px)}
 .rb-selector{margin-block:18px 9px}
 .rb-selector label,.rb-filters label{color:var(--muted)}
 .rb-trial-label{font-size:.88rem;line-height:1.55;margin:12px 0}

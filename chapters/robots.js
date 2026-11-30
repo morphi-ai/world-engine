@@ -223,11 +223,11 @@ function trialMarkup(){
   ${strip(1)}<div class="rb-results-grid">
   <section class="rb-card rb-chart-card" aria-labelledby="rb-summary-title"><div class="rb-results-heading"><h4 id="rb-summary-title">Success on the real robot</h4><button type="button" data-results-replay aria-label="Replay chart and trial animations" title="Replay chart and trials">↻</button></div>${chartBars()}<p class="rb-results-note">10 trials per policy · Success rate (%)</p></section>
   <section class="rb-card rb-matrix-card" aria-labelledby="rb-matrix-title"><div class="rb-results-heading"><h4 id="rb-matrix-title">See the result. Watch the run.</h4></div><div class="rb-matrix"></div><p class="rb-results-note rb-matrix-key"><span><b>✓</b> Success</span><span class="rb-failure-key"><b>×</b> Failure</span><span>Click a cell to watch</span></p></section></div>
-  <div class="prose rb-prose">${paras(copy.trials)}</div>
   <section class="rb-trial-player"><p class="eyebrow">Watch every trial · Top camera</p><h4>Same layout. Same architecture. Different outcomes.</h4><div class="rb-selector"></div><div class="rb-trial-label" aria-live="polite"></div><div class="rb-films"></div>
   <div class="rb-transport"><button type="button" class="rb-action" data-play-all>Play all</button><button type="button" data-reset>Replay</button><input type="range" aria-label="All three trial videos timeline in seconds" step=".05" value="0" min="0"><output></output><select aria-label="Trial playback speed">${[.5,1,1.5,2,4].map(n=>'<option value="'+n+'" '+(n===4?'selected':'')+'>'+n+'×</option>').join('')}</select></div>
   <p class="rb-note">Full recordings · Independent trials · Shorter runs hold their final frame</p>
   <details class="rb-fold rb-records"><summary>Source records</summary><div class="rb-record-info"></div></details></section>
+  <div class="prose rb-prose">${paras(copy.trials)}</div>
   <p class="rb-note">OMP = One → Many → Photorealistic · Real = collected demonstrations</p>
   <aside class="prose rb-prose rb-outlook"><p class="eyebrow">Looking ahead</p>${paras(copy.outlook)}</aside></div>`;
 }
