@@ -209,7 +209,7 @@ function chartBars() {
       const trials=records.filter(r=>r.task===task&&r.model===model);
       const rate=100*trials.filter(r=>r.success).length/trials.length;
       const x=center-65+i*46, y=bottom-height*rate/100;
-      return `<g class="rb-chart-bar rb-policy-${model}" style="--delay:${index*.16+i*.08}s"><title>${taskNames[task]} · ${policies[model]}: ${rate}%</title><rect x="${x}" y="${y}" width="38" height="${bottom-y}" rx="3"/><text x="${x+19}" y="${y-10}" text-anchor="middle">${rate}%</text></g>`;
+      return `<g class="rb-chart-bar rb-policy-${model}" style="--delay:${index*.2+i*.14}s;--rise:${bottom-y}px"><title>${taskNames[task]} · ${policies[model]}: ${rate}%</title><rect x="${x}" y="${y}" width="38" height="${bottom-y}" rx="3"/><text x="${x+19}" y="${y-10}" text-anchor="middle">${rate}%</text></g>`;
     }).join('');
     return `<g>${bars}<text class="rb-chart-task" x="${center}" y="358" text-anchor="middle">${taskNames[task]}</text></g>`;
   }).join('');
@@ -218,7 +218,7 @@ function chartBars() {
 function trialMarkup(){
   return `<div class="wrap rb-module" id="real-world-results"><div class="prose rb-subhead" id="method-hardware"><p class="eyebrow">Sim to real</p><h3>Generated data. <span class="rb-nowrap">Real-world</span> evaluation.</h3></div>
   ${strip(1)}<div class="rb-results-grid">
-  <section class="rb-card rb-chart-card" aria-labelledby="rb-summary-title"><div class="rb-results-heading"><h4 id="rb-summary-title">Success on the real robot</h4><button type="button" data-results-replay aria-label="Replay results animation" title="Replay animation">↻</button></div>${chartBars()}<p class="rb-results-note">10 trials per policy · Success rate (%)</p></section>
+  <section class="rb-card rb-chart-card" aria-labelledby="rb-summary-title"><div class="rb-results-heading"><h4 id="rb-summary-title">Success on the real robot</h4><button type="button" data-results-replay aria-label="Replay chart and trial animations" title="Replay chart and trials">↻</button></div>${chartBars()}<p class="rb-results-note">10 trials per policy · Success rate (%)</p></section>
   <section class="rb-card rb-matrix-card" aria-labelledby="rb-matrix-title"><div class="rb-results-heading"><h4 id="rb-matrix-title">See the result. Watch the run.</h4></div><div class="rb-matrix"></div><p class="rb-results-note rb-matrix-key"><span><b>✓</b> Success</span><span class="rb-failure-key"><b>×</b> Failure</span><span>Click a cell to watch</span></p></section></div>
   <div class="prose rb-prose">${paras(copy.trials)}</div>
   <section class="rb-trial-player"><p class="eyebrow">Watch every trial · Top camera</p><h4>Same layout. Same architecture. Different outcomes.</h4><div class="rb-selector"></div><div class="rb-trial-label" aria-live="polite"></div><div class="rb-films"></div>
@@ -272,10 +272,10 @@ function mountTrials(root){
   speed.onchange=()=>videos.forEach(v=>v.playbackRate=Number(speed.value));
   const buildMatrix=()=>{
     matrix.innerHTML='<table aria-label="Real-world evaluation results for both tasks"><thead><tr><th rowspan="2" scope="col">Layout</th>'+models.map(m=>'<th colspan="2" scope="colgroup" class="rb-policy-'+m+'"><span class="rb-matrix-policy"><i></i>'+policies[m]+'</span></th>').join('')+'</tr><tr>'+models.map(()=>'<th scope="col"><span class="mw-visually-hidden">Trial </span>1</th><th scope="col"><span class="mw-visually-hidden">Trial </span>2</th>').join('')+'</tr></thead>'+
-    tasks.map(taskId=>'<tbody><tr class="rb-matrix-group"><th colspan="7" scope="rowgroup">'+taskNames[taskId]+'</th></tr>'+
+    tasks.map((taskId,taskIndex)=>'<tbody><tr class="rb-matrix-group"><th colspan="7" scope="rowgroup">'+taskNames[taskId]+'</th></tr>'+
       [1,2,3,4,5].map(l=>'<tr><th scope="row">'+String(l).padStart(2,'0')+'</th>'+models.map(m=>[1,2].map(t=>{
         const r=records.find(r=>r.task===taskId&&r.model===m&&r.layout===l&&r.trial===t),result=r.success?'Success':'Failure';
-        return '<td><button type="button" class="rb-policy-'+m+'" data-trial-cell="'+taskId+'-'+l+'-'+t+'-'+m+'" data-success="'+r.success+'" aria-label="'+taskNames[taskId]+', layout '+l+', trial '+t+', '+policies[m]+', '+result+'. Watch recording." title="'+taskNames[taskId]+' · Layout '+l+' · Trial '+t+' · '+policies[m]+' · '+result+'">'+(r.success?'✓':'×')+'</button></td>';
+        return '<td><button type="button" class="rb-policy-'+m+'" style="--delay:'+((taskIndex*5+l-1)*.075+models.indexOf(m)*.045+(t-1)*.035)+'s" data-trial-cell="'+taskId+'-'+l+'-'+t+'-'+m+'" data-success="'+r.success+'" aria-label="'+taskNames[taskId]+', layout '+l+', trial '+t+', '+policies[m]+', '+result+'. Watch recording." title="'+taskNames[taskId]+' · Layout '+l+' · Trial '+t+' · '+policies[m]+' · '+result+'">'+(r.success?'✓':'×')+'</button></td>';
       }).join('')).join('')+'</tr>').join('')+'</tbody>').join('')+'</table>';
   };
   function select(autoplay=false){
@@ -286,6 +286,7 @@ function mountTrials(root){
     picker.innerHTML='<label>Task<select data-pick="task">'+tasks.map(id=>'<option value="'+id+'" '+(id===task?'selected':'')+'>'+taskNames[id]+'</option>').join('')+'</select></label><label>Layout<select data-pick="layout">'+[1,2,3,4,5].map(n=>'<option '+(n===layout?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Trial<select data-pick="trial">'+[1,2].map(n=>'<option '+(n===trial?'selected':'')+'>'+n+'</option>').join('')+'</select></label>';
     player.querySelector('.rb-trial-label').textContent=taskNames[task]+' · Layout '+layout+' / Trial '+trial+' · '+(task==='dp5'?'Apple into the bowl. Banana onto the plate. Cherries into the basket.':'Put the bottle on the tray.');
     films.innerHTML=rows.map((r,i)=>'<figure class="'+(r.model===focus?'rb-current':'')+'"><div class="rb-camera">'+video(policies[r.model]+' · '+taskNames[task],false)+'<button class="rb-expand" type="button" data-full="'+i+'" aria-label="Fullscreen '+policies[r.model]+' recording">⛶</button></div><figcaption><strong>'+policies[r.model]+'</strong><span>'+(r.success?'✓ Success':'× Failure')+'</span></figcaption><small>'+training[i]+' · '+asTime(r.duration)+'</small></figure>').join('');
+    if(!reduced())films.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'ease-out'});
     videos=[...films.querySelectorAll('video')];
     duration=Math.max(...rows.map(r=>r.duration));master=videos[rows.findIndex(r=>r.duration===duration)];range.max=duration;range.value=0;clock.textContent='0:00 / '+asTime(duration);
     const generation=epoch;
@@ -305,15 +306,30 @@ function mountTrials(root){
   player.querySelector('.rb-selector').onchange=e=>{const item=e.target.dataset.pick;if(!item)return;if(item==='task')task=e.target.value;else if(item==='layout')layout=Number(e.target.value);else trial=Number(e.target.value);focus='';select();player.querySelector('[data-pick="'+item+'"]').focus()};
   new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(films);
   buildMatrix();select();
-  const summary=root.querySelector('.rb-results-grid');
-  const reveal=()=>summary.classList.add('rb-results-visible');
-  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){reveal();observer.disconnect()}},{threshold:.15});
-  observer.observe(summary);
+  const panels=[...root.querySelectorAll('.rb-results-grid .rb-card')];
+  panels.forEach(panel=>panel.classList.add('rb-results-ready'));
+  const visible=new Map();
+  const reveal=panel=>panel.classList.add('rb-results-visible');
+  // Each panel starts when its content is visible, including when stacked on phones.
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      const panel=entry.target.closest('.rb-card');
+      visible.set(panel,entry.intersectionRatio>=.4);
+      if(entry.intersectionRatio===0)panel.classList.remove('rb-results-visible');
+      else if(entry.intersectionRatio>=.4&&!document.hidden)reveal(panel);
+    });
+  },{threshold:[0,.4]});
+  panels.forEach(panel=>observer.observe(panel.querySelector('.rb-chart-area,.rb-matrix')));
+  document.addEventListener('visibilitychange',()=>{
+    panels.forEach(panel=>{
+      if(document.hidden)panel.classList.remove('rb-results-visible');
+      else if(visible.get(panel))reveal(panel);
+    });
+  });
   root.querySelector('[data-results-replay]').onclick=()=>{
-    summary.classList.remove('rb-results-visible');
-    // Restart only the result animation; the selected recording stays in place.
-    void summary.offsetWidth;
-    reveal();
+    panels.forEach(panel=>panel.classList.remove('rb-results-visible'));
+    void root.querySelector('.rb-results-grid').offsetWidth;
+    panels.filter(panel=>visible.get(panel)).forEach(reveal);
   };
 }
 

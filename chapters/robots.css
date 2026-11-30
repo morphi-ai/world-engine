@@ -85,10 +85,13 @@
 .rb-chart-bar rect{fill:var(--rb-policy);transform-box:fill-box;transform-origin:center bottom}
 .rb-chart-bar text{fill:var(--ink);font:600 15px var(--mono)}
 .rb-chart-task{fill:var(--ink);font:500 14px Montserrat,sans-serif;letter-spacing:-.3px}
-.rb-results-visible .rb-chart-bar rect{animation:rb-bar-rise 850ms var(--ease) var(--delay) both}
-.rb-results-visible .rb-chart-bar text{animation:rb-result-reveal 400ms ease calc(var(--delay) + .45s) both}
+.rb-chart-card.rb-results-ready:not(.rb-results-visible) .rb-chart-bar rect{transform:scaleY(0)}
+.rb-chart-card.rb-results-ready:not(.rb-results-visible) .rb-chart-bar text{opacity:0}
+.rb-results-visible .rb-chart-bar rect{animation:rb-bar-rise 1100ms var(--ease) var(--delay) both}
+.rb-results-visible .rb-chart-bar text{animation:rb-value-rise 1100ms var(--ease) var(--delay) both}
 @keyframes rb-bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes rb-result-reveal{from{opacity:0}to{opacity:1}}
+@keyframes rb-value-rise{from{opacity:0;transform:translateY(var(--rise))}20%{opacity:1}to{opacity:1;transform:translateY(0)}}
+@keyframes rb-result-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 #back .rb-results-note{margin:16px 0 0;font:11px/1.5 var(--mono);color:var(--muted)}
 .rb-chart-card .rb-results-note{text-align:center!important}
 .rb-switch{margin-block:14px}
@@ -111,8 +114,8 @@
 #back .rb-matrix button:hover{border-color:var(--rb-policy);filter:brightness(.96)}
 #back .rb-matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
 #back .rb-matrix button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-.rb-results-visible .rb-matrix tbody{animation:rb-result-reveal 650ms ease both}
-.rb-results-visible .rb-matrix tbody+tbody{animation-delay:160ms}
+.rb-matrix-card.rb-results-ready:not(.rb-results-visible) button[data-trial-cell]{opacity:0;transform:translateY(5px)}
+.rb-results-visible .rb-matrix button[data-trial-cell]{animation:rb-result-reveal 420ms ease var(--delay) both}
 .rb-matrix-key{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:auto!important;padding-top:8px}
 .rb-matrix-key b{font-size:14px;font-weight:400}
 .rb-matrix-key .rb-failure-key{color:var(--rb-failure)}
@@ -209,3 +212,8 @@
 #back .rb-wordmark b{font-weight:inherit}
 #back .rb-wordmark .rb-w1{color:#8A7AA6}#back .rb-wordmark .rb-w2{color:#7A55B0}#back .rb-wordmark .rb-w3{color:#5F35A8}
 [data-theme=dark] #back .rb-wordmark .rb-w1{color:#DED6EB}[data-theme=dark] #back .rb-wordmark .rb-w2{color:#C4A7ED}[data-theme=dark] #back .rb-wordmark .rb-w3{color:#A779EF}
+
+@media(prefers-reduced-motion:reduce){
+  .rb-chart-card.rb-results-ready:not(.rb-results-visible) .rb-chart-bar rect{transform:none}
+  .rb-chart-card.rb-results-ready:not(.rb-results-visible) .rb-chart-bar text,.rb-matrix-card.rb-results-ready:not(.rb-results-visible) button[data-trial-cell]{opacity:1;transform:none}
+}
