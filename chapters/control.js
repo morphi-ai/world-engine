@@ -1,13 +1,13 @@
 import {inlinePlayback, mediaUrl, setVideo, loadVideo} from '../media.js?v=inline-playback';
-import {cases, platforms, clips, copy} from './control-data.js';
+import {cases, platforms, clips, copy} from './control-data.js?v=white-box-1';
 import {mountTraining} from './control-training.js?v=prose-rhythm-1';
 import {mountMotion} from './control-motion.js';
 
 const modes = [
   ['action', 'Action Map', 'Gripper motion', 'Colored gripper traces on a dark field'],
-  ['arms', 'Arms', 'Robot geometry', 'Grey-box render of the robot arms'],
-  ['objects', 'Arms + objects', 'Object geometry', 'Grey-box render of robot arms and objects'],
-  ['scene', 'Full scene', 'Scene geometry', 'Grey-box render including the surrounding scene']
+  ['arms', 'Arms', 'Robot geometry', 'White-box render of the robot arms'],
+  ['objects', 'Arms + objects', 'Object geometry', 'White-box render of robot arms and objects'],
+  ['scene', 'Full scene', 'Scene geometry', 'White-box render including the surrounding scene']
 ];
 const paragraphs = strings => strings.map(x => '<p class="mw-prose">' + x + '</p>').join('');
 const q = (root, selector) => root.querySelector(selector);
@@ -19,7 +19,7 @@ export function mountControl() {
     <div class="dc-block" id="visual-control">
       <div class="prose"><h3>From a gripper trace to a full scene</h3><p class="mw-prose">${copy.granularity[0]}</p><p class="mw-prose" id="method-conditions">${copy.granularity[1]}</p>
       <h4>What each control input specifies</h4><p class="mw-prose">${copy.input}</p></div>
-      <div class="dc-matrix">${modes.map(([id,label,detail,alt]) => `<figure><img loading="lazy" width="480" height="276" src="${mediaUrl('assets-control/approach-'+id+'.webp')}" alt="${alt}"><figcaption><strong>${label}</strong>${detail}</figcaption></figure>`).join('')}</div>
+      <div class="dc-matrix">${modes.map(([id,label,detail,alt]) => `<figure><img loading="lazy" width="480" height="${id === 'action' ? 276 : 432}" src="${mediaUrl('assets-control/approach-'+id+'.webp')}" alt="${alt}"><figcaption><strong>${label}</strong>${detail}</figcaption></figure>`).join('')}</div>
     </div>
     <div class="dc-block" id="method-reference-video">
       <div class="prose"><h4>How H3 reads the reference video</h4></div>

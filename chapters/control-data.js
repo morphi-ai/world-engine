@@ -1706,12 +1706,12 @@ export const copy = {
     "MoRA-World’s training mix combines first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits, spanning single-arm, dual-arm, and mobile robots. Each source teaches something different: white-clay guides tie geometry to appearance, failures show what happens when an action falls short, and revisits show which details should persist out of view."
   ],
   "footnote": "Training windows are time segments sampled from recordings. The 5,175 pretraining hours count unique human and robot footage. White-clay production includes episodes awaiting review. Two delivery manifests cover 224.3 playable hours. The failure and exploration total sums 7,762 RoboTwin records and 13,394 GenManip records. These collections may share source footage.",
-  "control": "MoRA-World creates a world from whatever motion and geometry a task provides. A moving camera and a moving gripper can both make an object slide across the image. MoRA-World conditions on both motions. The same rollout can span navigation and manipulation, with control ranging from a projected gripper trace to a full grey-box scene.",
+  "control": "MoRA-World creates a world from whatever motion and geometry a task provides. A moving camera and a moving gripper can both make an object slide across the image. MoRA-World conditions on both motions. The same rollout can span navigation and manipulation, with control ranging from a projected gripper trace to a full white-box scene.",
   "granularity": [
-    "A trace shows where the gripper moves. The grey-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.",
+    "A trace shows where the gripper moves. The white-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.",
     "For a simulated grasp, the physics engine computes when the fingers meet the object and how it moves. We can reuse that trajectory with a different RGB reference, changing the appearance while keeping the simulated motion fixed."
   ],
-  "input": "We fine-tune H3 with single-view action maps and three-view grey-box renders. H3 can generate RGB video for the main camera alone or for the main and both wrist cameras in sync.",
+  "input": "We fine-tune H3 with single-view action maps and three-view white-box renders. H3 can generate RGB video for the main camera alone or for the main and both wrist cameras in sync.",
   "compare": "The players share a timeline. Pause at contact and switch the reference level. The action map gives the projected path of the gripper. Adding robot geometry specifies its silhouette, and adding objects specifies their outlines during the interaction. Check whether the generated object begins moving at the same moment as its reference.",
   "bodies": [
     "A human hand and a robot gripper can both turn a handle. MoRA-World describes that motion in camera coordinates, giving the model a shared action representation across bodies.",

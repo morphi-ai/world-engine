@@ -51,7 +51,9 @@
 .dc-dialog-head h4 { margin:0; }
 .dc-matrix { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:18px; }
 .dc-matrix figure { margin:0; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
-.dc-matrix img { width:100%; display:block; aspect-ratio:1.65; object-fit:cover; }
+/* Show the complete camera frame and align the captions across all four cards. */
+.dc-matrix img { display:block; width:100%; height:auto; aspect-ratio:10 / 9; object-fit:contain; background:#000; }
+.dc-matrix figure:first-child img { background:#323232; }
 .dc-matrix figcaption { padding:10px 13px; font-size:.70rem; color:var(--muted); }
 .dc-matrix strong { display:block; font-family:Montserrat, sans-serif; color:var(--ink); font-size:.88rem; }
 .dc-flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--panel); margin:18px 0; }
