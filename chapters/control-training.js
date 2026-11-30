@@ -1,5 +1,5 @@
 import {mediaUrl, previewUrl, setVideo, loadVideo} from '../media.js?v=inline-playback';
-import {atlas, studies, copy} from './control-data.js';
+import {atlas, studies, copy} from './control-data.js?v=body-comparison';
 
 const categories=[
   ['h','Human video','754.5 h','Egocentric · EgoDex, EgoVerse'],

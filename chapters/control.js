@@ -1,6 +1,7 @@
 import {inlinePlayback, mediaUrl, setVideo, loadVideo} from '../media.js?v=inline-playback';
-import {cases, platforms, clips, copy} from './control-data.js?v=white-box-1';
-import {mountTraining} from './control-training.js?v=prose-rhythm-1';
+import {mountEmbodiments} from './embodiments.js';
+import {cases, copy} from './control-data.js?v=body-comparison';
+import {mountTraining} from './control-training.js?v=body-comparison';
 import {mountMotion} from './control-motion.js';
 
 const modes = [
@@ -48,17 +49,13 @@ export function mountControl() {
       <h4>A shared end-effector action</h4><p class="dc-small">Example embodiments · Single &amp; dual arms · Mobile manipulator · Human hands</p>
       <p class="dc-label">Camera-frame action · 10D per arm or hand</p>
       <div class="dc-action-grid"><div><small>Translation ×3</small><strong>Δx, Δy, Δz</strong></div><div><small>Rotation ×6</small><strong>r₁ r₂ r₃ / r₄ r₅ r₆</strong></div><div><small>Grip ×1</small><strong>g<sub>t+1</sub></strong></div></div>
-      <p class="mw-prose">${copy.action}</p><h4>Explore different embodiments</h4><p class="mw-prose">${copy.bodies[2]}</p>
-      </div><div class="dc-shell" id="dc-gallery"><div class="dc-heading-row"><div class="dc-row" role="group" aria-label="Embodiment filters"><button data-filter="all" aria-pressed="true">All clips</button><button data-filter="ood" aria-pressed="false">OOD only</button><button data-preview>Pause previews</button></div>
-        <div class="dc-pager"><button data-prev aria-label="Previous clip page">←</button><output aria-live="polite"></output><button data-next aria-label="Next clip page">→</button></div></div>
-        <div class="dc-grid"></div><div class="dc-platforms" role="group" aria-label="Choose an embodiment"></div>
-        <p class="dc-foot">OOD (out of distribution) marks robot configurations unseen during robotics training.</p>
-      </div>
+      <p class="mw-prose">${copy.action}</p>
+      </div><section class="body-comparison" id="dc-gallery"></section>
     </div>
     <div class="dc-block" id="mobile-showcase"><div class="prose"><h3>Manipulate on the move</h3><p class="mw-prose">${copy.mobile[0]}</p><p class="mw-prose" id="method-mobile">${copy.mobile[1]}</p></div><div id="dc-motion"></div><p class="dc-note">${copy.mobileCaption}</p></div>
   </div>`;
   mountComparison(q(root,'#control-demo'));
-  mountBodies(q(root,'#dc-gallery'));
+  mountEmbodiments(q(root,'#dc-gallery'));
   mountMotion(q(root,'#dc-motion'));
 }
 
@@ -144,77 +141,4 @@ function mountComparison(root) {
     }
   });
   select(false);
-}
-
-function mountBodies(root) {
-  let page=0, pageCount=1, filter='all', model='', visible=false, advance=0;
-  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const grid=q(root,'.dc-grid'), models=q(root,'.dc-platforms'), pause=q(root,'[data-preview]');
-  function scheduleAdvance(){
-    clearTimeout(advance);
-    if(pageCount<=1||!visible||paused||document.hidden)return;
-    const live=[...grid.querySelectorAll('video')].filter(v=>!v.paused&&v.readyState>=2);
-    if(!live.length)return;
-    const longest=Math.max(5,...live.map(v=>Number.isFinite(v.duration)?v.duration:5));
-    advance=setTimeout(()=>{page++;draw();},longest*1000+500);
-  }
-  function playback(){
-    clearTimeout(advance);
-    for(const v of grid.querySelectorAll('video')) {
-      if(!visible || paused || document.hidden) v.pause();
-      else {loadVideo(v);v.play().catch(()=>{});}
-    }
-    pause.textContent=paused?'Play previews':'Pause previews';
-    scheduleAdvance();
-  }
-  function draw(){
-    const available=clips.filter(c=>(filter==='all'||c.ood)&&(!model||c.platform===model));
-    const total=Math.ceil(available.length/4);
-    pageCount=total;
-    page=(page+total)%total;
-    grid.querySelectorAll('video').forEach(v=>v.pause());
-    grid.replaceChildren();
-    available.slice(page*4,page*4+4).forEach(c=>{
-      const f=document.createElement('figure');
-      f.className='dc-video-card';
-      f.innerHTML='<video loop muted playsinline controls></video><figcaption><b></b><span></span></figcaption>';
-      const v=f.querySelector('video');v.setAttribute('aria-label',c.platform+' · '+c.task);
-      f.querySelector('b').textContent=c.platform+(c.ood?' · OOD':'')+(c.credit?' · '+c.credit:'');
-      f.querySelector('span').textContent=c.task;
-      grid.append(f);setVideo(v,c.video,c.poster);v.addEventListener('playing',scheduleAdvance);v.addEventListener('pause',scheduleAdvance);
-    });
-    q(root,'output').textContent=(page+1)+' / '+total;
-    q(root,'[data-prev]').disabled=q(root,'[data-next]').disabled=total<2;
-    for(const b of root.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed',String(b.dataset.filter===filter&&!model));
-    for(const b of models.children){
-      b.hidden=filter==='ood' && !clips.some(c=>c.platform===b.dataset.model&&c.ood);
-      b.setAttribute('aria-pressed',String(model===b.dataset.model));
-    }
-    playback();
-  }
-  for(const p of platforms){
-    const b=document.createElement('button'); b.dataset.model=p.name;b.setAttribute('aria-pressed','false');
-    const image=document.createElement('img');image.loading='lazy';image.alt='';image.width=32;image.height=28;image.src=mediaUrl(p.image);
-    b.append(image,document.createTextNode(p.name));models.append(b);
-    b.onclick=()=>{model=model===p.name?'':p.name; page=0;draw();};
-  }
-  for(const b of root.querySelectorAll('[data-filter]')) b.onclick=()=>{filter=b.dataset.filter;model='';page=0;draw();};
-  q(root,'[data-prev]').onclick=()=>{page--;draw();};
-  q(root,'[data-next]').onclick=()=>{page++;draw();};
-  pause.onclick=()=>{paused=!paused;playback();};
-  q(root,'.dc-pager').onkeydown=e=>{
-    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-    e.preventDefault();page+=e.key==='ArrowLeft'?-1:1;draw();
-  };
-  let touch;
-  grid.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null;},{passive:true});
-  grid.addEventListener('touchend',e=>{
-    if(!touch)return;
-    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
-    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){page+=dx<0?1:-1;draw();}
-    touch=null;
-  },{passive:true});
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback();}).observe(grid);
-  document.addEventListener('visibilitychange',playback);
-  draw();
 }

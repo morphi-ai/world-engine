@@ -1,0 +1,25 @@
+.body-comparison { container-type: inline-size; margin: 2rem auto; color: var(--ink); }
+.bc-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem; }
+.bc-head h4 { margin: 0; font-size: clamp(1.4rem,3.3vw,2.25rem); line-height: 1.12; letter-spacing: -.045em; }
+.bc-head p { margin: .55rem 0 0; color: var(--muted); font-size: .93rem; }
+.bc-head label { display: inline-flex; gap: .45rem; align-items: center; font-size: .86rem; cursor: pointer; min-height: 38px; }
+.bc-head input { accent-color: var(--ink); width: 16px; height: 16px; }
+.bc-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.65rem,1.4vw,1rem); }
+.bc-card { min-width: 0; display: flex; flex-direction: column; border-top: 2px solid var(--ink); }
+.bc-card header { min-height: 3.5rem; display: flex; align-items: start; justify-content: center; flex-direction: column; gap: .12rem; padding-block: .4rem; }
+.bc-card h5 { font-size: 1rem; line-height: 1.15; font-weight: 600; margin: 0; letter-spacing: -.025em; }
+.bc-card small,.bc-credit { color: var(--muted); font-size: .69rem; line-height: 1.25; }
+.bc-card video { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #161716; border-radius: 5px; }
+.bc-card .bc-task { margin: .6rem 0 .25rem; font-size: .91rem; font-weight: 550; line-height: 1.35; }
+.bc-credit:empty { display: none; }
+.bc-task-label { display: block; margin-top: auto; padding-top: .65rem; font-size: .73rem; color: var(--muted); }
+.bc-tasks { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; padding-top: .2rem; }
+.bc-tasks button { padding: 2px; border: 2px solid transparent; background: transparent; border-radius: 4px; cursor: pointer; }
+.bc-tasks button[aria-pressed=true] { border-color: var(--ink); }
+.bc-tasks img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 1px; }
+.bc-pages { display: flex; justify-content: center; align-items: center; gap: 1em; margin: 1rem 0; }
+.bc-pages output { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.bc-pages button { border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); width: 44px; height: 44px; cursor: pointer; }
+.bc-pages button:disabled { opacity: .35; cursor: default; }
+@container (max-width: 900px) { .bc-grid { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 1.3rem; } }
+@container (max-width: 340px) { .bc-head h4 { font-size: 1.25rem; } .bc-card h5 { font-size: .89rem; } .bc-tasks { gap: 1px; } }

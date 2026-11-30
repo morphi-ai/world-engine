@@ -1,9 +1,8 @@
 // Sets the original MoRA-World instruments (legacy/*.html) into the chapters
 // the redesigned page renders, in place of their simplified counterparts.
 const SLOTS = [
-  { name: 'data', title: 'Training data wall and examples', height: 1500,
+  { name: 'data', src: 'legacy/data.html?v=clip-groups', title: 'Training data wall and examples', height: 1500,
     replace: ['#data .dc-stats', '#data .dc-stats + .dc-shell', '#data .dc-stats + .dc-shell + .prose'] },
-  { name: 'embodiments', title: 'Explore different embodiments', height: 1240, replace: ['#dc-gallery'] },
   { name: 'mobile', title: 'Mobile manipulation showcase', height: 1080, replace: ['#dc-motion', '#mobile-showcase .dc-note'] },
   { name: 'memory', title: 'Viewpoint memory gallery', height: 1000, replace: ['#memory-demo figure.ct-figure'] },
   { name: 'robot-demo', src: 'assets/showcase/colleague-demos/robot/robot-demo.morphi.html?v=inline-playback-prose-1#whitebox',

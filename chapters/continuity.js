@@ -1,7 +1,7 @@
 import { inlinePlayback, mediaUrl, previewUrl, setVideo, loadVideo } from '../media.js?v=inline-playback';
 import { methodMarkup } from './continuity-method-data.js';
 import { mountMethod } from './continuity-method.js';
-import { memoryScenes, vrGroups, longRollouts, memoryStudy } from './continuity-data.js?v=vr-gallery-1';
+import { memoryScenes, vrGroups, longRollouts, memoryStudy } from './continuity-data.js?v=body-comparison';
 
 const $ = (root, selector) => root.querySelector(selector);
 const $$ = (root, selector) => [...root.querySelectorAll(selector)];
@@ -130,7 +130,7 @@ function memoryMarkup() {
     <div class="ct-markers" aria-label="Timeline keyframes"></div>
     <div class="ct-diagnostics"></div></div></figure>
     <div class="prose ct-method" id="method-memory"><p class="mw-prose">${memoryNote}</p></div>
-    <details class="wrap ct-detail"><summary>Technical approach <span>Viewpoint memory · Galaxea · Shoe cabinet</span></summary><div class="ct-retrieval"></div></details></section>`;
+    <details class="wrap ct-detail"><summary>Technical approach <span>Viewpoint memory · Shoe cabinet</span></summary><div class="ct-retrieval"></div></details></section>`;
 }
 function vrMarkup() {
   return `<section class="ct-module" id="real-time"><div class="prose ct-intro"><p class="eyebrow">VR teleoperation</p>

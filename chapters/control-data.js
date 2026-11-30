@@ -681,440 +681,438 @@ export const cases = [
     }
   }
 ];
-export const platforms = [
-  {
-    "name": "AgiBot A2D",
-    "image": "assets/movement/embodiments/platforms/agibot-a2d.webp"
-  },
-  {
-    "name": "DOS-W1",
-    "image": "assets/embodiments/embodiments/platforms/dos-w1.webp"
-  },
-  {
-    "name": "Galaxea R1-Lite",
-    "image": "assets/embodiments/embodiments/platforms/galaxea-r1-lite.webp"
-  },
-  {
-    "name": "ALOHA",
-    "image": "assets/embodiments/embodiments/platforms/aloha.webp"
-  },
-  {
-    "name": "Galaxea R1 Pro",
-    "image": "assets/embodiments/embodiments/platforms/galaxea-r1-pro.webp"
-  },
-  {
-    "name": "AgiBot G2",
-    "image": "assets/embodiments/embodiments/platforms/agibot-g2.webp"
-  },
-  {
-    "name": "Genie-1",
-    "image": "assets/movement/embodiments/platforms/genie-1.webp"
-  },
-  {
-    "name": "Human hands",
-    "image": "assets/movement/embodiments/platforms/human-hands-photo.webp?v=soft-light-20261129"
-  },
-  {
-    "name": "ARX5",
-    "image": "assets/embodiments/embodiments/platforms/arx5.webp"
-  },
-  {
-    "name": "UR5",
-    "image": "assets/embodiments/embodiments/platforms/ur5.webp"
-  },
-  {
-    "name": "Quanta X1",
-    "image": "assets/movement/embodiments/platforms/quanta-x1.webp"
-  },
-  {
-    "name": "Franka Panda",
-    "image": "assets/embodiments/embodiments/platforms/franka-panda.webp"
-  }
-];
 export const clips = [
   {
-    "platform": "AgiBot A2D",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/washing-machine.mp4",
     "poster": "assets/embodiments/embodiments/favorites/washing-machine.jpg",
     "task": "Open the washing machine",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-a"
   },
   {
-    "platform": "DOS-W1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/yellow-shirt.mp4",
     "poster": "assets/embodiments/embodiments/favorites/yellow-shirt.jpg",
     "task": "Unfold a yellow shirt",
-    "credit": ""
+    "credit": "",
+    "body": "dual-a"
   },
   {
-    "platform": "ARX5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/embodiments/embodiments/favorites/sunflower.mp4",
     "poster": "assets/embodiments/embodiments/favorites/sunflower.jpg",
     "task": "Lift a sunflower",
-    "credit": ""
+    "credit": "",
+    "body": "bench-a"
   },
   {
-    "platform": "Human hands",
+    "kind": "human",
     "ood": false,
     "video": "assets/movement/embodiments/clips/hands-fold-shirt.mp4",
     "poster": "assets/movement/embodiments/clips/hands-fold-shirt.webp",
     "task": "Fold a dark shirt",
-    "credit": "EgoDex"
+    "credit": "EgoDex",
+    "body": "hands"
   },
   {
-    "platform": "Galaxea R1-Lite",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/daisy-cushion.mp4",
     "poster": "assets/embodiments/embodiments/favorites/daisy-cushion.jpg",
     "task": "Stand a cushion upright",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-b"
   },
   {
-    "platform": "ALOHA",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/fold-square-cloth.mp4",
     "poster": "assets/embodiments/embodiments/favorites/fold-square-cloth.jpg",
     "task": "Fold a square cloth",
-    "credit": ""
+    "credit": "",
+    "body": "dual-b"
   },
   {
-    "platform": "UR5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/embodiments/embodiments/favorites/banana.mp4",
     "poster": "assets/embodiments/embodiments/favorites/banana.jpg",
     "task": "Pick up a banana",
-    "credit": ""
+    "credit": "",
+    "body": "bench-b"
   },
   {
-    "platform": "Genie-1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/genie-white-bin.mp4",
     "poster": "assets/movement/embodiments/clips/genie-white-bin.webp",
     "task": "Place a small item in a white bin",
-    "credit": "InternData-A1"
+    "credit": "InternData-A1",
+    "body": "mobile-c"
   },
   {
-    "platform": "AgiBot A2D",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/wardrobe.mp4",
     "poster": "assets/embodiments/embodiments/favorites/wardrobe.jpg",
     "task": "Open the wardrobe",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-a"
   },
   {
-    "platform": "Franka Panda",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/franka-buttons.mp4",
     "poster": "assets/movement/embodiments/clips/franka-buttons.webp",
     "task": "Press and move between colored buttons",
-    "credit": ""
+    "credit": "",
+    "body": "bench-c"
   },
   {
-    "platform": "Quanta X1",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/x1-red-bottle.mp4",
     "poster": "assets/movement/embodiments/clips/x1-red-bottle.webp",
     "task": "Set down a red-capped bottle",
-    "credit": "ManipArena"
+    "credit": "ManipArena",
+    "body": "mobile-f"
   },
   {
-    "platform": "Galaxea R1 Pro",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/r1pro-cabinet.mp4",
     "poster": "assets/movement/embodiments/clips/r1pro-cabinet.webp",
     "task": "Pull a tall cabinet door",
-    "credit": "BEHAVIOR-1K"
+    "credit": "BEHAVIOR-1K",
+    "body": "mobile-e"
   },
   {
-    "platform": "DOS-W1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/dos-shoe-rack.mp4",
     "poster": "assets/movement/embodiments/clips/dos-shoe-rack.webp",
     "task": "Place a black shoe onto a rack",
-    "credit": ""
+    "credit": "",
+    "body": "dual-a"
   },
   {
-    "platform": "AgiBot G2",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/g2-shelf-bottle.mp4",
     "poster": "assets/movement/embodiments/clips/g2-shelf-bottle.webp",
     "task": "Reach for a bottle on a shelf",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-d"
   },
   {
-    "platform": "Galaxea R1-Lite",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/blue-cloth.mp4",
     "poster": "assets/embodiments/embodiments/favorites/blue-cloth.jpg",
     "task": "Spread a blue cloth",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-b"
   },
   {
-    "platform": "Human hands",
+    "kind": "human",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/fit-blocks.mp4",
     "poster": "assets/embodiments/embodiments/favorites/fit-blocks.jpg",
     "task": "Fit two blocks together",
-    "credit": "EgoDex"
+    "credit": "EgoDex",
+    "body": "hands"
   },
   {
-    "platform": "ARX5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/arx5-green-block.mp4",
     "poster": "assets/movement/embodiments/clips/arx5-green-block.webp",
     "task": "Pick a green block from a tray",
-    "credit": ""
+    "credit": "",
+    "body": "bench-a"
   },
   {
-    "platform": "UR5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/ur5-green-paper.mp4",
     "poster": "assets/movement/embodiments/clips/ur5-green-paper.webp",
     "task": "Lift a green sheet from its holder",
-    "credit": ""
+    "credit": "",
+    "body": "bench-b"
   },
   {
-    "platform": "Quanta X1",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/x1-white-plate.mp4",
     "poster": "assets/movement/embodiments/clips/x1-white-plate.webp",
     "task": "Set a white plate on a placemat",
-    "credit": "ManipArena"
+    "credit": "ManipArena",
+    "body": "mobile-f"
   },
   {
-    "platform": "Genie-1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/genie-shelf-can.mp4",
     "poster": "assets/movement/embodiments/clips/genie-shelf-can.webp",
     "task": "Remove a green can from a shelf",
-    "credit": "InternData-A1"
+    "credit": "InternData-A1",
+    "body": "mobile-c"
   },
   {
-    "platform": "Franka Panda",
+    "kind": "robot",
     "ood": true,
     "video": "assets/embodiments/embodiments/favorites/yellow-tool.mp4",
     "poster": "assets/embodiments/embodiments/favorites/yellow-tool.jpg",
     "task": "Place the yellow tool in the white bin",
-    "credit": ""
+    "credit": "",
+    "body": "bench-c"
   },
   {
-    "platform": "ALOHA",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/aloha-blue-bin.mp4",
     "poster": "assets/movement/embodiments/clips/aloha-blue-bin.webp",
     "task": "Place an item in a blue bin",
-    "credit": ""
+    "credit": "",
+    "body": "dual-b"
   },
   {
-    "platform": "Galaxea R1 Pro",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/r1pro-shoe-rack.mp4",
     "poster": "assets/movement/embodiments/clips/r1pro-shoe-rack.webp",
     "task": "Place an object on a shoe rack",
-    "credit": "BEHAVIOR-1K"
+    "credit": "BEHAVIOR-1K",
+    "body": "mobile-e"
   },
   {
-    "platform": "AgiBot G2",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/g2-yellow-package.mp4",
     "poster": "assets/movement/embodiments/clips/g2-yellow-package.webp",
     "task": "Grasp a yellow package at the shelf",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-d"
   },
   {
-    "platform": "AgiBot A2D",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/pack-groceries.mp4",
     "poster": "assets/embodiments/embodiments/favorites/pack-groceries.jpg",
     "task": "Pack groceries into a bag",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-a"
   },
   {
-    "platform": "DOS-W1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/serving-tray.mp4",
     "poster": "assets/embodiments/embodiments/favorites/serving-tray.jpg",
     "task": "Move a serving tray",
-    "credit": ""
+    "credit": "",
+    "body": "dual-a"
   },
   {
-    "platform": "Human hands",
+    "kind": "human",
     "ood": false,
     "video": "assets/movement/embodiments/clips/hands-clear-container.mp4",
     "poster": "assets/movement/embodiments/clips/hands-clear-container.webp",
     "task": "Take a clear container out of a cabinet",
-    "credit": "EgoDex"
+    "credit": "EgoDex",
+    "body": "hands"
   },
   {
-    "platform": "Galaxea R1-Lite",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/washer-basket.mp4",
     "poster": "assets/embodiments/embodiments/favorites/washer-basket.jpg",
     "task": "Lift a laundry basket",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-b"
   },
   {
-    "platform": "UR5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/ur5-sort-bin.mp4",
     "poster": "assets/movement/embodiments/clips/ur5-sort-bin.webp",
     "task": "Sort a dark item into a yellow bin",
-    "credit": ""
+    "credit": "",
+    "body": "bench-b"
   },
   {
-    "platform": "ARX5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/arx5-wipe-pad.mp4",
     "poster": "assets/movement/embodiments/clips/arx5-wipe-pad.webp",
     "task": "Move a wiper onto a mat",
-    "credit": ""
+    "credit": "",
+    "body": "bench-a"
   },
   {
-    "platform": "Genie-1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/ball-to-basket.mp4",
     "poster": "assets/embodiments/embodiments/favorites/ball-to-basket.jpg",
     "task": "Lift a ball toward the basket",
-    "credit": "InternData-A1"
+    "credit": "InternData-A1",
+    "body": "mobile-c"
   },
   {
-    "platform": "Quanta X1",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/x1-yellow-laundry.mp4",
     "poster": "assets/movement/embodiments/clips/x1-yellow-laundry.webp",
     "task": "Release a garment into a laundry basket",
-    "credit": "ManipArena"
+    "credit": "ManipArena",
+    "body": "mobile-f"
   },
   {
-    "platform": "Franka Panda",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/franka-round-dish.mp4",
     "poster": "assets/movement/embodiments/clips/franka-round-dish.webp",
     "task": "Move a round dish into a tray",
-    "credit": ""
+    "credit": "",
+    "body": "bench-c"
   },
   {
-    "platform": "ALOHA",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/aloha-pencil-case.mp4",
     "poster": "assets/movement/embodiments/clips/aloha-pencil-case.webp",
     "task": "Handle a pencil pouch with both arms",
-    "credit": ""
+    "credit": "",
+    "body": "dual-b"
   },
   {
-    "platform": "AgiBot G2",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/g2-cold-case.mp4",
     "poster": "assets/movement/embodiments/clips/g2-cold-case.webp",
     "task": "Transfer a bag near a display cooler",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-d"
   },
   {
-    "platform": "Galaxea R1 Pro",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/r1pro-carry-book.mp4",
     "poster": "assets/movement/embodiments/clips/r1pro-carry-book.webp",
     "task": "Turn while carrying a blue book",
-    "credit": "BEHAVIOR-1K"
+    "credit": "BEHAVIOR-1K",
+    "body": "mobile-e"
   },
   {
-    "platform": "AgiBot A2D",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/toaster.mp4",
     "poster": "assets/embodiments/embodiments/favorites/toaster.jpg",
     "task": "Place bread in the toaster",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-a"
   },
   {
-    "platform": "Galaxea R1-Lite",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/bedside-cabinet.mp4",
     "poster": "assets/embodiments/embodiments/favorites/bedside-cabinet.jpg",
     "task": "Open the bedside cabinet",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-b"
   },
   {
-    "platform": "DOS-W1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/pen.mp4",
     "poster": "assets/embodiments/embodiments/favorites/pen.jpg",
     "task": "Guide a pen into its holder",
-    "credit": ""
+    "credit": "",
+    "body": "dual-a"
   },
   {
-    "platform": "Genie-1",
+    "kind": "robot",
     "ood": false,
     "video": "assets/movement/embodiments/clips/genie-green-brush.mp4",
     "poster": "assets/movement/embodiments/clips/genie-green-brush.webp",
     "task": "Lift a green brush from the table",
-    "credit": "InternData-A1"
+    "credit": "InternData-A1",
+    "body": "mobile-c"
   },
   {
-    "platform": "ARX5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/arx5-color-buttons.mp4",
     "poster": "assets/movement/embodiments/clips/arx5-color-buttons.webp",
     "task": "Touch buttons in sequence",
-    "credit": ""
+    "credit": "",
+    "body": "bench-a"
   },
   {
-    "platform": "UR5",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/ur5-fruit-basket.mp4",
     "poster": "assets/movement/embodiments/clips/ur5-fruit-basket.webp",
     "task": "Place a banana in the basket",
-    "credit": ""
+    "credit": "",
+    "body": "bench-b"
   },
   {
-    "platform": "Quanta X1",
+    "kind": "robot",
     "ood": true,
     "video": "assets/embodiments/embodiments/favorites/slipper.mp4",
     "poster": "assets/embodiments/embodiments/favorites/slipper.jpg",
     "task": "Lift a slipper",
-    "credit": "ManipArena"
+    "credit": "ManipArena",
+    "body": "mobile-f"
   },
   {
-    "platform": "Human hands",
+    "kind": "human",
     "ood": false,
     "video": "assets/movement/embodiments/clips/hands-clothes-box.mp4",
     "poster": "assets/movement/embodiments/clips/hands-clothes-box.webp",
     "task": "Put a light-colored garment into a cardboard box",
-    "credit": "EgoDex"
+    "credit": "EgoDex",
+    "body": "hands"
   },
   {
-    "platform": "Franka Panda",
+    "kind": "robot",
     "ood": true,
     "video": "assets/movement/embodiments/clips/franka-small-yellow-tool.mp4",
     "poster": "assets/movement/embodiments/clips/franka-small-yellow-tool.webp",
     "task": "Place a small yellow tool in the bin",
-    "credit": ""
+    "credit": "",
+    "body": "bench-c"
   },
   {
-    "platform": "ALOHA",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/spoon.mp4",
     "poster": "assets/embodiments/embodiments/favorites/spoon.jpg",
     "task": "Move a spoon between bowls",
-    "credit": ""
+    "credit": "",
+    "body": "dual-b"
   },
   {
-    "platform": "AgiBot G2",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/shopping-cart.mp4",
     "poster": "assets/embodiments/embodiments/favorites/shopping-cart.jpg",
     "task": "Place a pack in the shopping cart",
-    "credit": ""
+    "credit": "",
+    "body": "mobile-d"
   },
   {
-    "platform": "Galaxea R1 Pro",
+    "kind": "robot",
     "ood": false,
     "video": "assets/embodiments/embodiments/favorites/microwave-door.mp4",
     "poster": "assets/embodiments/embodiments/favorites/microwave-door.jpg",
     "task": "Open the microwave door",
-    "credit": "BEHAVIOR-1K"
+    "credit": "BEHAVIOR-1K",
+    "body": "mobile-e"
   }
 ];
 export const movement = {
@@ -1128,7 +1126,7 @@ export const movement = {
       "id": "2d287dfce7",
       "group": "manip",
       "title": "Slide a plate into the microwave",
-      "dataset": "AgiBot",
+      "dataset": "Robot footage",
       "model": "SGF EMA500",
       "note": "The right gripper carries the blue plate through the open door and withdraws, leaving the plate inside.",
       "duration": 13.6,
@@ -1140,7 +1138,7 @@ export const movement = {
       "id": "1ef2e6ba60",
       "group": "manip",
       "title": "Cover the middle steamer",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF+ EMA700",
       "note": "The right gripper lifts a woven lid from the stack on the right, sets it on the middle steamer and releases it.",
       "duration": 13.6,
@@ -1164,7 +1162,7 @@ export const movement = {
       "id": "22620a6cb0",
       "group": "manip",
       "title": "Cross the ends of a red cord",
-      "dataset": "AgiBot",
+      "dataset": "Robot footage",
       "model": "SGF EMA500",
       "note": "The grippers draw the two ends across the top of the box, changing the shape of the red loop.",
       "duration": 13.6,
@@ -1176,7 +1174,7 @@ export const movement = {
       "id": "long-5b3365e5a571",
       "group": "manip",
       "title": "Slide open a glass display cabinet",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA500 + Memory 2019",
       "note": "The gripper meets the edge of the glass door and slides it aside, revealing the contents of the display cabinet.",
       "duration": 20.0,
@@ -1188,7 +1186,7 @@ export const movement = {
       "id": "mobile-ec866b7fd645",
       "group": "manip",
       "title": "Set a bottle on the table",
-      "dataset": "AgiBot",
+      "dataset": "Robot footage",
       "model": "SGF EMA700 + Memory 2019",
       "note": "The right gripper carries a bottle from the nearby pack, sets it upright on the table, and withdraws.",
       "duration": 18.7,
@@ -1249,7 +1247,7 @@ export const movement = {
       "group": "mobile",
       "page": "long",
       "title": "Draw the curtain from two positions",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA500 + Memory 2019",
       "note": "The robot moves along the window and reaches for the curtain twice, with a release and repositioning between pulls.",
       "duration": 55.53333333333333,
@@ -1264,7 +1262,7 @@ export const movement = {
       "group": "mobile",
       "page": "long",
       "title": "Approach the sofa and rearrange cushions",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA700 + Memory 2019",
       "note": "Starting with the full sofa in view, the robot moves closer to lift a floral cushion, then shifts along the sofa to handle another cushion.",
       "duration": 56.666666666666664,
@@ -1280,7 +1278,7 @@ export const movement = {
       "group": "mobile",
       "page": "long",
       "title": "Move along the bed with a cleaning cloth",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA700 + Memory 2019",
       "note": "The robot approaches the bed, picks up a cloth, shifts position while working along the floor, and lowers the cloth again.",
       "duration": 55.53333333333333,
@@ -1295,7 +1293,7 @@ export const movement = {
       "group": "mobile",
       "page": "long",
       "title": "Carry a bowl and return to the table",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF+ EMA700 + Memory 2019",
       "note": "The robot picks up a bowl, turns away from the round table, then returns to the sofa area.",
       "duration": 55.53333333333333,
@@ -1310,7 +1308,7 @@ export const movement = {
       "group": "mobile",
       "page": "long",
       "title": "Put a toy away, then return",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA500 + Memory 2019",
       "note": "The robot picks up a toy, moves around the bed to the basket, then returns to the bed.",
       "duration": 60.0,
@@ -1326,7 +1324,7 @@ export const movement = {
       "group": "mobile",
       "page": "long",
       "title": "Open a washer and turn toward the basket",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA500 + Memory 2019",
       "note": "The robot repositions between two washers, opens a drum door, and turns toward the laundry basket.",
       "duration": 44,
@@ -1341,7 +1339,7 @@ export const movement = {
       "group": "mobile",
       "page": "short",
       "title": "Carry a tray to a trolley",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA700 + Memory 2019",
       "note": "Both grippers carry a green tray and set it on the trolley before withdrawing.",
       "duration": 17.0,
@@ -1356,7 +1354,7 @@ export const movement = {
       "group": "mobile",
       "page": "short",
       "title": "Set an orange cloth on the side table",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF+ EMA700 + Memory 2019",
       "note": "The robot approaches the round table, places the orange cloth, and backs away with the cloth still visible on the tabletop.",
       "duration": 23.8,
@@ -1372,7 +1370,7 @@ export const movement = {
       "group": "mobile",
       "page": "short",
       "title": "Reach for a bowl by the microwave",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA500 + Memory 2019",
       "note": "The robot shifts along the counter toward the pink bowl beside the open microwave.",
       "duration": 17.0,
@@ -1387,7 +1385,7 @@ export const movement = {
       "group": "mobile",
       "page": "short",
       "title": "Open the drawer for a hair dryer",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA700 + Memory 2019",
       "note": "The camera lowers from the counter as the gripper opens the drawer beside the hair dryer.",
       "duration": 17.0,
@@ -1418,7 +1416,7 @@ export const movement = {
       "group": "mobile",
       "page": "short",
       "title": "Set down a sign beside the steamers",
-      "dataset": "Galaxea",
+      "dataset": "Robot footage",
       "model": "SGF EMA700 + Memory 2019",
       "note": "The right gripper carries a small sign along the counter and releases it beside the steamers.",
       "duration": 17.0,
@@ -1457,7 +1455,7 @@ export const movement = {
     {
       "category": "combined",
       "name": "A robot in its room",
-      "short": "GALAXEA · 55.7 s",
+      "short": "55.7 s",
       "video": "assets/mobile/galaxea-room-gt.mp4",
       "poster": "assets/mobile/galaxea-room.jpg",
       "meta": "GT + RGB RECONSTRUCTION · 2× · 55.7 s",
@@ -1481,7 +1479,7 @@ export const movement = {
     {
       "category": "interaction",
       "name": "Fridge to countertop",
-      "short": "AGIBOT · 16.1 s",
+      "short": "16.1 s",
       "video": "assets/mobile/agibot-fridge-gt.mp4",
       "poster": "assets/mobile/agibot-fridge-gt.jpg",
       "meta": "RECORDED GT + WRIST TRACKS · 4× · 16.1 s",
@@ -1493,7 +1491,7 @@ export const movement = {
     {
       "category": "interaction",
       "name": "Pack the shopping bag",
-      "short": "AGIBOT · 15.6 s",
+      "short": "15.6 s",
       "video": "assets/mobile/agibot-packing-gt.mp4",
       "poster": "assets/mobile/agibot-packing-gt.jpg",
       "meta": "RECORDED GT + WRIST TRACKS · 3× · 15.6 s",
@@ -1505,7 +1503,7 @@ export const movement = {
     {
       "category": "interaction",
       "name": "Unlock and open",
-      "short": "AGIBOT · 15.1 s",
+      "short": "15.1 s",
       "video": "assets/mobile/agibot-key-gt.mp4",
       "poster": "assets/mobile/agibot-key-gt.jpg",
       "meta": "RECORDED GT + WRIST TRACKS · 4× · 15.1 s",
@@ -1599,13 +1597,13 @@ export const atlas = {
   "kinds": "fcmfffhfrrffhmhrmfhcfrrmmrhhfrhcmfrrrmmhhmrhfmfhrhcfhhfrrffrrrrrcmhhmhcmhmmcmmfhhchcmhrrccfcchhrfhhrhrhrrrhmfmmcmfrrhmfrfchmcmmmcmrcrcmhrmrmchmhrrmcfrcfmmccmfrmmhhcfrmcfrrrfmmmcrffrfh",
   "sources": "mbgmmmemckmmenekgmfbmkhddkeemkebdmkgkdieeigemnmegelmeemggmmkgchhbneenebneiibdjmeebfbiegkbbmobefkmeekekegkhenmgignmkcenmhmbenongnajgokgjegncgbfjehgnbmkimnibbnmgdgeebmgnbmgkgmidjbkmmcme",
   "names": [
-    "AgiBot",
-    "AgiBotWorld2025",
-    "AgiBotWorld2026",
+    "",
+    "",
+    "",
     "BEHAVIOR-1K",
     "EgoDex",
     "EgoVerse",
-    "Galaxea",
+    "",
     "InternData-A1",
     "ManipArena",
     "Matterport3D",
@@ -1654,37 +1652,37 @@ export const studies = [
       {
         "src": "assets-v22/training-data/body-aloha.mp4",
         "poster": "assets-v22/training-data/body-aloha.webp",
-        "name": "ALOHA"
+        "name": "Real robot"
       },
       {
         "src": "assets-v22/training-data/body-a2d.mp4",
         "poster": "assets-v22/training-data/body-a2d.webp",
-        "name": "AgiBot A2D"
+        "name": "Real robot"
       },
       {
         "src": "assets-v22/training-data/body-r1lite.mp4",
         "poster": "assets-v22/training-data/body-r1lite.webp",
-        "name": "Galaxea R1-Lite"
+        "name": "Real robot"
       },
       {
         "src": "assets-v22/training-data/body-dosw1.mp4",
         "poster": "assets-v22/training-data/body-dosw1.webp",
-        "name": "DOS-W1"
+        "name": "Real robot"
       },
       {
         "src": "assets-v22/training-data/body-genie.mp4",
         "poster": "assets-v22/training-data/body-genie.webp",
-        "name": "Genie-1 Sim"
+        "name": "Simulated robot"
       },
       {
         "src": "assets-v22/training-data/body-r1pro.mp4",
         "poster": "assets-v22/training-data/body-r1pro.webp",
-        "name": "Galaxea R1 Pro Sim"
+        "name": "Simulated robot"
       },
       {
         "src": "assets-v22/training-data/body-g2.mp4",
         "poster": "assets-v22/training-data/body-g2.webp",
-        "name": "AgiBot G2 Sim"
+        "name": "Simulated robot"
       }
     ]
   },
@@ -1715,8 +1713,7 @@ export const copy = {
   "compare": "The players share a timeline. Pause at contact and switch the reference level. The action map gives the projected path of the gripper. Adding robot geometry specifies its silhouette, and adding objects specifies their outlines during the interaction. Check whether the generated object begins moving at the same moment as its reference.",
   "bodies": [
     "A human hand and a robot gripper can both turn a handle. MoRA-World describes that motion in camera coordinates, giving the model a shared action representation across bodies.",
-    "The action adapter groups these 10-dimensional signals across frames. It uses adaptive layer normalization to condition H3’s transformer blocks on the resulting motion.",
-    "Choose a robot or a human hand and follow the wrist through approach, contact and release. The OOD filter shows robot configurations held out of robotics training."
+    "The action adapter groups these 10-dimensional signals across frames. It uses adaptive layer normalization to condition H3’s transformer blocks on the resulting motion."
   ],
   "action": "The six rotation values come from the first two columns of the relative rotation matrix. The grip slot stores the next grip value. Turn the wrist in place and only rotation changes. Reach straight ahead with the wrist steady and only translation changes.",
   "mobile": [

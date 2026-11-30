@@ -31,7 +31,7 @@ let resolution = 1;
 // The atlas video packs 183 clips into a 16-column grid of 120x80 tiles.
 // One letter per tile: human, robot, clay, memory, failure.
 const KINDS = 'fcmfffhfrrffhmhrmfhcfrrmmrhhfrhcmfrrrmmhhmrhfmfhrhcfhhfrrffrrrrrcmhhmhcmhmmcmmfhhchcmhrrccfcchhrfhhrhrhrrrhmfmmcmfrrhmfrfchmcmmmcmrcrcmhrmrmchmhrrmcfrcfmmccmfrmmhhcfrmcfrrrfmmmcrffrfh';
-const SOURCE_NAMES = ["AgiBot", "AgiBotWorld2025", "AgiBotWorld2026", "BEHAVIOR-1K", "EgoDex", "EgoVerse", "Galaxea", "InternData-A1", "ManipArena", "Matterport3D", "RoboChallenge", "RoboChallenge v2", "RoboTwin", "Sekai2", "luna-v0.1"];
+const SOURCE_NAMES = ["", "", "", "BEHAVIOR-1K", "EgoDex", "EgoVerse", "", "InternData-A1", "ManipArena", "Matterport3D", "RoboChallenge", "RoboChallenge v2", "RoboTwin", "Sekai2", "luna-v0.1"];
 const SOURCES = 'mbgmmmemckmmenekgmfbmkhddkeemkebdmkgkdieeigemnmegelmeemggmmkgchhbneenebneiibdjmeebfbiegkbbmobefkmeekekegkhenmgignmkcenmhmbenongnajgokgjegncgbfjehgnbmkimnibbnmgdgeebmgnbmgkgmidjbkmmcme';
 const KIND_NAMES = { h: 'Human', r: 'Robot', c: 'White clay', m: 'Memory', f: 'Failure' };
 // Category colours: the dark page's pastels, and deeper inks of the same
@@ -203,7 +203,7 @@ canvas.addEventListener('pointermove', event => {
     tipSlot = hit.slot;
     const source = SOURCE_NAMES[SOURCES.charCodeAt(hit.slot) - 97];
     tip.style.setProperty('--c', COLORS[kind]);
-    tip.innerHTML = '<i></i>' + KIND_NAMES[kind] + ' <span>· ' + source + '</span>';
+    tip.innerHTML = '<i></i>' + KIND_NAMES[kind] + (source ? ' <span>· ' + source + '</span>' : '');
   }
   const box = scale.getBoundingClientRect();
   const x = Math.min(event.clientX - box.left + 14, box.width - tip.offsetWidth - 8);
