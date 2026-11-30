@@ -640,10 +640,10 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
     <video controls playsinline preload="none" aria-label="MoraWorld overview" src="assets-v22/MoraWorld-overview-v3.mp4?v=ae3209d8" poster="assets-v22/MoraWorld-overview-v3.jpg" style="display: block; width: 100%; height: 100%; object-fit: contain; background: #0B0D10"></video>
   </div>
   <section class="mw-section-story" id="practice-overview" aria-labelledby="practice-overview-title">
-    <h3 id="practice-overview-title">Practicing the same task in new layouts</h3>
-    <p class="mw-practice-lead mw-prose">A fruit-sorting demonstration captures one arrangement of the table. Placing the basket farther away changes both the path the gripper takes to deliver the fruit and what the wrist camera sees along the way.</p>
-    <p class="mw-prose">With MoraWorld, we can <strong>move the basket in 3D and replan the reach</strong> without recording another demonstration. Built on MiniMax H3’s 33B-parameter video backbone, MoraWorld generates what the robot’s cameras would see along the new path.</p>
-    <p class="mw-prose">An operator or a policy can steer the robot as the rollout unfolds. When an object comes back into view, the model draws on earlier frames to keep the scene consistent. We pair the generated views with the corresponding actions to train policies, then test them on a real robot.</p>
+    <h3 id="practice-overview-title">An interactive world model for robot learning</h3>
+    <p class="mw-practice-lead mw-prose">Reaching for a drawer handle looks different from the robot’s head and wrist cameras. In both views, the fingers should meet the same handle at the same moment. If the robot looks away and reaches again, the two views should still agree on where the handle is.</p>
+    <p class="mw-prose">MoraWorld generates these views in response to the robot’s actions. Built on MiniMax H3’s 33B-parameter video backbone, it can follow a gripper trace or use the geometry of a full scene. Camera poses help align the views and identify earlier frames that show the same part of the scene. A distilled version responds quickly enough for an operator to steer the robot live.</p>
+    <p class="mw-prose">We use the same world model for <strong>policy training and evaluation</strong>. For training, we vary a task in simulation and pair the generated views with the actions that produced them. During evaluation, the policy chooses its next action from what it sees. We then compare its successes and failures with trials on a real robot.</p>
   </section>
   <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
@@ -665,7 +665,7 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
         <h3><a href="#bring">Control <span aria-hidden="true">→</span></a></h3>
         <dl class="mw-overview-features">
           <div><dt><a href="#embodiment-showcase">Multiple embodiments</a></dt><dd>Use one model for single and dual arms, human hands, and mobile robots.</dd></div>
-          <div><dt><a href="#control-demo">Four levels of visual control</a></dt><dd>Guide generation with a gripper trace, arm geometry, arms with objects, or a full grey-box scene.</dd></div>
+          <div><dt><a href="#control-demo">Multi-granularity visual control</a></dt><dd>Guide a rollout with a gripper trace or add geometry for the arm, the objects it touches, and the surrounding scene.</dd></div>
           <div><dt><a href="#mobile-showcase">Mobile manipulation</a></dt><dd>Combine base motion, arm actions, and camera motion in one take.</dd></div>
         </dl>
       </div>
@@ -891,11 +891,11 @@ a{color:#A582FF}a:hover{color:#C9B8FF}
 <div class="mw-feature-heading" style="min-width: 0">
 <h3>From a gripper trace to a full scene</h3>
 <p class="mw-feature-lead mw-prose">A trace shows where the gripper moves. The grey-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.</p>
-<p class="mw-feature-detail mw-prose" id="method-conditions">H3 aligns the guide with the generated video. That gives it a cue for where the gripper should meet the object and where the object should rest.</p>
+<p class="mw-feature-detail mw-prose" id="method-conditions">For a simulated grasp, the physics engine computes when the fingers meet the object and how it moves. We can reuse that trajectory with a different RGB reference, changing the appearance while keeping the simulated motion fixed.</p>
 </div>
 <link rel="stylesheet" href="assets-control/control.css?v=2">
 <div class="mc-method" aria-labelledby="mc-method-title">
-  <h4 id="mc-method-title" class="mw-figure-title">Four levels of visual control</h4>
+  <h4 id="mc-method-title" class="mw-figure-title">What each control input specifies</h4>
   <p class="mc-method-copy">We fine-tune H3 with single-view action maps and three-view grey-box renders. H3 can generate RGB video for the main camera alone or for the main and both wrist cameras in sync.</p>
 
   <div class="mc-method-grid">
@@ -2421,7 +2421,7 @@ warmMemory.observe(q('#memory-gallery'));
   </li>
   <li class="mw-next-card">
     <h3>Experience worlds.</h3>
-    <p class="mw-prose">We want robots to interact in real time over tasks that last several minutes. When they leave and return, the world should still reflect what they changed. Setting an object down and approaching it again tests whether the head and wrist views recover its new pose. Can the robot reach back to that spot and pick it up again?</p>
+    <p class="mw-prose">We want to test what a world model remembers about the changes a robot makes over several minutes of live interaction. Suppose the robot folds one corner of a towel, turns away, and comes back from another angle. Can it find the folded corner and lift it again?</p>
     <a href="#stay">See long-horizon demos <span aria-hidden="true">→</span></a>
   </li>
   <li class="mw-next-card">
