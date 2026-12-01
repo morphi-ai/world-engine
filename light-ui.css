@@ -8,7 +8,7 @@
    fill (buttons, bars, selected states, data) with ink type on it; as text,
    rules and outlines it deepens to --accent-ink so it stays readable on paper. */
 :root[data-theme=light]{--paper:#F6F6F3;--ink:#121312;--muted:#5D5F5B;--line:#E0E0DB;--panel:#fff;--focus:#121312;
-  --accent:#6B3FD1;--accent-soft:rgb(107 63 209 / 10%);--on-accent:#fff;--green:var(--accent);--accent-ink:var(--accent);
+  --accent:#4051F9;--accent-soft:rgb(64 81 249 / 10%);--on-accent:#fff;--green:var(--accent);--accent-ink:var(--accent);
   --well:#F0F0EC;--hair:#E0E0DB;--control:#C6C6C0;--letterbox:#E9E9E5}
 [data-theme=light] :is(.end,.dc-track-layout .dc-media,.dc-track-layout .dc-track){--green:#A2E700;--focus:#A2E700}
 [data-theme=light] ::selection{color:var(--on-accent);background:var(--accent)}

@@ -474,5 +474,5 @@
 .ct-module{margin-block:clamp(48px,5.6vw,80px)}
 #method-streaming .ct-speed-stats b{font-size:clamp(30px,3.2vw,44px)}
 /* Light page: the live loop uses the same purple accent as the rest of the page */
-[data-theme=light] #method-streaming .lp{--acc:#6B3FD1;--acc-ink:#fff;--acc-edge:#6B3FD1;--soft:#F1ECFC}
-[data-theme=light] #method-streaming .lp .lp-packet{box-shadow:0 0 0 1px rgb(107 63 209 / 35%),0 0 0 5px rgb(107 63 209 / 18%)}
+[data-theme=light] #method-streaming .lp{--acc:#4051F9;--acc-ink:#fff;--acc-edge:#4051F9;--soft:#ECEEFF}
+[data-theme=light] #method-streaming .lp .lp-packet{box-shadow:0 0 0 1px rgb(64 81 249 / 35%),0 0 0 5px rgb(64 81 249 / 18%)}

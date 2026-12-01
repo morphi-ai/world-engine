@@ -191,8 +191,8 @@
 .mc-reference-chain{display:grid;text-align:center}
 .mc-reference-arrow{color:var(--muted);font-size:1.05rem;line-height:1.2}
 .mc-reference-node{padding:.45rem .55rem;border-radius:7px;background:#EEEFEA;color:var(--ink);font-size:.84rem;font-weight:600;line-height:1.35}
-.mc-reference-source{color:#1C5A4B;background:#DDF1EA}
-.mc-reference-target{color:#4A2F86;background:#ECE5FA}
+.mc-reference-source{color:#1B0066;background:#E4F5FB}
+.mc-reference-target{color:#1B0066;background:#ECEEFF}
 .mc-reference-node small{display:block;font-size:.8em;font-weight:500;opacity:.85}
 .mc-reference-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:.45rem;text-align:center}
 .mc-reference-match .mc-reference-node{padding-inline:.35rem}
@@ -222,15 +222,15 @@
 .ev-eef-sources img{flex:none;width:34px;height:26px;border-radius:4px;background:#EDEDEA;object-fit:contain}
 .ev-eef-sources li:last-child img{object-fit:cover}
 .ev-eef-arm-pair{display:inline-flex;flex:none;gap:3px}.ev-eef-arm-pair img{width:27px}
-.ev-eef-arrow{color:#6B3FD1;font-size:1.2rem;line-height:1;text-align:center}
-.ev-eef-action{min-width:0;padding:14px 16px;border:1px solid #E3DAF8;border-radius:10px;background:#FBFAFE}
+.ev-eef-arrow{color:#4051F9;font-size:1.2rem;line-height:1;text-align:center}
+.ev-eef-action{min-width:0;padding:14px 16px;border:1px solid #D6DAFE;border-radius:10px;background:#F7F8FF}
 .ev-eef-frame{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 12px;font-size:14px;white-space:nowrap}
-.ev-eef-frame span{color:#6B3FD1;font:600 12px var(--mono)}
+.ev-eef-frame span{color:#4051F9;font:600 12px var(--mono)}
 .ev-eef-vector{display:grid;grid-template-columns:3fr 6fr 1.3fr;gap:8px;margin:0}
 .ev-eef-group{min-width:0}
-.ev-eef-position{--ink:#0D6E63;--bg:#E2F3EF;--edge:#A9D9CF}
-.ev-eef-rotation{--ink:#5A36B8;--bg:#EFE9FC;--edge:#C9B8F2}
-.ev-eef-grip{--ink:#9A5B0C;--bg:#FBEFDD;--edge:#EBCB98}
+.ev-eef-position{--ink:#1B0066;--bg:#E4F5FB;--edge:#A6DCF1}
+.ev-eef-rotation{--ink:#1B0066;--bg:#ECEEFF;--edge:#B9C0FD}
+.ev-eef-grip{--ink:#1B0066;--bg:#F8EEE1;--edge:#E6C59C}
 .ev-eef-group dt{margin:0 0 6px;color:var(--ink);font-size:12.5px;font-weight:600}
 .ev-eef-group dt span{color:var(--muted);font:500 11px var(--mono)}
 .ev-eef-group dd{margin:0}

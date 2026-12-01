@@ -1,35 +1,49 @@
 /* Hand-written: not produced by tools/theme/build_light.py, so regenerating the light theme keeps it. */
-/* ---- Light theme: pipeline playback in one calm purple accent (2026-12-01) ---- */
-:root[data-theme="light"]{--omp-accent:#6B3FD1;--omp-soft:#F1ECFC;--omp-mid:#B9A3EE}
-/* Cards: running stage is crisp white with a thin purple edge; idle stages step back */
+/* ---- Light theme: pipeline playback in the MORPHI brand palette (2026-12-01) ----
+   Agent = smart blue, Harness = lake blue, Execution = warm tan; starry navy for the last step.
+   Each colour has a "deep" shade for text so it stays readable on paper. */
+:root[data-theme="light"]{
+  --b-smart:#4051F9;--b-smart-soft:#ECEEFF;--b-smart-mid:#A7B0FC;
+  --b-lake:#4DBAE3;--b-lake-deep:#1E86B2;--b-lake-soft:#E6F6FC;
+  --b-tan:#E6C59C;--b-tan-deep:#9A6B32;--b-tan-soft:#FBF4EA;
+  --b-navy:#1B0066;--b-navy-soft:#ECEAF6;--b-sky:#72DEFF}
+:root[data-theme="light"] .agent-card{--c:var(--b-smart);--c-deep:var(--b-smart);--c-soft:var(--b-smart-soft);--c-edge:var(--b-smart-mid)}
+:root[data-theme="light"] .tool-card{--c:var(--b-lake);--c-deep:var(--b-lake-deep);--c-soft:var(--b-lake-soft);--c-edge:var(--b-lake)}
+:root[data-theme="light"] .execution-card{--c:var(--b-tan);--c-deep:var(--b-tan-deep);--c-soft:var(--b-tan-soft);--c-edge:var(--b-tan)}
+:root[data-theme="light"] .environment-card{--c:var(--b-navy);--c-deep:var(--b-navy);--c-soft:var(--b-navy-soft);--c-edge:#B7B0D6}
+/* Cards: the running stage is crisp white with a thin edge in its colour; idle stages step back */
 :root[data-theme="light"] .flow-card{transition:opacity .35s ease,box-shadow .35s ease,border-color .35s ease}
 :root[data-theme="light"] .flow-card:not(.flow-active){opacity:.55}
 :root[data-theme="light"] .tool-card:not(.flow-active):has(.tool-row.active){opacity:1}
-:root[data-theme="light"] .flow-card.flow-active{opacity:1;background:#fff !important;border:1.25px solid var(--omp-mid) !important;box-shadow:0 8px 24px rgba(60,40,120,.08)}
+:root[data-theme="light"] .flow-card.flow-active{opacity:1;background:#fff !important;border:1.25px solid var(--c-edge,#ccc) !important;box-shadow:0 8px 24px rgba(27,0,102,.07)}
 :root[data-theme="light"] .flow-number,:root[data-theme="light"] .flow-card .flow-number{background:#E7E7E4 !important;color:#555 !important}
-:root[data-theme="light"] .flow-card.flow-active .flow-number{background:var(--omp-accent) !important;color:#fff !important}
-:root[data-theme="light"] .flow-card.flow-active .card-symbol{color:var(--omp-accent) !important}
-/* Harness steps */
+:root[data-theme="light"] .flow-card.flow-active .flow-number{background:var(--c-deep) !important;color:#fff !important}
+:root[data-theme="light"] .flow-card.flow-active .card-symbol{color:var(--c-deep) !important}
+/* Harness steps: each step wears its own brand colour */
 :root[data-theme="light"] .tool-row{transition:opacity .3s ease,background-color .3s ease}
+:root[data-theme="light"] .tool-row:nth-child(1){--r:var(--b-smart);--r-soft:var(--b-smart-soft);--r-edge:var(--b-smart-mid)}
+:root[data-theme="light"] .tool-row:nth-child(2){--r:var(--b-lake-deep);--r-soft:var(--b-lake-soft);--r-edge:var(--b-lake)}
+:root[data-theme="light"] .tool-row:nth-child(3){--r:var(--b-tan-deep);--r-soft:var(--b-tan-soft);--r-edge:var(--b-tan)}
+:root[data-theme="light"] .tool-row:nth-child(4){--r:var(--b-navy);--r-soft:var(--b-navy-soft);--r-edge:#B7B0D6}
 :root[data-theme="light"] .tool-row:not(.active){opacity:.45}
-:root[data-theme="light"] .tool-row.active{opacity:1;background:var(--omp-soft) !important;border:1.25px solid var(--omp-mid) !important;box-shadow:none !important;color:#141414}
-:root[data-theme="light"] .tool-row.active:before,:root[data-theme="light"] .tool-row.active:after{background:var(--omp-accent) !important}
-:root[data-theme="light"] .tool-row.active .tool-label,:root[data-theme="light"] .tool-row.active code,:root[data-theme="light"] .tool-row.active svg{color:var(--omp-accent) !important}
-/* Agent loop */
-:root[data-theme="light"] .cycle-step.active{background:var(--omp-soft) !important;border-color:var(--omp-mid) !important;color:var(--omp-accent) !important;box-shadow:none !important;font-weight:600}
+:root[data-theme="light"] .tool-row.active{opacity:1;background:var(--r-soft) !important;border:1.25px solid var(--r-edge) !important;box-shadow:none !important;color:#141414}
+:root[data-theme="light"] .tool-row.active:before,:root[data-theme="light"] .tool-row.active:after{background:var(--r) !important}
+:root[data-theme="light"] .tool-row.active .tool-label,:root[data-theme="light"] .tool-row.active code,:root[data-theme="light"] .tool-row.active svg{color:var(--r) !important}
+/* Agent loop: smart blue */
+:root[data-theme="light"] .cycle-step.active{background:var(--b-smart-soft) !important;border-color:var(--b-smart-mid) !important;color:var(--b-smart) !important;box-shadow:none !important;font-weight:600}
 :root[data-theme="light"] .cycle-track{stroke:#DADAD6 !important;stroke-width:1.5px !important}
-:root[data-theme="light"] .cycle-arc{stroke:var(--omp-accent) !important;stroke-width:3px !important}
-:root[data-theme="light"] .cycle-arc-glow{stroke:rgba(107,63,209,.14) !important;stroke-width:7px !important}
-/* Wires */
+:root[data-theme="light"] .cycle-arc{stroke:var(--b-smart) !important;stroke-width:3px !important}
+:root[data-theme="light"] .cycle-arc-glow{stroke:rgba(64,81,249,.14) !important;stroke-width:7px !important}
+/* Wires: a sky-to-smart-blue beam on a neutral track */
 :root[data-theme="light"] .flow-wires .wire-base{stroke:#D6D6D2 !important;stroke-width:1.25px !important}
-:root[data-theme="light"] .flow-wires .wire-beam{stroke:var(--omp-accent) !important;stroke-width:2px !important;opacity:1 !important}
-:root[data-theme="light"] .flow-wires .flow-packet{stroke:var(--omp-accent) !important;stroke-width:2.5px !important}
-/* Execution panel: purple curve on a neutral baseline, light-to-deep purple bars */
-:root[data-theme="light"] .execution-card [stroke="#EFCC85"]{stroke:var(--omp-accent) !important;stroke-width:2px !important}
-:root[data-theme="light"] .execution-card [fill="#EFCC85"]{fill:var(--omp-accent) !important}
+:root[data-theme="light"] .flow-wires .wire-beam{stroke:var(--b-lake) !important;stroke-width:2px !important;opacity:1 !important}
+:root[data-theme="light"] .flow-wires .flow-packet{stroke:var(--b-smart) !important;stroke-width:2.5px !important}
+/* Execution panel: warm-tan path on a neutral baseline, bars stepping lake → smart blue → navy */
+:root[data-theme="light"] .execution-card [stroke="#EFCC85"]{stroke:var(--b-tan-deep) !important;stroke-width:2px !important}
+:root[data-theme="light"] .execution-card [fill="#EFCC85"]{fill:var(--b-tan-deep) !important}
 :root[data-theme="light"] .execution-card [stroke="#252B37"]{stroke:#CFCFCB !important}
-:root[data-theme="light"] .execution-card .fit-contour{stroke:var(--omp-accent) !important;stroke-width:1.8px !important}
-:root[data-theme="light"] .execution-card .joint-bars i{background:var(--omp-mid) !important;opacity:1 !important}
-:root[data-theme="light"] .execution-card .joint-bars i:nth-child(n+5){background:#9A7EE3 !important}
-:root[data-theme="light"] .execution-card .joint-bars i:nth-child(n+9){background:var(--omp-accent) !important}
-:root[data-theme="light"] .execution-card .backend-caption,:root[data-theme="light"] .execution-card .flow-number{background:var(--omp-soft)}
+:root[data-theme="light"] .execution-card .fit-contour{stroke:var(--b-smart) !important;stroke-width:1.8px !important}
+:root[data-theme="light"] .execution-card .joint-bars i{background:var(--b-lake) !important;opacity:1 !important}
+:root[data-theme="light"] .execution-card .joint-bars i:nth-child(n+5){background:var(--b-smart) !important}
+:root[data-theme="light"] .execution-card .joint-bars i:nth-child(n+10){background:var(--b-navy) !important}
+:root[data-theme="light"] .execution-card .backend-caption{background:var(--b-tan-soft)}

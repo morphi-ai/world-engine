@@ -243,15 +243,15 @@ p{margin:1em 0}strong{font-weight:700}
 .overview-head:not(:has(.overview-lead)){grid-template-columns:minmax(0,1fr)}
 
 /* Accent text: the model form in the Overview and the OMP line in Robots. */
-.mw-hybrid,.mw-spectrum{font-weight:600;color:#6a3d9d}
+.mw-hybrid,.mw-spectrum{font-weight:600;color:#4051F9}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
-  .mw-hybrid,.mw-spectrum{background-image:linear-gradient(90deg,#98264f 0%,#6f4b2b 7.14%,#5f511d 14.29%,#3a5e43 21.43%,#295d64 28.57%,#3d529d 35.71%,#6a3d9d 42.86%,#98264f 50%,#6f4b2b 57.14%,#5f511d 64.29%,#3a5e43 71.43%,#295d64 78.57%,#3d529d 85.71%,#6a3d9d 92.86%,#98264f 100%);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:mw-spectrum-flow 3s linear infinite}
+  .mw-hybrid,.mw-spectrum{background-image:linear-gradient(90deg,#98264f 0%,#6f4b2b 7.14%,#5f511d 14.29%,#3a5e43 21.43%,#295d64 28.57%,#3d529d 35.71%,#4051F9 42.86%,#98264f 50%,#6f4b2b 57.14%,#5f511d 64.29%,#3a5e43 71.43%,#295d64 78.57%,#3d529d 85.71%,#4051F9 92.86%,#98264f 100%);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:mw-spectrum-flow 3s linear infinite}
   [data-theme=dark] :is(.mw-hybrid,.mw-spectrum){background-image:linear-gradient(90deg,#FF91AE 0%,#FFC08C 7.14%,#F5DF91 14.29%,#A2DEB0 21.43%,#8ADDE9 28.57%,#9CB5FF 35.71%,#C9A2FF 42.86%,#FF91AE 50%,#FFC08C 57.14%,#F5DF91 64.29%,#A2DEB0 71.43%,#8ADDE9 78.57%,#9CB5FF 85.71%,#C9A2FF 92.86%,#FF91AE 100%)}
 }
 @keyframes mw-spectrum-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.mw-hybrid,.mw-spectrum{animation:none}}
 .omp-harness{white-space:nowrap;font-weight:600}
-.omp-harness>.omp-brand-name{color:#7A5FAE}.omp-harness>.omp-harness-name{color:#C4603F}
+.omp-harness>.omp-brand-name{color:#4051F9}.omp-harness>.omp-harness-name{color:#1B0066}
 [data-theme=dark] .omp-harness>.omp-brand-name{color:#937CBD}[data-theme=dark] .omp-harness>.omp-harness-name{color:#E58161}
 
 /* Type scale (1130-V2): quieter display sizes, roomier small text. */
@@ -281,17 +281,17 @@ h4{font-size:clamp(18px,1.55vw,22px)}
 .rb-render-transport, .rb-inspect-transport { display:none }
 
 /* Overview cards: panel + one accent colour per chapter (as on the earlier site) */
-.mw-overview-card{--accent:#6B3FD1;--accent-soft:#F1ECFC;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;background:#fff;padding:14px 16px 18px}
-.mw-overview-card:nth-child(2){--accent:#0D7F72;--accent-soft:#E3F4F0}
-.mw-overview-card:nth-child(3){--accent:#C23F67;--accent-soft:#FBE9EF}
+.mw-overview-card{--accent:#4051F9;--accent-soft:#ECEEFF;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;background:#fff;padding:14px 16px 18px}
+.mw-overview-card:nth-child(2){--accent:#4DBAE3;--accent-soft:#E4F5FB;--accent-text:#1E86B2}
+.mw-overview-card:nth-child(3){--accent:#E6C59C;--accent-soft:#F8EEE1;--accent-text:#9A6B32}
 :where(:root)[data-theme="light"] .mw-overview-card{border-top-color:var(--accent)}
-.mw-overview-card-copy h3 a span{color:var(--accent)}
-.mw-overview-features dt a{color:var(--accent)}
+.mw-overview-card-copy h3 a span{color:var(--accent-text,var(--accent))}
+.mw-overview-features dt a{color:var(--accent-text,var(--accent))}
 .mw-overview-features>div{padding:10px 0 2px}
 .mw-overview-features>div+div{border-top:1px solid var(--line);margin-top:6px}
-[data-theme=dark] .mw-overview-card{background:var(--panel);--accent:#B79BFF}
-[data-theme=dark] .mw-overview-card:nth-child(2){--accent:#6FD8C5}
-[data-theme=dark] .mw-overview-card:nth-child(3){--accent:#FF8FB0}
+[data-theme=dark] .mw-overview-card{background:var(--panel);--accent:#72DEFF}
+[data-theme=dark] .mw-overview-card:nth-child(2){--accent:#4DBAE3}
+[data-theme=dark] .mw-overview-card:nth-child(3){--accent:#E6C59C}
 
 /* Vertical rhythm: a heading that follows body text gets clear space above it */
 .prose :is(p:not(.eyebrow),ul,ol,dl,blockquote)+h3{margin-top:clamp(36px,3.6vw,52px)}
@@ -334,8 +334,8 @@ h4{font-size:clamp(18px,1.55vw,22px)}
 .stage-dock:empty{display:none}
 .code-field{font-size:10px;line-height:22px}
 /* Highlighted terms: one purple, no rainbow gradient */
-.mw-hybrid,.mw-spectrum{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:currentColor !important;color:#6B3FD1 !important;animation:none !important}
-[data-theme=dark] :is(.mw-hybrid,.mw-spectrum){color:#B79BFF !important}
+.mw-hybrid,.mw-spectrum{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:currentColor !important;color:#4051F9 !important;animation:none !important}
+[data-theme=dark] :is(.mw-hybrid,.mw-spectrum){color:#72DEFF !important}
 /* Citation: no extra rule or blank band above it */
 .citation{margin-top:0;border-top:0;padding-top:0}
 /* Footer team name at half size */
@@ -356,6 +356,7 @@ h4{font-size:clamp(18px,1.55vw,22px)}
   .toc li.active ol{max-height:200px;margin:2px 0 8px 2px}
   .toc li ol a{display:block;padding:4px 0 4px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35}
   .toc li ol a:hover{color:var(--ink)}
-  .toc li ol a.active{color:#6B3FD1;border-left-color:#6B3FD1;font-weight:600}
+  .toc li ol a.active{color:#4051F9;border-left-color:#4051F9;font-weight:600}
 }
 @media(min-width:1400px){[data-theme=dark] .toc li ol a.active{color:var(--green);border-left-color:var(--green)}}
+[data-theme=dark] .mw-overview-features dt a{color:var(--accent)}

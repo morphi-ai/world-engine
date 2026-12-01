@@ -210,8 +210,8 @@
 
 /* One → Many → Photorealistic in the site face, stepping through the OMP purples. */
 #back .rb-wordmark b{font-weight:inherit}
-#back .rb-wordmark b{color:#5F35A8}
-[data-theme=dark] #back .rb-wordmark b{color:#C4A7ED}
+#back .rb-wordmark b{color:var(--ink)}
+[data-theme=dark] #back .rb-wordmark b{color:var(--ink)}
 
 @media(prefers-reduced-motion:reduce){
   .rb-chart-card.rb-results-ready:not(.rb-results-visible) .rb-chart-bar rect{transform:none}
@@ -234,3 +234,7 @@
 #back .rb-tldr{display:block;margin:22px 0 18px;padding:16px 22px 16px 19px;background:var(--panel);border:0;border-left:3px solid var(--ink)}
 #back .rb-tldr b{display:none}
 #back .rb-tldr p{max-width:none;font-weight:700;color:var(--ink);font-size:clamp(14px,1.2vw,17px);line-height:1.6}
+
+/* OMP wordmark: ink words, brand-blue arrows */
+#back .rb-wordmark span{color:#4051F9 !important}
+[data-theme=dark] #back .rb-wordmark span{color:var(--green) !important}

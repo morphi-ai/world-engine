@@ -5,7 +5,7 @@ const SLOTS = [
     replace: ['#data .dc-stats', '#data .dc-stats + .dc-shell', '#data .dc-stats + .dc-shell + .prose'] },
   { name: 'mobile', title: 'Mobile manipulation showcase', height: 1080, replace: ['#dc-motion', '#mobile-showcase .dc-note'] },
   { name: 'memory', title: 'Viewpoint memory gallery', height: 1000, replace: ['#memory-demo figure.ct-figure'] },
-  { name: 'robot-demo', src: 'assets/showcase/colleague-demos/robot/robot-demo.morphi.html?v=blue-3#whitebox',
+  { name: 'robot-demo', src: 'assets/showcase/colleague-demos/robot/robot-demo.morphi.html?v=brand-2#whitebox',
     title: 'OMP Harness: white-box generation, layout diversity, rendering and deployment', height: 2900,
     replace: ['#omp-introduction .rb-block-title', '#real-world-deployment', '#omp-introduction .rb-stage-layout', '#omp-introduction details.rb-source'] },
   { name: 'policy', title: 'Real-world vs. simulation policy evaluation', height: 700,
