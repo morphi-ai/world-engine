@@ -79,7 +79,7 @@ function switchTheme(value){root.dataset.theme=value;theme.setAttribute('aria-pr
 try{switchTheme(localStorage.getItem('moraworld-reading-theme')==='dark'?'dark':'light')}catch{switchTheme('light')}
 theme.onclick=()=>{switchTheme(root.dataset.theme==='dark'?'light':'dark');try{localStorage.setItem('moraworld-reading-theme',root.dataset.theme)}catch{}};
 const film=$('#overview-film');
-setVideo(film,'assets-v22/MoraWorld-overview-v3.mp4?v=ae3209d8','assets-v22/MoraWorld-overview-v3.jpg');
+setVideo(film,'assets-v22/MoraWorld-overview-v3.mp4?v=9e7b7974','assets-v22/MoraWorld-overview-v3.jpg');
 inlineVideo(film, loadVideo);
 $('#sound').onclick=()=>{film.muted=!film.muted};
 {
