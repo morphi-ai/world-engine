@@ -10,7 +10,7 @@ const models = Object.keys(policies);
 const tasks = Object.keys(taskNames);
 const training = ['25 real demonstrations', '25 photorealistic trajectories', '25 real + 25 photorealistic'];
 const stages = [
-  ['Align and verify', 'Whitebox Generation', 'alignment', '48.5s'],
+  ['Align and verify', 'White-box Generation', 'alignment', '48.5s'],
   ['Designable layout diversity', 'Layout Diversity', 'layouts_mobact50_20261128', '26s'],
   ['Decoupled photorealistic rendering', 'Photorealistic Rendering', 'render_p017_mobact_20261128', '30s'],
   ['Back to hardware', 'Real-world Deployment', 'deployment_mono_20261128', '48s'],
@@ -107,17 +107,17 @@ function ompMarkup() {
   <div class="rb-steps" id="real-world-deployment" tabindex="-1" role="group" aria-label="OMP stages">${stages.map((s,i)=>button('omp-step',i,'<small>0'+(i+1)+' / '+s[3]+'</small><span>'+stageTabs[i]+'</span>')).join('')}</div>
   <div class="rb-stage-layout"><div class="rb-stage-copy" aria-live="polite"></div><div class="rb-stage-film"></div></div>
   <details class="rb-fold rb-source"><summary>Recording notes &amp; full sources</summary><div><ul>${copy.provenance.map(p=>'<li>'+p+'</li>').join('')}</ul>
-  <a href="${mediaUrl(asset('physics_raw.mp4'))}" target="_blank" rel="noopener">Full whitebox ↗</a> <a href="${mediaUrl(asset('deployment_full_1198_20261128.mp4'))}" target="_blank" rel="noopener">Full robot recording ↗</a></div></details></div>`;
+  <a href="${mediaUrl(asset('physics_raw.mp4'))}" target="_blank" rel="noopener">Full white-box ↗</a> <a href="${mediaUrl(asset('deployment_full_1198_20261128.mp4'))}" target="_blank" rel="noopener">Full robot recording ↗</a></div></details></div>`;
 }
 function mountRenderWipe(box, main){
   const screen=box.querySelector('.rb-stage-screen');
   screen.classList.add('rb-wipe-host');
-  screen.insertAdjacentHTML('beforeend',video('Synchronized whitebox for the same trajectory',false));
+  screen.insertAdjacentHTML('beforeend',video('Synchronized white-box for the same trajectory',false));
   const white=screen.querySelector('video:last-child');
   srcFor(white,'white_p017_mobact_20261128');
   const views=[['Top',0,16,640,480],['Left wrist',640,16,320,240],['Right wrist',640,256,320,240]];
-  screen.insertAdjacentHTML('beforeend','<div class="rb-camera-wipes">'+views.map(([name,x,y,w,h])=>'<div><canvas width="'+w+'" height="'+h+'" role="img" aria-label="'+name+' camera, whitebox and rendered comparison"></canvas><span>'+name+'</span><i></i></div>').join('')+'</div>');
-  box.insertAdjacentHTML('beforeend','<label class="rb-wipe"><span>Whitebox</span><input type="range" aria-label="Whitebox and rendered comparison across three synchronized cameras" min="0" max="100" value="50"><span>Rendered</span></label><div class="rb-render-transport"><button type="button">Play</button><input type="range" min="0" max="30" value="0" step=".05" aria-label="Rendered comparison timeline"><output></output></div>');
+  screen.insertAdjacentHTML('beforeend','<div class="rb-camera-wipes">'+views.map(([name,x,y,w,h])=>'<div><canvas width="'+w+'" height="'+h+'" role="img" aria-label="'+name+' camera, white-box and rendered comparison"></canvas><span>'+name+'</span><i></i></div>').join('')+'</div>');
+  box.insertAdjacentHTML('beforeend','<label class="rb-wipe"><span>White-box</span><input type="range" aria-label="White-box and rendered comparison across three synchronized cameras" min="0" max="100" value="50"><span>Rendered</span></label><div class="rb-render-transport"><button type="button">Play</button><input type="range" min="0" max="30" value="0" step=".05" aria-label="Rendered comparison timeline"><output></output></div>');
   const range=box.querySelector('.rb-wipe input'), time=box.querySelector('.rb-render-transport input'), play=box.querySelector('.rb-render-transport button'),output=box.querySelector('.rb-render-transport output');
   const canvases=[...screen.querySelectorAll('canvas')];
   const posters=[new Image(),new Image()];
@@ -183,11 +183,11 @@ function mountOmp(root) {
     if(i===0){
       box.insertAdjacentHTML('beforeend','<div class="rb-phase" role="group" aria-label="Harness and agent timeline">'+['Align / Observe','Plan / Reason','Simulate / Act','Export / Verify'].map((label,j)=>button('phase',j,label)).join('')+'</div><div class="rb-execution" aria-live="polite"></div>');
       const times=[0,8.1,12,43.6];
-      const lines=['Silhouette fit · Powell · Three views · LEFT WRIST / TOP / RIGHT WRIST','Task program · Grasp → Transfer → Release','Physics rollout · Isaac PhysX · 4 ms','Whitebox export · RGB (3 views) · States (50 Hz) · Actions (14D)'];
+      const lines=['Silhouette fit · Powell · Three views · LEFT WRIST / TOP / RIGHT WRIST','Task program · Grasp → Transfer → Release','Physics rollout · Isaac PhysX · 4 ms','White-box export · RGB (3 views) · States (50 Hz) · Actions (14D)'];
       function phase(j){mark(box,'[data-phase]',j,'phase');box.querySelector('.rb-execution').textContent=lines[j];}
       phase(0);main.addEventListener('timeupdate',()=>phase(main.currentTime<8?0:main.currentTime<12?1:main.currentTime<43.54?2:3));
       box.querySelectorAll('[data-phase]').forEach((b,j)=>b.onclick=()=>{loadVideo(main);const seek=()=>{main.currentTime=Math.min(times[j],main.duration);phase(j)};if(main.readyState>=1)seek();else main.addEventListener('loadedmetadata',seek,{once:true});});
-      box.insertAdjacentHTML('beforeend',`<details class="rb-fold rb-inspector"><summary>Inspect recorded physics</summary><div class="rb-filters"><label>Layer<select data-mode><option value="physics">Physics</option><option value="raw">Whitebox</option></select></label><label>Camera<select data-camera><option value="all">Three views</option><option value="top">Top</option><option value="left">Left wrist</option><option value="right">Right wrist</option></select></label><label>Object<select data-object><option value="auto">Active object</option><option value="apple">Apple</option><option value="banana">Banana</option><option value="cherries">Cherries</option></select></label></div><div class="rb-inspect-view" data-camera="all">${video('Recorded physics inspection',false)}</div><div class="rb-inspect-transport"><button type="button" data-physics-play>Play</button><input type="range" min="0" max="100" value="0" step=".1" aria-label="Physics inspection timeline"></div><output></output></details>`);
+      box.insertAdjacentHTML('beforeend',`<details class="rb-fold rb-inspector"><summary>Inspect recorded physics</summary><div class="rb-filters"><label>Layer<select data-mode><option value="physics">Physics</option><option value="raw">White-box</option></select></label><label>Camera<select data-camera><option value="all">Three views</option><option value="top">Top</option><option value="left">Left wrist</option><option value="right">Right wrist</option></select></label><label>Object<select data-object><option value="auto">Active object</option><option value="apple">Apple</option><option value="banana">Banana</option><option value="cherries">Cherries</option></select></label></div><div class="rb-inspect-view" data-camera="all">${video('Recorded physics inspection',false)}</div><div class="rb-inspect-transport"><button type="button" data-physics-play>Play</button><input type="range" min="0" max="100" value="0" step=".1" aria-label="Physics inspection timeline"></div><output></output></details>`);
       const details=box.querySelector('.rb-inspector');mountPhysics(details);
       const pv=details.querySelector('video'),pb=details.querySelector('[data-physics-play]'),range=details.querySelector('input');
       pb.onclick=()=>pv.paused?pv.play().catch(()=>{}):pv.pause();

@@ -42,10 +42,10 @@
 <span class="mw-note">Six robot datasets, real and simulated</span>
 </button>
 <button aria-pressed="false" data-kind="c" style="--c:#e7d0a4" type="button">
-<span class="mw-kind"><i></i>White clay produced</span>
+<span class="mw-kind"><i></i>White-box renders</span>
 <strong><span data-count="395.1" data-decimals="1">395.1</span><small>h</small></strong>
 <span aria-hidden="true" class="mw-bar" style="--v:0.0894"><i></i></span>
-<span class="mw-note">29,114 episodes in the production catalog</span>
+<span class="mw-note">Layered untextured 3D geometry renders</span>
 </button>
 <button aria-pressed="false" data-kind="m" style="--c:#8bdbcd" type="button">
 <span class="mw-kind"><i></i>Memory revisits</span>
@@ -60,13 +60,13 @@
 <span class="mw-note">70.6 h across RoboTwin and GenManip</span>
 </button>
 </div>
-<p class="mw-footnote">Training windows are time segments sampled from recordings. The 5,175 pretraining hours count unique human and robot footage. White-clay production includes episodes awaiting review. Two delivery manifests cover 224.3 playable hours. The failure and exploration total sums 7,762 RoboTwin records and 13,394 GenManip records. These collections may share source footage.</p>
+<p class="mw-footnote">Pretraining hours count unique human and robot recordings; white-box renders, revisits, and failures may draw from overlapping source clips.</p>
 
 <div class="mw-examples">
 <div class="mw-examples-toolbar">
 <button aria-controls="training-example-options" aria-expanded="false" class="mw-examples-toggle" type="button"><span aria-hidden="true" class="mw-examples-icon"></span>See examples</button>
 <nav aria-label="Training data examples" class="mw-example-options" hidden="" id="training-example-options">
-<a aria-controls="data-white-clay" aria-expanded="false" class="mw-study-trigger" href="#data-white-clay">White clay</a>
+<a aria-controls="data-white-clay" aria-expanded="false" class="mw-study-trigger" href="#data-white-clay">White-box</a>
 <a aria-controls="data-failure" aria-expanded="false" class="mw-study-trigger" href="#data-failure">Failure</a>
 <a aria-controls="data-embodiments" aria-expanded="false" class="mw-study-trigger" href="#data-embodiments">Human + robot</a>
 <a aria-controls="data-memory" aria-expanded="false" class="mw-study-trigger" href="#data-memory">Memory</a>
@@ -76,13 +76,13 @@
 <button aria-label="Close example" class="mw-study-close" type="button"><span aria-hidden="true">×</span></button>
 <figure aria-labelledby="data-white-clay-title" class="mw-cell mw-clay" data-camera="head" hidden="" id="data-white-clay" style="--c:#e7d0a4" tabindex="-1">
 <div class="mw-cell-body">
-<header class="mw-cap"><span class="mw-chip"><i></i>White clay</span><h4 class="mw-title" id="data-white-clay-title">Stacking bowls</h4><p class="mw-desc">Add the bowls and table to the clay render to see contact and support. The RGB target stays fixed as each layer changes.</p></header>
+<header class="mw-cap"><span class="mw-chip"><i></i>White-box</span><h4 class="mw-title" id="data-white-clay-title">Stacking bowls</h4><p class="mw-desc">Add the bowls and table to the white-box render to see contact and support. The RGB target stays fixed as each layer changes.</p></header>
 <div class="mw-pair">
 <div class="mw-window mw-reference">
 <video aria-hidden="true" class="mw-clay-film" data-file="bowls-head.mp4?v=bowls-640" disablepictureinpicture="" loop="" muted="" playsinline="" poster="assets-v22/training-data/bowls-head.webp?v=bowls-640" preload="none"></video>
 <span class="mw-tag">RGB</span>
 </div>
-<div class="mw-window mw-proxy"><canvas aria-label="White-clay rendering synchronized with the adjacent recording" height="216" width="288"></canvas><span class="mw-tag">White clay</span></div>
+<div class="mw-window mw-proxy"><canvas aria-label="White-box rendering synchronized with the adjacent recording" height="216" width="288"></canvas><span class="mw-tag">White-box</span></div>
 </div>
 <div class="mw-controls">
 <div aria-label="Camera" class="mw-segmented" role="group">
@@ -96,7 +96,7 @@
 <span><svg viewbox="0 0 20 20"><ellipse cx="10" cy="7" rx="7.2" ry="2.4"></ellipse><path d="M2.8 7c.4 4.3 3.2 7.1 7.2 7.1s6.8-2.8 7.2-7.1M7.4 15.5h5.2"></path></svg>+ Bowls</span>
 <span><svg viewbox="0 0 20 20"><path d="m2 7 5-3h8l3 3-4 3H6L2 7Zm1 1v5m4-3v6m7-6v6m3-8v5"></path></svg>+ Table</span>
 </div>
-<input aria-label="White-clay detail" aria-valuetext="Robot, bowls and table" max="2" min="0" step="1" type="range" value="2"/>
+<input aria-label="White-box detail" aria-valuetext="Robot, bowls and table" max="2" min="0" step="1" type="range" value="2"/>
 </div>
 </div>
 </div>

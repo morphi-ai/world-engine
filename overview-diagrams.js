@@ -350,7 +350,7 @@
 
   const controlAccent = '#A2E700';
   const pathColor = '#00BCE8';
-  const controlTitles = ['Action map', 'Robot geometry', 'Arms + objects', 'Full grey-box scene'];
+  const controlTitles = ['Action map', 'Robot geometry', 'Arms + objects', 'Full white-box scene'];
   const cubeHome = [10.0, 6.6];
   const trayAt = [5.0, 3.4];
   const tableTop = 3.2;
@@ -925,14 +925,14 @@
           ctx.restore();
           glow(ctx, '#A2E700', 10, () => path(ctx, [[sx + 40, 0], [sx - 40, height]], 'rgba(162,231,0,.9)', 1.2));
         }
-        tag(ctx, 'Grey box', 344, 160, robotAccent, { opacity: 1 - span(sweep, .55, .75), align: 'right' });
+        tag(ctx, 'White-box', 344, 160, robotAccent, { opacity: 1 - span(sweep, .55, .75), align: 'right' });
         tag(ctx, 'MoRA-World render', 16, 160, '#EDC496', { opacity: span(sweep, .2, .4) });
       }
     }
 
     if (stage === 3) drawLoop(ctx, t);
 
-    header(ctx, ['Coding agent writes the scene', 'Grey-box scene', 'Grey box → render', 'World model in the loop'][stage], stage, 4, robotAccent);
+    header(ctx, ['Coding agent writes the scene', 'White-box scene', 'White-box → render', 'World model in the loop'][stage], stage, 4, robotAccent);
     progressBar(ctx, stage, 4, progress, robotAccent);
   }
 
@@ -975,7 +975,7 @@
   function drawLoop(ctx, t) {
     const appear = (i) => easeOut(span(t, i * .09, i * .09 + .24));
     const nodes = [
-      { x: 14, label: 'Grey box + actions', palette: greyPalette, bg: '#1F1F1F' },
+      { x: 14, label: 'White-box + actions', palette: greyPalette, bg: '#1F1F1F' },
       { x: 254, label: 'Robot policy', palette: colorPalette, bg: '#1F1F1F' },
     ];
     nodes.forEach((node, i) => {

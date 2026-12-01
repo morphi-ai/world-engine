@@ -913,7 +913,7 @@ export const records = [
 export const copy = {
   "method": [
     "The Harness fits object position, orientation, and scale by projecting the reconstructed scene into the top and wrist cameras and comparing silhouettes. The demonstrated task becomes a program with approach, grasp, transfer, and release defined relative to the objects. When the basket moves, rerunning the program recomputes the transfer and release for the new location.",
-    "PhysX computes contacts and object motion for each new arrangement. The export keeps three grey-box camera views, robot states, and actions on a common timeline. The MoRA-World renderer uses the grey-box views for geometry and an RGB reference for appearance. At each instant, the rendered observation can then be paired with the corresponding action from the simulator to train a vision-based policy."
+    "PhysX computes contacts and object motion for each new arrangement. The export keeps three white-box camera views, robot states, and actions on a common timeline. The MoRA-World renderer uses the white-box views for geometry and an RGB reference for appearance. At each instant, the rendered observation can then be paired with the corresponding action from the simulator to train a vision-based policy."
   ],
   "ompIntro": [
     "Above, a real dual-arm robot (left) and MoRA-World Renderer (right) execute nearly identical motions in the fruit-sorting task. A single demonstration shows what to do and how to make contact, yet stays tied to one arrangement of objects.",
@@ -922,7 +922,7 @@ export const copy = {
   "stages": [
     "For the fruit-sorting task, OMP Harness fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from 7.97 px to 4.55 px and lifting mask IoU from 0.626 to 0.773. A coding agent compiles the interaction into a geometric task program executed in PhysX (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset.",
     "Expanding the task across diverse layouts varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping.",
-    "MoRA-World Renderer translates whitebox trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves.",
+    "MoRA-World Renderer translates white-box trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves.",
     "Trained on these trajectories, the vision-based policy controls the real dual-arm robot directly from live camera views and joint states—reproducing the full sorting sequence with real grippers, objects, and contact."
   ],
   "trials": [
@@ -931,16 +931,16 @@ export const copy = {
   ],
   "evaluation": [
     "Rank alignment across tasks. Across six matched evaluations spanning 30% to 100% real-world success, simulated rates follow the ideal agreement diagonal—matching the three out-of-domain checks (30%, 50%, 80%) and staying within 10 percentage points in-domain. That consistency helps filter weaker checkpoints in simulation and focus hardware trials on top candidates.",
-    "Rollout-level diagnostics. Side-by-side rollouts on Bottle on tray, Apple in basket, and Close drawer expose how policies behave through approach, grasp, and release, while making subtle contact differences between simulation and hardware visible. Pairing trend checks with rollout inspection turns the world model into a practical pre-hardware filter, with physical testing as the final check."
+    "Rollout-level diagnostics. Side-by-side rollouts on Bottle on tray, Apple in basket, and Close drawer let teams inspect how policies behave through approach, grasp, and release before running hardware trials. Pairing aggregate trend checks with rollout inspection turns the world model into a practical pre-hardware filter, with physical testing as the final check."
   ],
   "outlook": [
     "Building a compounding embodied data flywheel. Each completed task leaves behind calibrated 3D scenes, executable task programs, physics-verified trajectories, and multi-view visual data. Looking ahead, feeding real-robot failure layouts directly back into OMP Harness closes an iterative loop—targeting weak spatial configurations on each cycle so a single demonstration compounds into a growing library of reusable embodied experience."
   ],
   "provenance": [
-    "Demonstration: clean-wall episode_000012. Alignment and the new PhysX whitebox use this same episode, its measured reset and three camera views.",
+    "Demonstration: clean-wall episode_000012. Alignment and the new PhysX white-box use this same episode, its measured reset and three camera views.",
     "The Harness diagram illustrates the workflow using recorded artifacts. It is not a live agent session or tool log. Calibration and the rollout share episode_000012; phase timing is editorial, not execution latency.",
-    "Alignment metrics cover 14 visible object–view pairs, not production acceptance. Planning is schematic; the physics video is the newly validated episode_000012 whitebox rollout.",
-    "The rendering comparison uses p017: matching whitebox and published repaired MoRA-World Renderer footage. The physics inspector uses the matching episode_000012 whitebox. Both comparison videos use the same source timeline.",
+    "Alignment metrics cover 14 visible object–view pairs, not production acceptance. Planning is schematic; the physics video is the newly validated episode_000012 white-box rollout.",
+    "The rendering comparison uses p017: matching white-box and published repaired MoRA-World Renderer footage. The physics inspector uses the matching episode_000012 white-box. Both comparison videos use the same source timeline.",
     "The animated wall reveals diverse recorded layouts on one synchronized timeline. It shows diversity, not policy success rates.",
     "Top comparisons: p017, p010 and p024 MoRA-World Renderer layouts paired with their matching successful real-world trials. Render timing follows the three fruit interactions.",
     "Deployment: supplied 4K real-world recording, with the idle wait removed and a tighter tracking close-up of the final apple placement. Actions play at original speed.",

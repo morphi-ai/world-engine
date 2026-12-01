@@ -4,17 +4,17 @@ import {atlas, studies, copy} from './control-data.js?v=body-comparison';
 const categories=[
   ['h','Human video','754.5 h','Egocentric · EgoDex, EgoVerse'],
   ['r','Robot trajectories','4,420.4 h','Six robot datasets, real and simulated'],
-  ['c','White clay produced','395.1 h','29,114 episodes in the production catalog'],
+  ['c','White-box renders','395.1 h','Layered untextured 3D geometry renders'],
   ['m','Memory revisits','583.8 h','Six collections of camera paths that leave and return'],
   ['f','Failure & exploration','21,156 records','70.6 h across RoboTwin and GenManip']
 ];
-const studyLabels=['White clay','Failure','Human + robot','Memory'];
+const studyLabels=['White-box','Failure','Human + robot','Memory'];
 const trainingRoot='assets-v22/training-data/';
 const q=(el,sel)=>el.querySelector(sel);
 export function mountTraining(){
   const root=document.getElementById('data');
   root.innerHTML=`<div class="wrap"><header class="chapter-head prose"><p class="eyebrow">01 / Data</p><h2>What it learned from</h2></header>
-    <div class="dc-stats">${[['5,175','hours','of human and robot manipulation for pretraining'],['8.1M','training windows','8 sources · real and simulated · including mobile manipulation'],['29,114','episodes','White-clay production catalog'],['21,156','failure records','Failure &amp; exploration']].map(([value,unit,note])=>`<div><strong>${value}</strong><b>${unit}</b><span>${note}</span></div>`).join('')}</div>
+    <div class="dc-stats">${[['5,175','hours','of human and robot manipulation for pretraining'],['8.1M','training windows','8 sources · real and simulated · including mobile manipulation'],['395.1','hours','Layered white-box geometry renders'],['21,156','failure records','Failure &amp; exploration']].map(([value,unit,note])=>`<div><strong>${value}</strong><b>${unit}</b><span>${note}</span></div>`).join('')}</div>
     <div class="dc-shell"><div class="dc-heading-row"><span class="dc-label">183 training clips across five categories.</span><button data-motion>Pause all motion</button></div>
       <div class="dc-mosaic"><canvas role="img" aria-label="183 training clips across five categories. Hover a tile to highlight its category."></canvas><video muted playsinline loop aria-hidden="true" tabindex="-1"></video></div>
       <div class="dc-cat-grid" role="group" aria-label="Training clip categories">${categories.map(([kind,name,amount,note])=>`<button class="dc-cat" data-kind="${kind}" aria-pressed="false"><span>${name}</span><strong>${amount}</strong><small>${note}</small></button>`).join('')}</div>
@@ -122,13 +122,13 @@ function mountStudies(root){
     q(dialog,'h4').textContent=study.title;q(dialog,'[data-study-copy]').textContent=study.copy;
     body.replaceChildren();dialog.showModal();
     if(n===0){
-      body.innerHTML='<div class="dc-row dc-study-tools"><label>Camera <select data-camera><option value="head">Head</option><option value="wrist">Right wrist</option></select></label><label>White-clay detail <select data-level><option value="1">Robot</option><option value="2">+ Bowls</option><option value="3" selected>+ Table</option></select></label><button data-play>Play</button></div><div class="dc-pair"><div class="dc-screen"><span class="dc-screen-label">Input / White clay</span><div class="dc-lane"></div></div><div class="dc-screen"><span class="dc-screen-label">Reference / RGB</span><div class="dc-lane"></div></div></div>';
+      body.innerHTML='<div class="dc-row dc-study-tools"><label>Camera <select data-camera><option value="head">Head</option><option value="wrist">Right wrist</option></select></label><label>White-box detail <select data-level><option value="1">Robot</option><option value="2">+ Bowls</option><option value="3" selected>+ Table</option></select></label><button data-play>Play</button></div><div class="dc-pair"><div class="dc-screen"><span class="dc-screen-label">Input / White-box</span><div class="dc-lane"></div></div><div class="dc-screen"><span class="dc-screen-label">Reference / RGB</span><div class="dc-lane"></div></div></div>';
       const lanes=[...body.querySelectorAll('.dc-lane')];
       const makePair=()=>{
         lanes.forEach(el=>{el.querySelector('video')?.pause();el.replaceChildren();});
         const path=trainingRoot+'bowls-'+q(body,'[data-camera]').value;
         lanes.forEach((el,i)=>{
-          const v=movie(el,path+'.mp4?v=bowls-640',path+'.webp?v=bowls-640',i?'Recorded RGB':'White clay layer',false);
+          const v=movie(el,path+'.mp4?v=bowls-640',path+'.webp?v=bowls-640',i?'Recorded RGB':'White-box layer',false);
           v.style.setProperty('--lane',i?0:q(body,'[data-level]').value);
         });
         q(body,'[data-play]').textContent=matchMedia('(prefers-reduced-motion: reduce)').matches?'Play':'Pause';

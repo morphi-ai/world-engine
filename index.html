@@ -46,20 +46,20 @@
     <div class="cinema-screen"><video id="overview-film" poster="previews/overview-9s.webp" playsinline muted preload="metadata" aria-label="MoRA-World overview"></video><span class="sight tl"></span><span class="sight tr"></span><span class="sight bl"></span><span class="sight br"></span></div><div class="cinema-transport"><button type="button" id="film-play" aria-label="Pause overview video">[ PAUSE ]</button><input id="film-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Overview video position"><output id="film-time">0:00 / 0:00</output></div></figure>
     <article class="prose overview-story" id="practice-overview"><h3 id="practice-overview-title">A hybrid world model for robot learning</h3>
 <p class="mw-practice-lead mw-prose">A physics simulator can tell a robot what happens when it acts, but making that look real across many scenes takes detailed visual assets. <span class="product-name">MoRA-World</span> is a <span class="mw-hybrid">hybrid neural simulation</span>: <strong>geometry from simulation specifies what happens, and a learned video model generates what the robot sees.</strong></p>
-<p class="mw-prose">With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a grey-box scene. Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments.</p>
+<p class="mw-prose">With <strong>multi-granularity visual control</strong>, the geometry can be as sparse as a gripper trace or as complete as a white-box scene. Built on MiniMax H3’s 33B-parameter video backbone, <span class="product-name">MoRA-World</span> describes gripper and hand motions in camera coordinates, so one model serves many embodiments.</p>
 <p class="mw-prose">Viewpoint memory keeps the scene consistent when the robot looks away and back, and a distilled version runs fast enough to steer live. We use the same world for <strong>policy training and evaluation</strong>: turn one demonstration into many generated trajectories, let a policy act on generated observations, then check what carries over to a real robot.</p>
     <div id="overview" class="mw-overview-cards">
     <article class="mw-overview-card">
       <div class="mw-overview-visual">
         <div class="mw-overview-card-media" data-overview-diagram="control">
-          <canvas width="360" height="202" role="img" aria-label="First-person view from the robot’s head camera. Select a stage to see action trajectories, forearm geometry, objects, or the full grey-box scene."></canvas>
+          <canvas width="360" height="202" role="img" aria-label="First-person view from the robot’s head camera. Select a stage to see action trajectories, forearm geometry, objects, or the full white-box scene."></canvas>
         </div>
         <div class="mw-overview-story-tools" hidden>
           <div class="mw-overview-story-stages" role="group" aria-label="Control inputs">
             <button type="button" data-story-stage aria-label="Action map" aria-pressed="false">Action</button>
             <button type="button" data-story-stage aria-label="Robot geometry" aria-pressed="false">Robot</button>
             <button type="button" data-story-stage aria-label="Arms and objects" aria-pressed="false">Objects</button>
-            <button type="button" data-story-stage aria-label="Full grey-box scene" aria-pressed="true">Scene</button>
+            <button type="button" data-story-stage aria-label="Full white-box scene" aria-pressed="true">Scene</button>
           </div>
           <button type="button" data-story-replay aria-label="Replay control animation" title="Replay control animation">↻</button>
         </div>
@@ -69,7 +69,7 @@
         <dl class="mw-overview-features">
           <div><dt><a href="#embodiment-showcase">Multiple embodiments</a></dt><dd>Use one model for single and dual arms, human hands, and mobile robots.</dd></div>
           <div><dt><a href="#control-demo">Multi-granularity visual control</a></dt><dd>Guide a rollout with a gripper trace or add geometry for the arm, the objects it touches, and the surrounding scene.</dd></div>
-          <div><dt><a href="#mobile-showcase">Mobile manipulation</a></dt><dd>Combine base motion, arm actions, and camera motion in one take.</dd></div>
+          <div><dt><a href="#mobile-showcase">Mobile manipulation</a></dt><dd>Coordinate moving camera viewpoints and arm actions in one continuous take.</dd></div>
         </dl>
       </div>
     </article>
@@ -99,12 +99,12 @@
     <article class="mw-overview-card">
       <div class="mw-overview-visual">
         <div class="mw-overview-card-media" data-overview-diagram="robots">
-          <canvas width="360" height="202" role="img" aria-label="A coding agent builds a grey-box scene. MoRA-World renders visual rollouts from scene and action inputs. Robot policy actions feed back into the next rollout. Applications include data synthesis, policy evaluation, and real-robot trials."></canvas>
+          <canvas width="360" height="202" role="img" aria-label="A coding agent builds a white-box scene. MoRA-World renders visual rollouts from scene and action inputs. Robot policy actions feed back into the next rollout. Applications include data synthesis, policy evaluation, and real-robot trials."></canvas>
         </div>
         <div class="mw-overview-story-tools" hidden>
           <div class="mw-overview-story-stages" role="group" aria-label="Code to robot workflow">
             <button type="button" data-story-stage aria-label="Coding agent" aria-pressed="false">Code</button>
-            <button type="button" data-story-stage aria-label="Grey-box scene" aria-pressed="false">Scene</button>
+            <button type="button" data-story-stage aria-label="White-box scene" aria-pressed="false">Scene</button>
             <button type="button" data-story-stage aria-label="First-person render" aria-pressed="false">Render</button>
             <button type="button" data-story-stage aria-label="World model loop" aria-pressed="true">Loop</button>
           </div>

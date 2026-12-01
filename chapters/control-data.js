@@ -1618,7 +1618,7 @@ export const studies = [
   {
     "id": "data-white-clay",
     "title": "Stacking bowls",
-    "copy": "Add the bowls and table to the clay render to see contact and support. The RGB target stays fixed as each layer changes.",
+    "copy": "Add the bowls and table to the white-box render to see contact and support. The RGB target stays fixed as each layer changes.",
     "videos": [
       {
         "src": "assets-v22/training-data/bowls-head.mp4?v=bowls-640",
@@ -1701,9 +1701,9 @@ export const studies = [
 ];
 export const copy = {
   "training": [
-    "MoRA-World’s training mix combines first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits, spanning single-arm, dual-arm, and mobile robots. Each source teaches something different: white-clay guides tie geometry to appearance, failures show what happens when an action falls short, and revisits show which details should persist out of view."
+    "MoRA-World’s training mix combines first-person human video, real and simulated robot trajectories, layered 3D guides, recorded failures, and camera revisits, spanning single-arm, dual-arm, and mobile robots. Each source teaches something different: white-box guides tie geometry to appearance, failures show what happens when an action falls short, and revisits show which details should persist out of view."
   ],
-  "footnote": "Training windows are time segments sampled from recordings. The 5,175 pretraining hours count unique human and robot footage. White-clay production includes episodes awaiting review. Two delivery manifests cover 224.3 playable hours. The failure and exploration total sums 7,762 RoboTwin records and 13,394 GenManip records. These collections may share source footage.",
+  "footnote": "Pretraining hours count unique human and robot recordings; white-box renders, revisits, and failures may draw from overlapping source clips.",
   "control": "MoRA-World creates a world from whatever motion and geometry a task provides. A moving camera and a moving gripper can both make an object slide across the image. MoRA-World conditions on both motions. The same rollout can span navigation and manipulation, with control ranging from a projected gripper trace to a full white-box scene.",
   "granularity": [
     "A trace shows where the gripper moves. The white-box layers add the arm, then the object it touches, and finally the surfaces that support them. The first RGB frame supplies the scene’s appearance.",
@@ -1715,10 +1715,10 @@ export const copy = {
     "A human hand and a robot gripper can both turn a handle. MoRA-World describes that motion in camera coordinates, giving the model a shared action representation across bodies.",
     "The action adapter groups these 10-dimensional signals across frames. It uses adaptive layer normalization to condition H3’s transformer blocks on the resulting motion."
   ],
-  "action": "The six rotation values come from the first two columns of the relative rotation matrix. The grip slot stores the next grip value. Turn the wrist in place and only rotation changes. Reach straight ahead with the wrist steady and only translation changes.",
+  "action": "Each step encodes relative end-effector translation, 6D rotation (the first two columns of the rotation matrix), and the next gripper command.",
   "mobile": [
     "What can a robot do once it can leave its workstation? In this demo, it picks up a toy from the bed, drives across the room, and puts it in a basket. MoRA-World combines navigation and manipulation in one continuous rollout, so a single task can span multiple work areas.",
-    "Moving the base changes what the robot can reach. Precise gripper motion determines where it makes contact. MoRA-World conditions on camera poses and gripper actions separately, so the same model can follow new paths through unseen scenes and handle different manipulation tasks from a fixed base."
+    "Moving the base changes what the robot can reach. Precise gripper motion determines where it makes contact. MoRA-World conditions on camera poses and gripper actions separately, so one model handles navigation through unseen scenes and fine manipulation—whether moving across a room or working at a stationary bench."
   ],
   "mobileCaption": "The camera track traces the route between work areas. The gripper tracks show where the robot reaches for the toy and where it releases it."
 };

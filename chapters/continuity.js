@@ -107,21 +107,21 @@ function linkedPlayer(root) {
   time.addEventListener('input', () => seek(time.value));
   return { setSources, seek, pause, setRate(value) { rate = value; videos.forEach(v => { v.playbackRate = rate; }); } };
 }
-const memoryIntro = `Watch what happens when the camera leaves a landmark and returns. Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run. Viewpoint memory stores visual features together with their camera poses and intrinsics.`;
-const memoryIntro2 = `Before generating a new chunk, the model retrieves older views that overlap the target cameras’ coverage in 3D. The video transformer uses those views alongside recent frames and robot actions. As the camera looks back up, watch what reappears around the cabinet and countertop.`;
+const memoryIntro = `Watch what happens when the camera leaves a region and returns. Both runs share the same first-frame anchor, camera path, and robot actions, with viewpoint memory enabled in one run. While the first-frame anchor fixes only the opening view, viewpoint memory stores visual features observed later in the rollout—after they leave the recent window—together with their camera poses and intrinsics.`;
+const memoryIntro2 = `Before generating a new chunk, the model retrieves earlier rollout views whose 3D frusta overlap the target cameras, conditioning the transformer alongside the first-frame anchor, recent frames, and robot actions. Because both runs keep the same initial frame, the difference on return isolates what viewpoint memory recovers from earlier in the rollout.`;
 const memoryNote = `Recent frames carry the motion of the reach. When the cabinet comes back into view, the target camera pose queries a bank of older visual latents. Selection favors views that add coverage, with penalties for redundant views and distant camera positions. Open Technical approach to see the five views retrieved at 13.6 seconds and compare the first retrieved frame with the generated return.`;
 const chapterStay = 'To experience a world, a robot has to be able to stay in it. A world model for robotics has to keep the scene coherent as the robot moves through it and acts. A grasp should carry across video chunks, and familiar details should still be there when the robot’s camera looks back. During live control, the video also has to show the effect of each command in time to guide the operator’s next move.';
 const chunkIntro = 'MoRA-World extends H3 with multi-granularity visual control, camera-aware attention, and viewpoint memory to generate robot observations across views and time.';
 const chapterMethods = [
   ['Visual and action conditioning', 'Visual references range from sparse gripper traces to full white-box scenes. These references provide spatial structure, while robot actions condition transformer blocks through adaptive layer normalization.'],
   ['Camera-aware attention', 'Camera poses and intrinsics guide attention across head and wrist views, connecting observations from different viewpoints through their shared geometry.'],
-  ['Temporal context and memory', 'Causal attention carries recent context across chunks. Viewpoint memory retrieves older observations by 3D view overlap, helping preserve scene details beyond the recent context window.']
+  ['Temporal context and memory', 'The first-frame anchor holds the opening view, causal attention carries recent frames across chunks, and viewpoint memory retrieves earlier rollout observations by 3D view overlap once they leave the recent context window.']
 ];
 const speedOptions = [0.5, 1, 1.5, 2, 4];
 function memoryMarkup() {
   return `<section id="memory-demo" class="ct-module"><div class="prose ct-intro">
     <p class="eyebrow">Viewpoint memory</p><h3>Look away and come back</h3><p class="mw-prose">${memoryIntro}</p><p class="mw-prose">${memoryIntro2}</p></div>
-    <figure class="wrap ct-figure"><figcaption class="ct-take">Both runs use the same camera path and robot actions, with viewpoint memory enabled in one run.</figcaption>
+    <figure class="wrap ct-figure"><figcaption class="ct-take">Both runs share the same initial frame, camera path, and robot actions, with viewpoint memory enabled in one run.</figcaption>
     <div class="ct-lab" data-memory><div class="ct-tools"><label class="ct-select"><span>Scene</span><select data-memory-scene>${makeOptions(memoryScenes.map(s=>s.title))}</select></label>
     ${choices(['Side by side','Single view','Wipe'],'Comparison mode')}</div>
     <div class="ct-single-opts" hidden>${choices(['Without memory','With memory'],'Single memory view',1)}</div>

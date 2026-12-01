@@ -12,7 +12,7 @@ export const chapters = [
 
 export const contentsLinks = {
   top: [['take','Watch overview'],['overview','Core capabilities']],
-  data: [['method-training','Training mix'],['data-white-clay','White clay'],['data-memory','Memory']],
+  data: [['method-training','Training mix'],['data-white-clay','White-box'],['data-memory','Memory']],
   bring: [['visual-control','Visual control'],['embodiment-showcase','Embodiments'],['mobile-showcase','Mobile manipulation']],
   stay: [['memory-demo','Viewpoint memory'],['real-time','VR control'],['long-horizon','Long rollouts']],
   back: [['omp-introduction','Reconstruction'],['method-hardware','Real-robot trials'],['policy-curves','Policy evaluation']],

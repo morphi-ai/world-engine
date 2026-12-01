@@ -33,7 +33,7 @@ let resolution = 1;
 const KINDS = 'fcmfffhfrrffhmhrmfhcfrrmmrhhfrhcmfrrrmmhhmrhfmfhrhcfhhfrrffrrrrrcmhhmhcmhmmcmmfhhchcmhrrccfcchhrfhhrhrhrrrhmfmmcmfrrhmfrfchmcmmmcmrcrcmhrmrmchmhrrmcfrcfmmccmfrmmhhcfrmcfrrrfmmmcrffrfh';
 const SOURCE_NAMES = ["", "", "", "BEHAVIOR-1K", "EgoDex", "EgoVerse", "", "InternData-A1", "ManipArena", "Matterport3D", "RoboChallenge", "RoboChallenge v2", "RoboTwin", "Sekai2", "luna-v0.1"];
 const SOURCES = 'mbgmmmemckmmenekgmfbmkhddkeemkebdmkgkdieeigemnmegelmeemggmmkgchhbneenebneiibdjmeebfbiegkbbmobefkmeekekegkhenmgignmkcenmhmbenongnajgokgjegncgbfjehgnbmkimnibbnmgdgeebmgnbmgkgmidjbkmmcme';
-const KIND_NAMES = { h: 'Human', r: 'Robot', c: 'White clay', m: 'Memory', f: 'Failure' };
+const KIND_NAMES = { h: 'Human', r: 'Robot', c: 'White-box', m: 'Memory', f: 'Failure' };
 // Category colours: the dark page's pastels, and deeper inks of the same
 // hues for paper (kept in step with legacy/embed.css).
 const DARK_COLORS = { h: '#b1e16f', r: '#96c8fb', c: '#e7d0a4', m: '#8bdbcd', f: '#f7a692' };

@@ -619,11 +619,11 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <section class="pipeline-notes" aria-labelledby="pipeline-notes-title">
   <h2 id="pipeline-notes-title">From demonstration to deployment</h2>
   <ol role="list">
-    <li><h3>Align and verify</h3><p class="mw-prose">For the fruit-sorting task, <strong class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View Whitebox Generation">View <span aria-hidden="true">↓</span></a></p>
+    <li><h3>Align and verify</h3><p class="mw-prose">For the fruit-sorting task, <strong class="omp-harness"><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong> fits 3D object templates to demonstration silhouettes from calibrated top and dual-wrist views—cutting contour error from <strong>7.97 px to 4.55 px</strong> and lifting mask IoU from <strong>0.626 to 0.773</strong>. A coding agent compiles the interaction into a geometric task program executed in <strong>PhysX</strong> (4 ms), using contact and collision feedback for targeted repair and confirming every pass with an independent fresh reset. <a class="pipeline-jump" href="#whitebox" data-omp-stage="whitebox" aria-label="View White-box Generation">View <span aria-hidden="true">↓</span></a></p>
     </li>
     <li><h3>Designable layout diversity</h3><p class="mw-prose">Expanding the task across <strong>diverse layouts</strong> varies object and container positions alongside asymmetric orientations like the banana and woven basket. Each arrangement changes reach distance, wrist angle, and clearance, turning spatial diversity into a controllable lever where every new layout teaches a distinct observation-to-action mapping. <a class="pipeline-jump" href="#layouts" data-omp-stage="layouts" aria-label="View Layout Diversity">View <span aria-hidden="true">↓</span></a></p>
     </li>
-    <li><h3>Decoupled photorealistic rendering</h3><p class="mw-prose"><strong>MoraWorld Renderer</strong> translates whitebox trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves. <a class="pipeline-jump" href="#render" data-omp-stage="render" aria-label="View Photorealistic Rendering">View <span aria-hidden="true">↓</span></a></p>
+    <li><h3>Decoupled photorealistic rendering</h3><p class="mw-prose"><strong>MoraWorld Renderer</strong> translates white-box trajectories into synchronized top and dual-wrist RGB streams aligned frame-for-frame with recorded robot states and actions. Because physics and visual appearance are generated separately, verified trajectories stay reusable whenever the visual renderer improves. <a class="pipeline-jump" href="#render" data-omp-stage="render" aria-label="View Photorealistic Rendering">View <span aria-hidden="true">↓</span></a></p>
     </li>
     <li><h3>Back to hardware</h3><p class="mw-prose">Trained on these trajectories, the vision-based policy controls the real dual-arm robot directly from live camera views and joint states—reproducing the full sorting sequence with real grippers, objects, and contact. <a class="pipeline-jump" href="#deployment" data-omp-stage="deployment" aria-label="View Real-world Deployment">View <span aria-hidden="true">↓</span></a></p>
     </li>
@@ -634,7 +634,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 <div class="stage-head"><div class="stage-title" id="stageTitle"></div><div class="options" id="options"></div></div>
 <div class="theater" id="theater">
  <video id="primary" muted playsinline preload="metadata" aria-label="Current stage video"></video>
- <div class="layer" id="layer" hidden><video id="secondary" muted playsinline preload="metadata" aria-label="Whitebox video of the same trajectory"></video></div>
+ <div class="layer" id="layer" hidden><video id="secondary" muted playsinline preload="metadata" aria-label="White-box video of the same trajectory"></video></div>
 <!-- RENDER_VIEWS_START -->
 <section class="render-views" id="renderViews" hidden aria-label="Synchronized three-camera comparison">
  <div class="render-legend"><span id="labelB">MoraWorld Renderer</span></div>
@@ -645,8 +645,8 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
  </div>
 </section>
 <!-- RENDER_VIEWS_END -->
-<section class="agent-board" id="agentBoard" hidden aria-label="Whitebox generation workflow">
- <div class="board-bar"><span><b class="omp-harness"><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt=""><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></b><span class="board-slash">/</span>Whitebox Generation</span><span class="board-hint">Click any stage to jump</span><span class="recorded-pill"></span></div>
+<section class="agent-board" id="agentBoard" hidden aria-label="White-box generation workflow">
+ <div class="board-bar"><span><b class="omp-harness"><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt=""><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></b><span class="board-slash">/</span>White-box Generation</span><span class="board-hint">Click any stage to jump</span><span class="recorded-pill"></span></div>
  <div class="agent-flow" id="agentFlow"><svg class="flow-wires" id="flowWires" aria-hidden="true"></svg>
   <article class="flow-card agent-card">
    <h3><span class="panel-title"><span class="flow-number">1</span>Agent</span><span class="card-symbol"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span></h3>
@@ -692,7 +692,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
     </button>
     <button type="button" class="tool-row" data-tool-phase="3" data-jump-time="43.6">
      <span class="tool-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></span>
-     <span class="tool-copy"><span class="tool-label">04 EXPORT</span><code>Whitebox export</code><small></small></span>
+     <span class="tool-copy"><span class="tool-label">04 EXPORT</span><code>White-box export</code><small></small></span>
      <span class="tool-go" aria-hidden="true">→</span>
     </button>
    </div>
@@ -750,7 +750,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
     </svg>
     <div class="joint-bars" id="jointBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="export-tracks" id="exportTracks" hidden>
-     <div class="export-head"><span>Whitebox bundle</span><b>24 fps</b></div>
+     <div class="export-head"><span>White-box bundle</span><b>24 fps</b></div>
      <div class="export-track-row"><span>RGB · 3 views</span><div class="export-bar"><b data-export-bar="0"></b></div></div>
      <div class="export-track-row"><span>States · 50 Hz</span><div class="export-bar"><b data-export-bar="1"></b></div></div>
      <div class="export-track-row"><span>Actions · 14D</span><div class="export-bar"><b data-export-bar="2"></b></div></div>
@@ -764,7 +764,7 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
   <article class="flow-card environment-card">
    <div class="environment-head">
    <h3><span class="panel-title"><span class="flow-number">4</span>Environment</span><span class="card-symbol"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cube"/></svg></span><span class="scene-state" id="sceneState">Reference</span></h3>
-   <div class="scene-toolbar" id="sceneToolbar" hidden><div class="lens-modes"><button type="button" data-lens-mode="physics" class="active">Physics</button><button type="button" data-lens-mode="raw">Whitebox</button></div><button type="button" class="expand-lens" id="expandPhysics">Inspect ↗</button></div>
+   <div class="scene-toolbar" id="sceneToolbar" hidden><div class="lens-modes"><button type="button" data-lens-mode="physics" class="active">Physics</button><button type="button" data-lens-mode="raw">White-box</button></div><button type="button" class="expand-lens" id="expandPhysics">Inspect ↗</button></div>
    </div>
    <div class="environment-views">
    <div class="scene-main"><canvas id="agentWrist" width="960" height="720"></canvas><span id="mainCamera">LEFT WRIST</span></div>
@@ -814,18 +814,18 @@ dialog[open]{position:fixed;top:calc(var(--host-top,0px) + var(--host-height,100
 </main>
 <footer><span>DemoParty · Recorded interactions, not imagined physics.</span><div class="footer-links"><button class="source-button" id="source"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-prompt"/></svg>Sources</button><a href="https://robosimstudio.github.io/#demo=peel" target="_blank" rel="noopener">Inspired by RoboSimStudio ↗</a><a href="https://research.nvidia.com/labs/gear/gr00t-2/#agentic" target="_blank" rel="noopener">Agent / video wall · GR00T 2 ↗</a></div></footer>
 <dialog id="sources"><h2>Every frame has a source.</h2><ul>
-<li>Demonstration: clean-wall episode_000012. Alignment and the new PhysX whitebox use this same episode, its measured reset and three camera views.</li>
+<li>Demonstration: clean-wall episode_000012. Alignment and the new PhysX white-box use this same episode, its measured reset and three camera views.</li>
 <li>The Harness diagram illustrates the workflow using recorded artifacts. It is not a live agent session or tool log. Calibration and the rollout share episode_000012; phase timing is editorial, not execution latency.</li>
-<li>Alignment metrics cover 14 visible object–view pairs, not production acceptance. Planning is schematic; the physics video is the newly validated episode_000012 whitebox rollout.</li>
-<li>The rendering comparison uses p017: matching whitebox and published repaired MoraWorld Renderer footage. The physics inspector uses the matching episode_000012 whitebox. Both comparison videos use the same source timeline.</li>
+<li>Alignment metrics cover 14 visible object–view pairs, not production acceptance. Planning is schematic; the physics video is the newly validated episode_000012 white-box rollout.</li>
+<li>The rendering comparison uses p017: matching white-box and published repaired MoraWorld Renderer footage. The physics inspector uses the matching episode_000012 white-box. Both comparison videos use the same source timeline.</li>
 <li>The animated wall reveals diverse recorded layouts on one synchronized timeline. It shows diversity, not policy success rates.</li>
 <li>Top comparisons: p017, p010 and p024 MoraWorld Renderer layouts paired with their matching successful real-world trials. Render timing follows the three fruit interactions.</li>
 <li>Deployment: supplied 4K real-world recording, with the idle wait removed and a tighter tracking close-up of the final apple placement. Actions play at original speed.</li>
 <li>Playback speed is adjustable. Original recordings are preserved.</li></ul>
-<p>　<a href="assets/physics_raw.mp4" target="_blank">Full whitebox ↗</a>　<a href="assets/deployment_full_1198_20261128.mp4" target="_blank">Full robot recording ↗</a>　</p><button id="closeSources">Close</button></dialog>
+<p>　<a href="assets/physics_raw.mp4" target="_blank">Full white-box ↗</a>　<a href="assets/deployment_full_1198_20261128.mp4" target="_blank">Full robot recording ↗</a>　</p><button id="closeSources">Close</button></dialog>
 
 <dialog class="physics-dialog" id="physicsDialog"><div class="physics-dialog-head"><div><small>PHYSX · RECORDED SIMULATION</small><h2>Inside the interaction.</h2></div><button id="closePhysics" aria-label="Close physics inspector">×</button></div>
-<div class="physics-dialog-toolbar"><div class="camera-tabs"><button data-camera="top">Top</button><button data-camera="left_wrist" class="active">Left wrist</button><button data-camera="right_wrist">Right wrist</button></div><div class="lens-modes"><button data-lens-mode="physics" class="active">Physics</button><button data-lens-mode="raw">Whitebox</button></div></div>
+<div class="physics-dialog-toolbar"><div class="camera-tabs"><button data-camera="top">Top</button><button data-camera="left_wrist" class="active">Left wrist</button><button data-camera="right_wrist">Right wrist</button></div><div class="lens-modes"><button data-lens-mode="physics" class="active">Physics</button><button data-lens-mode="raw">White-box</button></div></div>
 <div class="physics-inspector"><div class="physics-canvas-wrap"><canvas id="physicsCanvas" width="960" height="720"></canvas></div><aside class="physics-values"><div class="object-tabs"><button data-object="auto" class="active">Auto</button><button data-object="apple">Apple</button><button data-object="banana">Banana</button><button data-object="cherries">Cherries</button></div><span class="param-kicker">RIGID BODY</span><h3 id="detailObject">Apple</h3><div class="param-grid"><div><span>Mass</span><strong id="detailMass">—</strong></div><div><span>Friction μ</span><strong id="detailFriction">—</strong></div><div><span>Body speed</span><strong id="detailSpeed">—</strong></div><div><span>Restitution</span><strong id="detailRestitution">0</strong></div></div><div class="contact-readout"><span>RECORDED CONTACTS</span><strong id="detailContact">—</strong></div><svg id="speedPlot" viewBox="0 0 240 64" aria-label="Recorded body speed over time"><path id="speedTrace"/><circle id="speedCursor" r="4"/></svg><div class="physics-settings"><span>Physics timestep <b>4 ms</b></span><span>Gravity <b>9.81 m/s²</b></span><span id="detailTime">Recorded state</span></div><p class="physics-note">Simulation settings + recorded contact pairs.<br>Speed derived from poses; no force or pressure data.</p></aside></div>
 <div class="physics-dialog-footer"><button id="lensPlay">Pause</button><input id="lensProgress" type="range" min="0" max="1000" value="0" aria-label="Physics video timeline"><span id="lensTime">0:00</span></div></dialog>
 <video id="lensVideo" muted playsinline preload="metadata" class="hidden-lens-video" aria-hidden="true"></video>
@@ -835,7 +835,7 @@ const uiIcon=name=>`<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
 
 const VERSION='current-media-20261129';
 const chapters=[
- {id:'whitebox',icon:'cube',title:'Whitebox Generation',sub:'Align → Plan → Simulate → Export',file:'alignment',note:'Illustrated Harness workflow · Recorded calibration and rollout',duration:'48.5s'},
+ {id:'whitebox',icon:'cube',title:'White-box Generation',sub:'Align → Plan → Simulate → Export',file:'alignment',note:'Illustrated Harness workflow · Recorded calibration and rollout',duration:'48.5s'},
  {id:'layouts',icon:'layouts',title:'Layout Diversity',sub:'One task. Many layouts.',file:'layouts_mobact50_20261128',note:'One → Many → Photorealistic',duration:'26s'},
  {id:'render',icon:'mora',title:'Photorealistic Rendering',sub:'Same motion · A new appearance',file:'render_p017_mobact_20261128',note:'Drag any divider · Three linked views · One timeline',duration:'30s'},
  {id:'deployment',icon:'robot',title:'Real-world Deployment',sub:'Bringing learned motion into the real world',file:'deployment_mono_20261128',note:'Real-world rollout',duration:'48s'}
@@ -861,9 +861,9 @@ function load(){
  $('stageTitle').innerHTML=chapterId()==='layouts'?'':'<small>'+esc(c.sub).replace('One ','<span class="story-emphasis">One</span> ')+'</small>';
  document.querySelectorAll('[data-step]').forEach(b=>{const on=+b.dataset.step===index;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'step':'false')});
  src(p,chapterId()==='render'&&mode==='white'?'white_p017_mobact_20261128':c.file);if(chapterId()==='render'&&mode==='compare')src(s,'white_p017_mobact_20261128');options();
- $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','Whitebox'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,43.6][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':['layouts','render'].includes(c.id)?'<strong class="omp-harness"><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt=""><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong><span class="caption-slash"> / </span>'+esc(c.title):esc(c.note);
+ $('caption').innerHTML=chapterId()==='whitebox'?'<div class="whitebox-phases">'+['Alignment','Planning','Physics','White-box'].map((n,i)=>`<button class="whitebox-phase" data-wb-phase="${i}" data-time="${[0,8.1,12,43.6][i]}"><i>0${i+1}</i>${n}</button>`).join('')+'</div>':['layouts','render'].includes(c.id)?'<strong class="omp-harness"><img class="omp-mark" src="../../moraworld-robot-mark-jade.png" width="128" height="128" alt=""><span class="omp-brand-name">OMP</span> <span class="omp-harness-name">Harness</span></strong><span class="caption-slash"> / </span>'+esc(c.title):esc(c.note);
  $('caption').querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{p.currentTime=+b.dataset.time;start()});
- $('nextTitle').textContent=index===chapters.length-1?'Back to whitebox generation':'Next · '+chapters[index+1].title;
+ $('nextTitle').textContent=index===chapters.length-1?'Back to white-box generation':'Next · '+chapters[index+1].title;
  $('progress').value=0;$('time').textContent='0:00 / 0:00';
  if(legacy!==null)p.addEventListener('loadedmetadata',()=>{p.currentTime=legacy},{once:true});
  if(autoplay)start();
@@ -904,7 +904,7 @@ function drawRenderViews(){
 }
 function setRenderSplit(value){
  renderSplit=Math.max(0,Math.min(100,Number(value)));$('theater').style.setProperty('--split',renderSplit+'%');
- renderViews.querySelectorAll('input').forEach(e=>{e.value=renderSplit;e.setAttribute('aria-valuetext',`${renderSplit}% whitebox, ${100-renderSplit}% MoraWorld Renderer`)});drawRenderViews();
+ renderViews.querySelectorAll('input').forEach(e=>{e.value=renderSplit;e.setAttribute('aria-valuetext',`${renderSplit}% white-box, ${100-renderSplit}% MoraWorld Renderer`)});drawRenderViews();
 }
 renderViews.querySelectorAll('input').forEach(e=>{
  e.oninput=()=>setRenderSplit(e.value);
@@ -922,11 +922,11 @@ function updateAgentPanel(){
  const t=p.currentTime,k=t<8?0:t<12?1:t<43.541667?2:3,fit=t<1.5?0:t<3.5?1:t<6?2:3;agentBoard.dataset.phase=k;agentBoard.dataset.fit=fit;
  document.querySelectorAll('[data-agent-phase]').forEach(e=>e.classList.toggle('active',+e.dataset.agentPhase===k));document.querySelectorAll('[data-tool-phase]').forEach(e=>e.classList.toggle('active',+e.dataset.toolPhase===k));document.querySelectorAll('[data-wb-phase]').forEach(e=>e.classList.toggle('active',+e.dataset.wbPhase===k));
  if(k!==lastAgentPhase){$('solverIcon').innerHTML=uiIcon(['align','plan','physics','export'][k]);lastAgentPhase=k;if(!lensManual){const want=k===3?'raw':'physics';if(lensMode!==want){lensMode=want;document.querySelectorAll('[data-lens-mode]').forEach(e=>e.classList.toggle('active',e.dataset.lensMode===lensMode))}}}
- $('agentAction').textContent=agentStages[k];$('solverName').textContent=['Silhouette fit','Motion planning','Physics rollout','Whitebox output'][k];$('solverSub').textContent=['Powell · Three views','Geometric task program','PhysX · Same reference','Synchronized video + state'][k];$('solverMark').textContent=['K','q','4 ms','video'][k];
+ $('agentAction').textContent=agentStages[k];$('solverName').textContent=['Silhouette fit','Motion planning','Physics rollout','White-box output'][k];$('solverSub').textContent=['Powell · Three views','Geometric task program','PhysX · Same reference','Synchronized video + state'][k];$('solverMark').textContent=['K','q','4 ms','video'][k];
  for(const id of ['fitScene','fitParams','fitResults','metricNote'])$(id).hidden=k!==0;$('rolloutDetail').hidden=k===0||k===2;$('physicsProgram').hidden=k!==2;
  $('planGraphic').style.display=k===1?'':'none';$('contactGraphic').style.display=k===2?'':'none';$('exportGraphic').style.display=k===3?'':'none';$('contactGraphic').removeAttribute('hidden');$('exportGraphic').removeAttribute('hidden');
  $('rolloutPrimary').textContent=['','Grasp → Transfer → Release','Contact → Release → Support','Three views. One timeline.'][k];$('rolloutSecondary').textContent=['','Geometry → Joint commands','Recorded contact pairs','Video · Actions · States'][k];$('rolloutNote').textContent=k===2?'Contact graph from saved PhysX events.':'Illustrated workflow · recorded artifacts';
- $('sceneState').textContent=k===0?['Reference','Before','After','White scene'][fit]:['','Plan','Physics','Whitebox'][k];$('fitParameters').textContent=fit>=2?'yaw −29.98° · xy (0.327, −0.162)':'x, y · yaw · scale';$('fitError').textContent=fit>=2?'4.55':'—';$('fitIou').textContent=fit>=2?'.773':'—';
+ $('sceneState').textContent=k===0?['Reference','Before','After','White scene'][fit]:['','Plan','Physics','White-box'][k];$('fitParameters').textContent=fit>=2?'yaw −29.98° · xy (0.327, −0.162)':'x, y · yaw · scale';$('fitError').textContent=fit>=2?'4.55':'—';$('fitIou').textContent=fit>=2?'.773':'—';
  $('sceneSource').textContent=k===0?'Calibration · episode_000012':'Rollout · episode_000012';$('sceneFoot').textContent=k===0?'Recorded endpoints':('autonomous, '+p.playbackRate+'x');$('contourLegend').hidden=k!==0;
  for(const id of ['sceneToolbar','physicsMini'])$(id).hidden=k===0;
  if(k===0){for(const id of ['mainCamera','contextCamera','otherCamera'])$(id).style.display='';$('mainCamera').textContent='LEFT WRIST';$('otherCamera').textContent='RIGHT WRIST';$('contextCamera').textContent='TOP';if(p.readyState>=2)for(const [id,cam,x,y,w,h] of [['agentWrist','left_wrist',640,16,320,240],['agentTop','top',0,16,640,480],['agentLeft','right_wrist',640,256,320,240]]){const c=$(id),ctx=c.getContext('2d');c.dataset.camera=cam;ctx.fillStyle='#dce6e1';ctx.fillRect(0,0,c.width,c.height);const scale=Math.min(c.width/w,c.height/h);ctx.drawImage(p,x,y,w,h,(c.width-w*scale)/2,(c.height-h*scale)/2,w*scale,h*scale)}}
