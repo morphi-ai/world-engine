@@ -1,6 +1,6 @@
 # MoraWorld
 
-Project website at [yfcharm.github.io/MoraWorld](https://yfcharm.github.io/MoraWorld/).
+Project website at [morphi-ai.github.io/world-engine](https://morphi-ai.github.io/world-engine/).
 
 The site is static. GitHub Pages publishes the repository root on `main`. The viewpoint memory comparison uses the original paired recordings.
 
