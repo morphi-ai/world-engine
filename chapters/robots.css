@@ -92,7 +92,20 @@
 @keyframes rb-value-rise{from{opacity:0;transform:translateY(var(--rise))}20%{opacity:1}to{opacity:1;transform:translateY(0)}}
 @keyframes rb-result-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 #back .rb-results-note{margin:16px 0 0;font:11px/1.5 var(--mono);color:var(--muted)}
-.rb-chart-card .rb-results-note{text-align:center!important}
+.rb-counts{width:100%;border-collapse:collapse;font:12px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.rb-counts :is(th,td){padding:10px 0;text-align:right;border-bottom:1px solid var(--line)}
+.rb-counts th{font-weight:400}
+.rb-counts th:first-child{text-align:left}
+.rb-counts thead th{color:var(--muted);font-size:11px}
+@media(max-width:360px){
+  .rb-counts{font-size:11px}
+  .rb-counts thead th{font-size:10px}
+  .rb-counts tbody th{font-size:11px}
+  .rb-counts td{padding-left:5px}
+  .rb-matrix-policy i{display:none}
+}
+.rb-counts tbody th{font:600 12px Montserrat,sans-serif}
+.rb-score{display:grid;place-items:center}
 .rb-switch{margin-block:14px}
 #back .rb-switch button{border-radius:9999px}
 .rb-matrix{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -108,8 +121,9 @@
 .rb-matrix .rb-matrix-group th{text-align:left;padding:12px 0 7px;border-top:1px solid var(--line);font:600 12px/1.4 Montserrat,sans-serif;color:var(--ink)}
 .rb-matrix tbody+tbody .rb-matrix-group th{padding-top:16px}
 .rb-matrix tbody tr:last-child td,.rb-matrix tbody tr:last-child th[scope=row]{padding-bottom:11px}
-#back .rb-matrix button{display:block;padding:0;border:1px solid transparent;border-radius:5px;font:16px/1 var(--mono);width:100%;min-width:0;min-height:30px;background:color-mix(in srgb,var(--rb-failure) 6%,var(--panel));color:var(--rb-failure)}
-#back .rb-matrix button[data-success=true]{background:color-mix(in srgb,var(--rb-policy) 27%,var(--panel));color:var(--ink)}
+#back .rb-matrix button{display:block}
+#back .rb-matrix :is(button,.rb-score){padding:0;border:1px solid transparent;border-radius:5px;font:16px/1 var(--mono);width:100%;min-width:0;min-height:30px;background:color-mix(in srgb,var(--rb-failure) 6%,var(--panel));color:var(--rb-failure)}
+#back .rb-matrix [data-success=true]{background:color-mix(in srgb,var(--rb-policy) 27%,var(--panel));color:var(--ink)}
 #back .rb-matrix button:hover{border-color:var(--rb-policy);filter:brightness(.96)}
 #back .rb-matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
 #back .rb-matrix button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
@@ -119,7 +133,7 @@
 .rb-matrix-key b{font-size:14px;font-weight:400}
 .rb-matrix-key .rb-failure-key{color:var(--rb-failure)}
 [data-theme=dark] .rb-results-grid{--rb-failure:#d18486}
-[data-theme=dark] #back .rb-matrix button[data-success=false]{background:color-mix(in srgb,var(--rb-failure) 12%,var(--panel))}
+[data-theme=dark] #back .rb-matrix [data-success=false]{background:color-mix(in srgb,var(--rb-failure) 12%,var(--panel))}
 @media (pointer:coarse){#back .rb-matrix button{min-height:44px}}
 .rb-trial-player{scroll-margin-top:80px;margin-top:clamp(25px,4vw,54px)}
 .rb-selector{margin-block:18px 9px}
