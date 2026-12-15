@@ -908,7 +908,38 @@ export const records = [
     "deployment_id": "dp5_pi05_mobact_sim25_real25_step2000",
     "source_sha256": "041432feb3da8aad1b326521b9ca0cb0fa8ef8d9e3b3c65a2f68332b8c876b60",
     "published_sha256": "db2cc170798341375b4466aecc91494b00e6d9d26d60db41469fe387f0fd39d0"
-  }
+  },
+  // Close drawer, numbered as in the evaluation registry after the L2/L6 swap.
+  {"task": "dp8", "model": "real", "layout": 1, "trial": 1, "success": false, "src": "results/drawer-20261214/dp8-l1-t1-real.mp4", "poster": "results/drawer-20261214/dp8-l1-t1-real.jpg", "duration": 39.1, "frames": 1173, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 1, "trial": 2, "success": false, "src": "results/drawer-20261214/dp8-l1-t2-real.mp4", "poster": "results/drawer-20261214/dp8-l1-t2-real.jpg", "duration": 18.566667, "frames": 557, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 2, "trial": 1, "success": false, "src": "results/drawer-20261214/dp8-l2-t1-real.mp4", "poster": "results/drawer-20261214/dp8-l2-t1-real.jpg", "duration": 56.1, "frames": 1683, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 2, "trial": 2, "success": false, "src": "results/drawer-20261214/dp8-l2-t2-real.mp4", "poster": "results/drawer-20261214/dp8-l2-t2-real.jpg", "duration": 68.266667, "frames": 2048, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 3, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l3-t1-real.mp4", "poster": "results/drawer-20261214/dp8-l3-t1-real.jpg", "duration": 24.366667, "frames": 731, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 3, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l3-t2-real.mp4", "poster": "results/drawer-20261214/dp8-l3-t2-real.jpg", "duration": 25.433333, "frames": 763, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 4, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l4-t1-real.mp4", "poster": "results/drawer-20261214/dp8-l4-t1-real.jpg", "duration": 32.2, "frames": 966, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 4, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l4-t2-real.mp4", "poster": "results/drawer-20261214/dp8-l4-t2-real.jpg", "duration": 24.7, "frames": 741, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 5, "trial": 1, "success": false, "src": "results/drawer-20261214/dp8-l5-t1-real.mp4", "poster": "results/drawer-20261214/dp8-l5-t1-real.jpg", "duration": 131.6, "frames": 3948, "fps": "30/1"},
+  {"task": "dp8", "model": "real", "layout": 5, "trial": 2, "success": false, "src": "results/drawer-20261214/dp8-l5-t2-real.mp4", "poster": "results/drawer-20261214/dp8-l5-t2-real.jpg", "duration": 87.666667, "frames": 2630, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 1, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l1-t1-sim.mp4", "poster": "results/drawer-20261214/dp8-l1-t1-sim.jpg", "duration": 28.866667, "frames": 866, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 1, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l1-t2-sim.mp4", "poster": "results/drawer-20261214/dp8-l1-t2-sim.jpg", "duration": 29.5, "frames": 885, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 2, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l2-t1-sim.mp4", "poster": "results/drawer-20261214/dp8-l2-t1-sim.jpg", "duration": 22.066667, "frames": 662, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 2, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l2-t2-sim.mp4", "poster": "results/drawer-20261214/dp8-l2-t2-sim.jpg", "duration": 25.733333, "frames": 772, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 3, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l3-t1-sim.mp4", "poster": "results/drawer-20261214/dp8-l3-t1-sim.jpg", "duration": 27.433333, "frames": 823, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 3, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l3-t2-sim.mp4", "poster": "results/drawer-20261214/dp8-l3-t2-sim.jpg", "duration": 39.366667, "frames": 1181, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 4, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l4-t1-sim.mp4", "poster": "results/drawer-20261214/dp8-l4-t1-sim.jpg", "duration": 106.533333, "frames": 3196, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 4, "trial": 2, "success": false, "src": "results/drawer-20261214/dp8-l4-t2-sim.mp4", "poster": "results/drawer-20261214/dp8-l4-t2-sim.jpg", "duration": 87.833333, "frames": 2635, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 5, "trial": 1, "success": false, "src": "results/drawer-20261214/dp8-l5-t1-sim.mp4", "poster": "results/drawer-20261214/dp8-l5-t1-sim.jpg", "duration": 66.466667, "frames": 1994, "fps": "30/1"},
+  {"task": "dp8", "model": "sim", "layout": 5, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l5-t2-sim.mp4", "poster": "results/drawer-20261214/dp8-l5-t2-sim.jpg", "duration": 26.033333, "frames": 781, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 1, "trial": 1, "success": false, "src": "results/drawer-20261214/dp8-l1-t1-mixed.mp4", "poster": "results/drawer-20261214/dp8-l1-t1-mixed.jpg", "duration": 81.2, "frames": 2436, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 1, "trial": 2, "success": false, "src": "results/drawer-20261214/dp8-l1-t2-mixed.mp4", "poster": "results/drawer-20261214/dp8-l1-t2-mixed.jpg", "duration": 59.266667, "frames": 1778, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 2, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l2-t1-mixed.mp4", "poster": "results/drawer-20261214/dp8-l2-t1-mixed.jpg", "duration": 32.133333, "frames": 964, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 2, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l2-t2-mixed.mp4", "poster": "results/drawer-20261214/dp8-l2-t2-mixed.jpg", "duration": 34.733333, "frames": 1042, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 3, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l3-t1-mixed.mp4", "poster": "results/drawer-20261214/dp8-l3-t1-mixed.jpg", "duration": 29.733333, "frames": 892, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 3, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l3-t2-mixed.mp4", "poster": "results/drawer-20261214/dp8-l3-t2-mixed.jpg", "duration": 27.066667, "frames": 812, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 4, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l4-t1-mixed.mp4", "poster": "results/drawer-20261214/dp8-l4-t1-mixed.jpg", "duration": 31.9, "frames": 957, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 4, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l4-t2-mixed.mp4", "poster": "results/drawer-20261214/dp8-l4-t2-mixed.jpg", "duration": 35.833333, "frames": 1075, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 5, "trial": 1, "success": true, "src": "results/drawer-20261214/dp8-l5-t1-mixed.mp4", "poster": "results/drawer-20261214/dp8-l5-t1-mixed.jpg", "duration": 56.633333, "frames": 1699, "fps": "30/1"},
+  {"task": "dp8", "model": "mixed", "layout": 5, "trial": 2, "success": true, "src": "results/drawer-20261214/dp8-l5-t2-mixed.mp4", "poster": "results/drawer-20261214/dp8-l5-t2-mixed.jpg", "duration": 28.266667, "frames": 848, "fps": "30/1"}
 ];
 export const copy = {
   "method": [
@@ -927,7 +958,7 @@ export const copy = {
   ],
   "trials": [
     "Coverage drives generalization. Using the same policy architecture and 25 trajectories each across 5 layouts (2 independent trials per layout), OMP lifts real-robot success from 30% to 80% on fruit sorting and 20% to 70% on bottle-on-tray. Policies trained only on real data succeed reliably on 1–2 layouts, while OMP generalizes across nearly all five.",
-    "Real and generated data complement each other. Combining 25 real and 25 generated trajectories (Real + OMP) reaches the highest success on both tasks: 100% (10/10) on fruit sorting—closing OMP’s remaining misses on Layouts 4–5—and 80% (8/10) on bottle-on-tray, including 2/2 on Layout 3, where neither real nor OMP succeeded alone. Real data anchors hardware dynamics and contact feel; OMP supplies spatial breadth."
+    "Real and generated data complement each other. Combining 25 real and 25 generated trajectories (Real + OMP) reaches 100% (10/10) on fruit sorting and 80% (8/10) on bottle-on-tray, including 2/2 on Layout 3, where neither Real nor OMP succeeded alone. Real data anchors hardware dynamics and contact feel; OMP supplies spatial breadth."
   ],
   "evaluation": [
     "Rank alignment across tasks. Across six matched evaluations spanning 30% to 100% real-world success, simulated rates follow the ideal agreement diagonal—matching the three out-of-domain checks (30%, 50%, 80%) and staying within 10 percentage points in-domain. That consistency helps filter weaker checkpoints in simulation and focus hardware trials on top candidates.",
