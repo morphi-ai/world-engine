@@ -269,9 +269,13 @@ function trialMarkup(){
 function mountTrials(root){
   const player=root.querySelector('.rb-trial-player'), films=player.querySelector('.rb-films'),matrix=root.querySelector('.rb-matrix');
   const play=player.querySelector('[data-play-all]'),range=player.querySelector('input'),clock=player.querySelector('output'),speedBox=player.querySelector('.rb-speed');let rate=4;const speed={get value(){return rate}};
-  const requestedTask = new URLSearchParams(location.search).get('task');
+  const params = new URLSearchParams(location.search);
+  const requestedTask = params.get('task');
   let task = filmedTasks.includes(requestedTask) ? requestedTask : filmedTasks[0];
-  let layout=1,trial=1,focus='',videos=[],master,epoch=0,duration=0;
+  const layouts = layoutsFor(task);
+  let layout = layouts.find(n => String(n) === params.get('layout')) ?? layouts[0];
+  let trial = params.get('trial') === '2' ? 2 : 1;
+  let focus='',videos=[],master,epoch=0,duration=0;
   let playback=null, running=false;
   const current=(model,l=layout,t=trial)=>records.find(r=>r.task===task&&r.layout===l&&r.trial===t&&r.model===model);
   const stop=()=>{playback?.abort();playback=null;running=false;videos.forEach(v=>v.pause());play.textContent='Play all';};

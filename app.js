@@ -4,7 +4,7 @@ import { setVideo, loadVideo } from './media.js?v=inline-playback';
 import { mountCover } from './cover.js?v=merge-1';
 import { mountControl } from './chapters/control.js?v=merge-1';
 import { mountContinuity } from './chapters/continuity.js?v=merge-1';
-import { mountRobots } from './chapters/robots.js?v=drawer-omp-20261214';
+import { mountRobots } from './chapters/robots.js?v=trial-links-1';
 
 const $ = s => document.querySelector(s);
 mountCover();
